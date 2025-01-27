@@ -1,11 +1,506 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-</head>
-<body>
-    
-</body>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+      src="https://kit.fontawesome.com/1ff61a1f00.js"
+      crossorigin="anonymous"
+    ></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+  </head>
+  <body class="">
+    <header
+      class="h-[10vh] flex justify-between items-center px-8 dark:bg-gray-800 dark:text-white"
+    >
+      <figure class="flex items-center">
+        <img
+          src="./assets/header_nav/svg/logo.svg"
+          alt="logo"
+          title="company logo"
+        />
+        <h2 class="font-bold px-1">Travila</h2>
+      </figure>
+
+      <ul class="flex">
+        <li
+          class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
+        >
+          <a href="#">Home</a
+          ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
+          <ul
+            class="absolute left-0 top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+          >
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 1
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 2
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 3
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 4
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 5
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 6
+            </li>
+          </ul>
+        </li>
+        <li
+          class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
+        >
+          <a href="#">Tours</a
+          ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
+          <ul
+            class="absolute left-0 top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+          >
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 1
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 2
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 3
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 4
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 5
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 6
+            </li>
+          </ul>
+        </li>
+        <li
+          class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
+        >
+          <a href="#">Destinations</a
+          ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
+          <ul
+            class="absolute left-0 top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+          >
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 1
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 2
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 3
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 4
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 5
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 6
+            </li>
+          </ul>
+        </li>
+        <li
+          class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
+        >
+          <a href="#">Activities</a
+          ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
+          <ul
+            class="absolute left-0 top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+          >
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 1
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 2
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 3
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 4
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 5
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 6
+            </li>
+          </ul>
+        </li>
+        <li
+          class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
+        >
+          <a href="#">Hotel</a
+          ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
+          <ul
+            class="absolute left-0 top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+          >
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 1
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 2
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 3
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 4
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 5
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 6
+            </li>
+          </ul>
+        </li>
+        <li
+          class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
+        >
+          <a href="#">Rental</a
+          ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
+          <ul
+            class="absolute left-0 top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+          >
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 1
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 2
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 3
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 4
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 5
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 6
+            </li>
+          </ul>
+        </li>
+        <li
+          class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
+        >
+          <a href="#">Tickets</a
+          ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
+          <ul
+            class="absolute left-0 top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+          >
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 1
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 2
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 3
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 4
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 5
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 6
+            </li>
+          </ul>
+        </li>
+        <li
+          class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
+        >
+          <a href="#">Pages</a
+          ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
+          <ul
+            class="absolute left-0 top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+          >
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 1
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 2
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 3
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 4
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 5
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 6
+            </li>
+          </ul>
+        </li>
+        <li
+          class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
+        >
+          <a href="#">Blogs</a
+          ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
+          <ul
+            class="absolute left-0 top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+          >
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 1
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 2
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 3
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 4
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 5
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>Option 6
+            </li>
+          </ul>
+        </li>
+        <li class="text-xs rounded p-2 cursor-pointer hover:bg-gray-100">
+          <a href="#">Contact</a>
+        </li>
+      </ul>
+
+      <ul class="flex">
+        <li
+          class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
+        >
+          <a href="#" class="flex"
+            ><img
+              class="w-4"
+              src="/assets/header_nav/svg/lang.svg.svg"
+              alt="" />EN
+            <i
+              class="fa-solid fa-caret-down px-1 self-center"
+              style="color: gray"
+            ></i
+          ></a>
+          <ul
+            class="absolute left-0 top-full hidden group-hover:grid group-hover:grid-cols-1 bg-white border rounded text-center shadow-lg mb-0 w-[100%] py-2"
+          >
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>ES
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>FR
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>HI
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>ZH
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>DE
+            </li>
+          </ul>
+        </li>
+        <li
+          class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
+        >
+          <a href="#">USD</a
+          ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
+          <ul
+            class="absolute left-0 top-full hidden group-hover:grid group-hover:grid-cols-1 bg-white border rounded text-center shadow-lg mb-0 w-[100%] py-2"
+          >
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>EUR
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>INR
+            </li>
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+              <a href=""></a>CNY
+            </li>
+          </ul>
+        </li>
+        <i
+          id="bulb"
+          title="Switch to dark/light mode"
+          class="bulb fa-solid fa-lightbulb fa-xl cursor-pointer p-2 self-center hover:scale-110"
+          onclick="toggleDarkMode()"
+          style="color: grey"
+        ></i>
+        <button
+          class="rounded-2xl outline outline-gray-200 px-4 text-xs hover:bg-gray-400 hover:text-white hover:underline"
+        >
+          Signin
+        </button>
+        <i
+          class="fa-regular fa-square-plus fa-2xl self-center p-2 hover:cursor-pointer hover:scale-110"
+          title="More items"
+          style="color: #ffd43b"
+        ></i>
+      </ul>
+    </header>
+    <main class="w-full flex flex-col items-center">
+      <!-- First section hero -->
+      <section
+        class="w-[65%] h-[70vh] flex mt-12 p-8 rounded-lg"
+        style="
+          background-image: url('/assets/sections/bg_hero.png');
+          background-size: cover;
+          background-position: center;
+        "
+      >
+        <section class="w-[50%] flex flex-col pt-12 text-left">
+          <button
+            class="bg-yellow-300 py-2 px-4 font-semibold w-fit rounded-2xl"
+          >
+            Luxury Travel Redefined
+          </button>
+          <h2 class="text-4xl font-bold py-4">
+            Your Passport to Global Glamour
+          </h2>
+          <ul class="px-2">
+            <li>Personalized travel Experiences</li>
+            <li>Expert Destination Knowledge</li>
+            <li>Exceptional Customer Service</li>
+          </ul>
+          <span class="mt-8">
+            <button class="w-32">
+              <img src="/assets/sections/playStore.png" alt="" />
+            </button>
+            <button class="w-32">
+              <img src="/assets/sections/appleStore.png" alt="" />
+            </button>
+          </span>
+        </section>
+        <section
+          class="bg-white flex flex-col justify-evenly px-4 rounded-lg w-[50%] h-[75%]"
+        >
+          <ul class="flex justify-evenly text-xs">
+            <li class="py-2 px-4 bg-black text-white rounded-2xl">Tours</li>
+            <li
+              class="py-2 px-4 cursor-pointer active:bg-black active:text-white"
+            >
+              Hotels
+            </li>
+            <li
+              class="py-2 px-4 cursor-pointer active:bg-black active:text-white"
+            >
+              Tickets
+            </li>
+            <li
+              class="py-2 px-4 cursor-pointer active:bg-black active:text-white"
+            >
+              Rental
+            </li>
+            <li
+              class="py-2 px-4 cursor-pointer active:bg-black active:text-white"
+            >
+              Activities
+            </li>
+          </ul>
+          <section
+            class="bg-gray-200 p-2 rounded-lg text-xs w-full grid grid-cols-2"
+          >
+            <div class="flex flex-col p-4 border-r-2 border-gray-400">
+              <p>Location</p>
+              <h2 class="font-bold">
+                New York, USA<i
+                  class="cursor-pointer fa-solid fa-caret-down px-1"
+                  style="color: gray"
+                ></i>
+              </h2>
+            </div>
+            <div class="flex flex-col p-4">
+              <p>Check In</p>
+              <input
+                class="font-bold bg-transparent cursor-pointer"
+                type="date"
+                value="2025-02-05"
+              />
+            </div>
+            <div class="flex flex-col p-4 border-r-2 border-gray-400">
+              <p>Check Out</p>
+              <input
+                class="font-bold bg-transparent cursor-pointer"
+                type="date"
+                value="2025-02-09"
+              />
+            </div>
+            <div class="flex flex-col p-4">
+              <p>Guests</p>
+              <h2 class="font-bold">
+                2 adults, 2 children<i
+                  class="cursor-pointer fa-solid fa-caret-down px-1"
+                  style="color: gray"
+                ></i>
+              </h2>
+            </div>
+          </section>
+          <section class="flex justify-between items-center">
+            <button
+              class="bg-black text-white p-2 rounded-2xl text-sm text-center flex items-center"
+            >
+              <i class="fa-solid fa-magnifying-glass px-1"></i>
+              <p class="px-1">Search</p>
+            </button>
+            <p class="text-gray-400 text-xs">
+              <i class="fa-solid fa-user px-1" style="color: #bdc0c7"></i>Need
+              some help
+            </p>
+          </section>
+        </section>
+      </section>
+
+      <!-- Second section after hero -->
+      <section
+        class="w-[65%] bg-gray-300 text-center mt-12 relative overflow-hidden"
+      >
+        <h2 class="text-2xl font-semibold">Popular Destinations</h2>
+        <p class="text-gray-500 text-sm">Navigate the globe with confidence</p>
+        
+      </section>
+
+      <script>
+        // below for including dark mode
+        tailwind.config = {
+          darkMode: "class",
+        };
+        function toggleDarkMode() {
+          document.documentElement.classList.toggle("dark");
+          document.getElementById("bulb").style.color == "yellow"
+            ? (document.getElementById("bulb").style.color = "grey")
+            : (document.getElementById("bulb").style.color = "yellow");
+        }
+
+        // for carousel scrolling
+       
+      </script>
+    </main>
+  </body>
 </html>
