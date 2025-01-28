@@ -16,13 +16,26 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+      rel="stylesheet"
+    />
     <style>
+      /* for hiding horizontal scrollbars on overflow */
+      .manrope-font {
+        font-family: "Manrope", serif;
+        font-optical-sizing: auto;
+        font-weight: 400;
+        font-style: normal;
+      }
       .scrollbar-hide::-webkit-scrollbar {
         display: none;
       }
     </style>
   </head>
-  <body class="">
+  <body class="manrope-font">
     <header
       class="h-[10vh] flex justify-between items-center px-8 dark:bg-gray-800 dark:text-white"
     >
@@ -370,7 +383,7 @@
       <section
         class="w-[65%] h-[70vh] flex mt-12 p-8 rounded-lg"
         style="
-          background-image: url('/assets/sections/bg_hero.png');
+          background-image: url('/assets/section1/bg_hero.png');
           background-size: cover;
           background-position: center;
         "
@@ -391,10 +404,10 @@
           </ul>
           <span class="mt-8">
             <button class="w-32">
-              <img src="/assets/sections/playStore.png" alt="" />
+              <img src="/assets/section2/playStore.png" alt="" />
             </button>
             <button class="w-32">
-              <img src="/assets/sections/appleStore.png" alt="" />
+              <img src="/assets/section2/appleStore.png" alt="" />
             </button>
           </span>
         </section>
@@ -477,15 +490,1168 @@
         </section>
       </section>
 
-      <!-- Second section after hero -->
-      <section
-        class="w-[65%] bg-gray-300 text-center mt-12 relative overflow-hidden"
-      >
+      <!-- Second section -->
+      <section class="w-[65%] text-center my-16 relative overflow-hidden">
         <h2 class="text-2xl font-semibold">Popular Destinations</h2>
         <p class="text-gray-500 text-sm">Navigate the globe with confidence</p>
-        
+        <div
+          class="flex overflow-x-scroll max-w-full scrollbar-hide space-x-8 mx-10 mt-4 text-xs"
+        >
+          <figure class="flex-shrink-0 w-24">
+            <img
+              class="rounded-full"
+              src="/assets/section2/eiffel-tower.png.svg"
+              alt=""
+            />
+            <figcaption>Effiel Tower</figcaption>
+            <figcaption>355 Tours</figcaption>
+          </figure>
+          <figure class="flex-shrink-0 w-24">
+            <img
+              class="rounded-full"
+              src="/assets/section2/Container.svg"
+              alt=""
+            />
+            <figcaption>Machu Picchu</figcaption>
+            <figcaption>29 Tours</figcaption>
+          </figure>
+          <figure class="flex-shrink-0 w-24">
+            <img
+              class="rounded-full"
+              src="/assets/section2/GreatWall.png.svg"
+              alt=""
+            />
+            <figcaption>Great Wall</figcaption>
+            <figcaption>230 Tours</figcaption>
+          </figure>
+          <figure class="flex-shrink-0 w-24">
+            <img
+              class="rounded-full"
+              src="/assets/section2/liberty.png"
+              alt=""
+            />
+            <figcaption>Statue of Liberty</figcaption>
+            <figcaption>80 Tours</figcaption>
+          </figure>
+          <figure class="flex-shrink-0 w-24">
+            <img class="rounded-full" src="/assets/section2/taj.png" alt="" />
+            <figcaption>Taj Mahal</figcaption>
+            <figcaption>95 Tours</figcaption>
+          </figure>
+          <figure class="flex-shrink-0 w-24">
+            <img class="rounded-full" src="/assets/section2/opera.png" alt="" />
+            <figcaption>Opera House</figcaption>
+            <figcaption>40 Tours</figcaption>
+          </figure>
+          <figure class="flex-shrink-0 w-24">
+            <img
+              class="rounded-full"
+              src="/assets/section2/collosium.png"
+              alt=""
+            />
+            <figcaption>Colosseum</figcaption>
+            <figcaption>155 Tours</figcaption>
+          </figure>
+          <figure class="flex-shrink-0 w-24">
+            <img
+              class="rounded-full"
+              src="/assets/section2/grandCanyon.png"
+              alt=""
+            />
+            <figcaption>Grand Canyon</figcaption>
+            <figcaption>224 Tours</figcaption>
+          </figure>
+          <button
+            class="bg-gray-700 text-white self-center h-fit p-2 absolute left-[-25px]"
+          >
+            &lt;
+          </button>
+          <button
+            class="bg-gray-700 text-white self-center h-fit p-2 absolute right-0"
+          >
+            &gt;
+          </button>
+        </div>
       </section>
 
+      <!-- Third section -->
+      <section class="w-[65%] text-center">
+        <h2 class="text-3xl font-bold">Recommended For You</h2>
+        <p class="text-sm text-gray-500">
+          The best booking platform you can trust
+        </p>
+        <section class="grid grid-cols-3 gap-4 my-8">
+          <div class="flex flex-col items-center text-left">
+            <img
+              class="object-cover w-full h-full rounded-t-3xl"
+              src="/assets/section3/first.png"
+              alt=""
+            />
+            <div
+              class="flex flex-col rounded-3xl border border-gray-300 relative bottom-4 bg-white p-8"
+            >
+              <h3 class="text-lg font-bold">
+                California Sunset/Twilight Boat Cruise
+              </h3>
+              <h3 class="text-gray-500 flex justify-between">
+                <p>2 days 3 nights</p>
+                <p>4-6 guest</p>
+              </h3>
+              <h3 class="flex justify-between mt-8">
+                <p class="font-bold text-lg">
+                  $48.25 <span class="text-sm text-gray-500">/person</span>
+                </p>
+                <button
+                  class="bg-gray-200 p-2 px-4 text-sm rounded-3xl font-semibold"
+                >
+                  Book Now
+                </button>
+              </h3>
+            </div>
+          </div>
+          <div class="flex flex-col items-center text-left">
+            <img
+              class="object-cover w-full h-full rounded-t-3xl"
+              src="/assets/section3/first.png"
+              alt=""
+            />
+            <div
+              class="flex flex-col rounded-3xl border border-gray-300 relative bottom-4 bg-white p-8"
+            >
+              <h3 class="text-lg font-bold">
+                California Sunset/Twilight Boat Cruise
+              </h3>
+              <h3 class="text-gray-500 flex justify-between">
+                <p>2 days 3 nights</p>
+                <p>4-6 guest</p>
+              </h3>
+              <h3 class="flex justify-between mt-8">
+                <p class="font-bold text-lg">
+                  $48.25 <span class="text-sm text-gray-500">/person</span>
+                </p>
+                <button
+                  class="bg-gray-200 p-2 px-4 text-sm rounded-3xl font-semibold"
+                >
+                  Book Now
+                </button>
+              </h3>
+            </div>
+          </div>
+          <div class="flex flex-col items-center text-left">
+            <img
+              class="object-cover w-full h-full rounded-t-3xl"
+              src="/assets/section3/first.png"
+              alt=""
+            />
+            <div
+              class="flex flex-col rounded-3xl border border-gray-300 relative bottom-4 bg-white p-8"
+            >
+              <h3 class="text-lg font-bold">
+                California Sunset/Twilight Boat Cruise
+              </h3>
+              <h3 class="text-gray-500 flex justify-between">
+                <p>2 days 3 nights</p>
+                <p>4-6 guest</p>
+              </h3>
+              <h3 class="flex justify-between mt-8">
+                <p class="font-bold text-lg">
+                  $48.25 <span class="text-sm text-gray-500">/person</span>
+                </p>
+                <button
+                  class="bg-gray-200 p-2 px-4 text-sm rounded-3xl font-semibold"
+                >
+                  Book Now
+                </button>
+              </h3>
+            </div>
+          </div>
+          <div class="flex flex-col items-center text-left">
+            <img
+              class="object-cover w-full h-full rounded-t-3xl"
+              src="/assets/section3/first.png"
+              alt=""
+            />
+            <div
+              class="flex flex-col rounded-3xl border border-gray-300 relative bottom-4 bg-white p-8"
+            >
+              <h3 class="text-lg font-bold">
+                California Sunset/Twilight Boat Cruise
+              </h3>
+              <h3 class="text-gray-500 flex justify-between">
+                <p>2 days 3 nights</p>
+                <p>4-6 guest</p>
+              </h3>
+              <h3 class="flex justify-between mt-8">
+                <p class="font-bold text-lg">
+                  $48.25 <span class="text-sm text-gray-500">/person</span>
+                </p>
+                <button
+                  class="bg-gray-200 p-2 px-4 text-sm rounded-3xl font-semibold"
+                >
+                  Book Now
+                </button>
+              </h3>
+            </div>
+          </div>
+          <div class="flex flex-col items-center text-left">
+            <img
+              class="object-cover w-full h-full rounded-t-3xl"
+              src="/assets/section3/first.png"
+              alt=""
+            />
+            <div
+              class="flex flex-col rounded-3xl border border-gray-300 relative bottom-4 bg-white p-8"
+            >
+              <h3 class="text-lg font-bold">
+                California Sunset/Twilight Boat Cruise
+              </h3>
+              <h3 class="text-gray-500 flex justify-between">
+                <p>2 days 3 nights</p>
+                <p>4-6 guest</p>
+              </h3>
+              <h3 class="flex justify-between mt-8">
+                <p class="font-bold text-lg">
+                  $48.25 <span class="text-sm text-gray-500">/person</span>
+                </p>
+                <button
+                  class="bg-gray-200 p-2 px-4 text-sm rounded-3xl font-semibold"
+                >
+                  Book Now
+                </button>
+              </h3>
+            </div>
+          </div>
+          <div class="flex flex-col items-center text-left">
+            <img
+              class="object-cover w-full h-full rounded-t-3xl"
+              src="/assets/section3/first.png"
+              alt=""
+            />
+            <div
+              class="flex flex-col rounded-3xl border border-gray-300 relative bottom-4 bg-white p-8"
+            >
+              <h3 class="text-lg font-bold">
+                California Sunset/Twilight Boat Cruise
+              </h3>
+              <h3 class="text-gray-500 flex justify-between">
+                <p>2 days 3 nights</p>
+                <p>4-6 guest</p>
+              </h3>
+              <h3 class="flex justify-between mt-8">
+                <p class="font-bold text-lg">
+                  $48.25 <span class="text-sm text-gray-500">/person</span>
+                </p>
+                <button
+                  class="bg-gray-200 p-2 px-4 text-sm rounded-3xl font-semibold"
+                >
+                  Book Now
+                </button>
+              </h3>
+            </div>
+          </div>
+        </section>
+        <button class="bg-black text-md text-white p-4 rounded-3xl">
+          Load more tours
+        </button>
+      </section>
+
+      <!-- Fourth section -->
+      <section
+        class="w-[65%] py-16 px-28 rounded-2xl grid grid-cols-4 h-fit text-center my-16"
+        style="
+          background-image: url('/assets/section4/bgImage.png');
+          background-size: cover;
+          background-position: center;
+        "
+      >
+        <div class="flex flex-col text-white">
+          <h2 class="text-4xl font-bold">168k</h2>
+          <p class="text-lg font-semibold">Happy Clients</p>
+        </div>
+        <div class="flex flex-col text-white">
+          <h2 class="text-4xl font-bold">+45k</h2>
+          <p class="text-lg font-semibold">Destinations</p>
+        </div>
+        <div class="flex flex-col text-white">
+          <h2 class="text-4xl font-bold">+49</h2>
+          <p class="text-lg font-semibold">Global Branches</p>
+        </div>
+        <div class="flex flex-col text-white">
+          <h2 class="text-4xl font-bold">+26k</h2>
+          <p class="text-lg font-semibold">Campains</p>
+        </div>
+      </section>
+
+      <!-- Fifth section -->
+      <section class="w-[65%] my-16 text-center">
+        <h2 class="text-4xl font-bold">Flight Offer Deals</h2>
+        <p class="text-gray-500 text-sm">
+          Competitive fares for your route-specific searches.
+        </p>
+        <section class="grid grid-cols-2 my-8 gap-4">
+          <div class="flex items-center text-left w-full h-64">
+            <img
+              class="object-cover w-2/5 rounded-l-3xl h-full"
+              src="/assets/section5/denmark.png"
+              alt=""
+            />
+            <div
+              class="flex flex-col justify-evenly h-full w-full relative left-[-24px] border border-gray-300 bg-white p-4 rounded-3xl"
+            >
+              <div class="flex flex-col">
+                <div class="flex justify-between text-xs text-gray-500">
+                  <p>09 Feb 2025</p>
+                  <p>12 Feb 2025</p>
+                </div>
+                <div class="flex justify-between font-bold text-lg">
+                  <p>Denmark</p>
+                  <p>&gt;</p>
+                  <p>New York</p>
+                </div>
+              </div>
+              <div class="flex flex-col">
+                <div class="flex justify-between text-xs text-gray-500">
+                  <p>Business</p>
+                  <p class="text-gray-200">|</p>
+                  <p>Business</p>
+                </div>
+                <div class="flex justify-between font-bold text-lg">
+                  <p>$288.15</p>
+                  <p>$288.15</p>
+                </div>
+              </div>
+              <div
+                class="flex justify-between text-xs text-gray-500 items-center"
+              >
+                <p>18 seats left</p>
+                <button
+                  class="font-semibold p-2 bg-gray-200 rounded-2xl text-black"
+                >
+                  Book now
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center text-left w-full h-64">
+            <img
+              class="object-cover w-2/5 rounded-l-3xl h-full"
+              src="/assets/section5/denmark.png"
+              alt=""
+            />
+            <div
+              class="flex flex-col justify-evenly h-full w-full relative left-[-24px] border border-gray-300 bg-white p-4 rounded-3xl"
+            >
+              <div class="flex flex-col">
+                <div class="flex justify-between text-xs text-gray-500">
+                  <p>09 Feb 2025</p>
+                  <p>12 Feb 2025</p>
+                </div>
+                <div class="flex justify-between font-bold text-lg">
+                  <p>Denmark</p>
+                  <p>&gt;</p>
+                  <p>New York</p>
+                </div>
+              </div>
+              <div class="flex flex-col">
+                <div class="flex justify-between text-xs text-gray-500">
+                  <p>Business</p>
+                  <p class="text-gray-200">|</p>
+                  <p>Business</p>
+                </div>
+                <div class="flex justify-between font-bold text-lg">
+                  <p>$288.15</p>
+                  <p>$288.15</p>
+                </div>
+              </div>
+              <div
+                class="flex justify-between text-xs text-gray-500 items-center"
+              >
+                <p>18 seats left</p>
+                <button
+                  class="font-semibold p-2 bg-gray-200 rounded-2xl text-black"
+                >
+                  Book now
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center text-left w-full h-64">
+            <img
+              class="object-cover w-2/5 rounded-l-3xl h-full"
+              src="/assets/section5/denmark.png"
+              alt=""
+            />
+            <div
+              class="flex flex-col justify-evenly h-full w-full relative left-[-24px] border border-gray-300 bg-white p-4 rounded-3xl"
+            >
+              <div class="flex flex-col">
+                <div class="flex justify-between text-xs text-gray-500">
+                  <p>09 Feb 2025</p>
+                  <p>12 Feb 2025</p>
+                </div>
+                <div class="flex justify-between font-bold text-lg">
+                  <p>Denmark</p>
+                  <p>&gt;</p>
+                  <p>New York</p>
+                </div>
+              </div>
+              <div class="flex flex-col">
+                <div class="flex justify-between text-xs text-gray-500">
+                  <p>Business</p>
+                  <p class="text-gray-200">|</p>
+                  <p>Business</p>
+                </div>
+                <div class="flex justify-between font-bold text-lg">
+                  <p>$288.15</p>
+                  <p>$288.15</p>
+                </div>
+              </div>
+              <div
+                class="flex justify-between text-xs text-gray-500 items-center"
+              >
+                <p>18 seats left</p>
+                <button
+                  class="font-semibold p-2 bg-gray-200 rounded-2xl text-black"
+                >
+                  Book now
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center text-left w-full h-64">
+            <img
+              class="object-cover w-2/5 rounded-l-3xl h-full"
+              src="/assets/section5/denmark.png"
+              alt=""
+            />
+            <div
+              class="flex flex-col justify-evenly h-full w-full relative left-[-24px] border border-gray-300 bg-white p-4 rounded-3xl"
+            >
+              <div class="flex flex-col">
+                <div class="flex justify-between text-xs text-gray-500">
+                  <p>09 Feb 2025</p>
+                  <p>12 Feb 2025</p>
+                </div>
+                <div class="flex justify-between font-bold text-lg">
+                  <p>Denmark</p>
+                  <p>&gt;</p>
+                  <p>New York</p>
+                </div>
+              </div>
+              <div class="flex flex-col">
+                <div class="flex justify-between text-xs text-gray-500">
+                  <p>Business</p>
+                  <p class="text-gray-200">|</p>
+                  <p>Business</p>
+                </div>
+                <div class="flex justify-between font-bold text-lg">
+                  <p>$288.15</p>
+                  <p>$288.15</p>
+                </div>
+              </div>
+              <div
+                class="flex justify-between text-xs text-gray-500 items-center"
+              >
+                <p>18 seats left</p>
+                <button
+                  class="font-semibold p-2 bg-gray-200 rounded-2xl text-black"
+                >
+                  Book now
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="flex justify-center">
+          <button class="p-2 m-2 text-black rounded-3xl w-8 bg-gray-200">
+            &lt;
+          </button>
+          <button class="p-2 m-2 text-black rounded-3xl w-8 bg-gray-200">
+            &gt;
+          </button>
+        </div>
+      </section>
+
+      <!-- Sixth section -->
+      <section class="w-[65%] my-16 text-center flex">
+        <section class="w-3/5 h-full">
+          <div class="grid grid-cols-2 gap-2">
+            <div
+              class="row-span-2 text-left p-4 rounded-3xl flex flex-col bg-[#a8baf9]"
+              style="
+                background-image: url('assets/section6/bg_support.png');
+                background-size: contain;
+                background-position: center;
+                background-repeat: no-repeat;
+              "
+            >
+              <p class="px-2 font-bold text-lg">24/7 Support</p>
+              <p class="px-2 text-xs">
+                We are here to help, before, during, and even after your trip.
+              </p>
+              <img
+                class="w-5/6 rounded-3xl p-2"
+                src="/assets/section6/support.png"
+                alt=""
+              />
+              <img
+                class="w-5/6 rounded-3xl p-2"
+                src="/assets/section6/support2.png"
+                alt=""
+              />
+            </div>
+            <div
+              class="flex flex-col p-4 rounded-3xl text-left bg-[#d4f6c0]"
+              style="
+                background-image: url('/assets/section6/airplane.png');
+                background-size: contain;
+                background-position: center;
+                background-repeat: no-repeat;
+              "
+            >
+              <h2 class="font-bold text-lg">Best Price</h2>
+              <p class="text-xs w-4/5">
+                Price match within 48 hours of order confirmation
+              </p>
+              <button
+                class="bg-[#fefa17] text-sm font-semibold w-fit p-2 rounded-2xl"
+              >
+                View more
+              </button>
+            </div>
+            <div
+              class="flex flex-col p-4 rounded-3xl text-left bg-[#a8e2ef]"
+              style="
+                background-image: url('/assets/section6/tree.png');
+                background-size: cover;
+                background-position: center;
+              "
+            >
+              <p class="text-xs">Save your time!</p>
+              <h2 class="font-bold text-lg">
+                Explore, Book, Soar: Your Journey Awaits!
+              </h2>
+              <button
+                class="bg-[#fefa17] text-sm font-semibold w-fit p-2 rounded-2xl"
+              >
+                View more
+              </button>
+            </div>
+          </div>
+        </section>
+        <div
+          class="w-2/5 scale-[1.25]"
+          style="
+            background-image: url('/assets/section6/travellers.png');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+          "
+        ></div>
+      </section>
+
+      <!-- Seventh section -->
+      <section class="w-full bg-[#fff0ec] flex justify-center">
+        <section class="w-[65%] my-16 text-center flex">
+          <div class="w-1/3">
+            <figure>
+              <img
+                class="w-full rounded-3xl"
+                src="/assets/section7/leftSide.png"
+                alt=""
+              />
+            </figure>
+          </div>
+          <div class="w-2/3 flex flex-col text-left">
+            <h2 class="text-4xl font-bold">You will love us</h2>
+            <p>Because more than 268 other customers have loved us too</p>
+            <div class="grid grid-cols-2 my-8">
+              <div class="flex p-2">
+                <div class="">
+                  <figure>
+                    <img
+                      class="w-20 p-2 bg-white rounded-md"
+                      src="/assets/section7/secure.png"
+                      alt=""
+                    />
+                  </figure>
+                </div>
+                <div class="flex flex-col justify-evenly">
+                  <h3 class="text-md font-bold px-2">Security Assurance</h3>
+                  <p class="text-gray-500 text-xs p-2">
+                    Demonstrates commitment to user data security through
+                    encryption and secure payment practices
+                  </p>
+                  <p class="text-xs px-2">Learn more</p>
+                </div>
+              </div>
+              <div class="flex p-2">
+                <div class="">
+                  <figure>
+                    <img
+                      class="w-20 p-2 bg-white rounded-md"
+                      src="/assets/section7/secure.png"
+                      alt=""
+                    />
+                  </figure>
+                </div>
+                <div class="flex flex-col justify-evenly">
+                  <h3 class="text-md font-bold px-2">Security Assurance</h3>
+                  <p class="text-gray-500 text-xs p-2">
+                    Demonstrates commitment to user data security through
+                    encryption and secure payment practices
+                  </p>
+                  <p class="text-xs px-2">Learn more</p>
+                </div>
+              </div>
+              <div class="flex p-2">
+                <div class="">
+                  <figure>
+                    <img
+                      class="w-20 p-2 bg-white rounded-md"
+                      src="/assets/section7/secure.png"
+                      alt=""
+                    />
+                  </figure>
+                </div>
+                <div class="flex flex-col justify-evenly">
+                  <h3 class="text-md font-bold px-2">Security Assurance</h3>
+                  <p class="text-gray-500 text-xs p-2">
+                    Demonstrates commitment to user data security through
+                    encryption and secure payment practices
+                  </p>
+                  <p class="text-xs px-2">Learn more</p>
+                </div>
+              </div>
+              <div class="flex p-2">
+                <div class="">
+                  <figure>
+                    <img
+                      class="w-20 p-2 bg-white rounded-md"
+                      src="/assets/section7/secure.png"
+                      alt=""
+                    />
+                  </figure>
+                </div>
+                <div class="flex flex-col justify-evenly">
+                  <h3 class="text-md font-bold px-2">Security Assurance</h3>
+                  <p class="text-gray-500 text-xs p-2">
+                    Demonstrates commitment to user data security through
+                    encryption and secure payment practices
+                  </p>
+                  <p class="text-xs px-2">Learn more</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Eighth section -->
+      <section class="w-[65%] my-16 text-center flex flex-col">
+        <h2 class="text-4xl font-bold">Popular Destinations</h2>
+        <p class="text-gray-500 my-2">
+          Favorite destinations based on customer reviews
+        </p>
+        <div class="flex justify-center my-2">
+          <button class="bg-gray-200 p-2 m-2 text-xs rounded-2xl">
+            Categories<i
+              class="fa-solid fa-caret-down px-1"
+              style="color: gray"
+            ></i>
+          </button>
+          <button class="bg-gray-200 p-2 m-2 text-xs rounded-2xl">
+            Duration<i
+              class="fa-solid fa-caret-down px-1"
+              style="color: gray"
+            ></i>
+          </button>
+          <button class="bg-gray-200 p-2 m-2 text-xs rounded-2xl">
+            Review/Rating<i
+              class="fa-solid fa-caret-down px-1"
+              style="color: gray"
+            ></i>
+          </button>
+          <button class="bg-gray-200 p-2 m-2 text-xs rounded-2xl">
+            Price range<i
+              class="fa-solid fa-caret-down px-1"
+              style="color: gray"
+            ></i>
+          </button>
+        </div>
+        <div class="grid grid-cols-4 gap-2 my-4">
+          <div
+            class="border border-solid text-left border-gray-200 rounded-2xl p-2"
+          >
+            <figure>
+              <img
+                class="rounded-2xl"
+                src="assets/section8/venice.png"
+                alt=""
+              />
+            </figure>
+            <h3 class="font-bold">Venice</h3>
+            <div class="flex items-center justify-between">
+              <p class="text-gray-500 text-xs">356 tours, 48 activities</p>
+              <button
+                class="bg-gray-100 text-black self-center rounded-3xl p-1 px-2 text-xs"
+              >
+                &gt;
+              </button>
+            </div>
+          </div>
+          <div
+            class="border border-solid text-left border-gray-200 rounded-2xl p-2"
+          >
+            <figure>
+              <img
+                class="rounded-2xl"
+                src="assets/section8/venice.png"
+                alt=""
+              />
+            </figure>
+            <h3 class="font-bold">Venice</h3>
+            <div class="flex items-center justify-between">
+              <p class="text-gray-500 text-xs">356 tours, 48 activities</p>
+              <button
+                class="bg-gray-100 text-black self-center rounded-3xl p-1 px-2 text-xs"
+              >
+                &gt;
+              </button>
+            </div>
+          </div>
+          <div
+            class="border border-solid text-left border-gray-200 rounded-2xl p-2"
+          >
+            <figure>
+              <img
+                class="rounded-2xl"
+                src="assets/section8/venice.png"
+                alt=""
+              />
+            </figure>
+            <h3 class="font-bold">Venice</h3>
+            <div class="flex items-center justify-between">
+              <p class="text-gray-500 text-xs">356 tours, 48 activities</p>
+              <button
+                class="bg-gray-100 text-black self-center rounded-3xl p-1 px-2 text-xs"
+              >
+                &gt;
+              </button>
+            </div>
+          </div>
+          <div
+            class="border border-solid text-left border-gray-200 rounded-2xl p-2"
+          >
+            <figure>
+              <img
+                class="rounded-2xl"
+                src="assets/section8/venice.png"
+                alt=""
+              />
+            </figure>
+            <h3 class="font-bold">Venice</h3>
+            <div class="flex items-center justify-between">
+              <p class="text-gray-500 text-xs">356 tours, 48 activities</p>
+              <button
+                class="bg-gray-100 text-black self-center rounded-3xl p-1 px-2 text-xs"
+              >
+                &gt;
+              </button>
+            </div>
+          </div>
+          <div
+            class="border border-solid text-left border-gray-200 rounded-2xl p-2"
+          >
+            <figure>
+              <img
+                class="rounded-2xl"
+                src="assets/section8/venice.png"
+                alt=""
+              />
+            </figure>
+            <h3 class="font-bold">Venice</h3>
+            <div class="flex items-center justify-between">
+              <p class="text-gray-500 text-xs">356 tours, 48 activities</p>
+              <button
+                class="bg-gray-100 text-black self-center rounded-3xl p-1 px-2 text-xs"
+              >
+                &gt;
+              </button>
+            </div>
+          </div>
+          <div
+            class="border border-solid text-left border-gray-200 rounded-2xl p-2"
+          >
+            <figure>
+              <img
+                class="rounded-2xl"
+                src="assets/section8/venice.png"
+                alt=""
+              />
+            </figure>
+            <h3 class="font-bold">Venice</h3>
+            <div class="flex items-center justify-between">
+              <p class="text-gray-500 text-xs">356 tours, 48 activities</p>
+              <button
+                class="bg-gray-100 text-black self-center rounded-3xl p-1 px-2 text-xs"
+              >
+                &gt;
+              </button>
+            </div>
+          </div>
+          <div
+            class="border border-solid text-left border-gray-200 rounded-2xl p-2"
+          >
+            <figure>
+              <img
+                class="rounded-2xl"
+                src="assets/section8/venice.png"
+                alt=""
+              />
+            </figure>
+            <h3 class="font-bold">Venice</h3>
+            <div class="flex items-center justify-between">
+              <p class="text-gray-500 text-xs">356 tours, 48 activities</p>
+              <button
+                class="bg-gray-100 text-black self-center rounded-3xl p-1 px-2 text-xs"
+              >
+                &gt;
+              </button>
+            </div>
+          </div>
+          <div
+            class="border border-solid text-left border-gray-200 rounded-2xl p-2"
+          >
+            <figure>
+              <img
+                class="rounded-2xl"
+                src="assets/section8/venice.png"
+                alt=""
+              />
+            </figure>
+            <h3 class="font-bold">Venice</h3>
+            <div class="flex items-center justify-between">
+              <p class="text-gray-500 text-xs">356 tours, 48 activities</p>
+              <button
+                class="bg-gray-100 text-black self-center rounded-3xl p-1 px-2 text-xs"
+              >
+                &gt;
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nineth section -->
+      <section class="w-full bg-black flex justify-center">
+        <section class="w-[65%] my-16 text-center flex flex-col items-center">
+          <button
+            class="bg-[#fefa17] p-2 px-4 rounded-2xl text-black w-fit text-sm font-semibold"
+          >
+            Video Gallery
+          </button>
+          <p class="text-white text-3xl font-semibold">Journey to the Most</p>
+          <p class="text-white text-3xl font-semibold">
+            Beautiful Places on Earth
+          </p>
+          <div class="grid grid-cols-12 gap-4 w-full my-8">
+            <figure class="col-span-6 row-span-2">
+              <img src="assets/section9/c1.png" alt="" />
+            </figure>
+            <figure class="col-span-3 row-span-1">
+              <img src="assets/section9/c2.png" alt="" />
+            </figure>
+            <figure class="col-span-3 row-span-1">
+              <img class="h-full" src="assets/section9/c3.png" alt="" />
+            </figure>
+            <figure class="col-span-3 row-span-1">
+              <img class="h-full" src="assets/section9/c4.png" alt="" />
+            </figure>
+            <figure class="col-span-3 row-span-1">
+              <img class="h-full" src="assets/section9/c5.png" alt="" />
+            </figure>
+          </div>
+          <button
+            class="bg-[#fefa17] p-2 px-4 rounded-2xl text-black w-fit text-sm font-semibold"
+          >
+            Load More Tours
+          </button>
+        </section>
+      </section>
+
+      <!-- Tenth section -->
+      <section class="w-full flex justify-center border border-b">
+        <section class="w-[65%] my-16 text-center items-center flex flex-col">
+          <h2 class="font-bold text-4xl">Frequently Asked Questions</h2>
+          <p class="text-gray-400 text-sm mt-2">
+            You need to come at least once in your life
+          </p>
+          <div class="flex flex-wrap gap-2 justify-center w-[80%] mt-2">
+            <button
+              class="p-2 text-xs flex items-center font-semibold border border-solid border-gray-200"
+            >
+              <img class="px-2" src="/assets/section10/SVG.png" alt="" />Tours
+              Booking
+            </button>
+            <button
+              class="p-2 text-xs flex items-center font-semibold border border-solid border-gray-200"
+            >
+              <img class="px-2" src="/assets/section10/SVG.png" alt="" />Tours
+              Booking
+            </button>
+            <button
+              class="p-2 text-xs flex items-center font-semibold border border-solid border-gray-200"
+            >
+              <img class="px-2" src="/assets/section10/SVG.png" alt="" />Tours
+              Booking
+            </button>
+            <button
+              class="p-2 text-xs flex items-center font-semibold border border-solid border-gray-200"
+            >
+              <img class="px-2" src="/assets/section10/SVG.png" alt="" />Tours
+              Booking
+            </button>
+            <button
+              class="p-2 text-xs flex items-center font-semibold border border-solid border-gray-200"
+            >
+              <img class="px-2" src="/assets/section10/SVG.png" alt="" />Tours
+              Booking
+            </button>
+            <button
+              class="p-2 text-xs flex items-center font-semibold border border-solid border-gray-200"
+            >
+              <img class="px-2" src="/assets/section10/SVG.png" alt="" />Tours
+              Booking
+            </button>
+            <button
+              class="p-2 text-xs flex items-center font-semibold border border-solid border-gray-200"
+            >
+              <img class="px-2" src="/assets/section10/SVG.png" alt="" />Tours
+              Booking
+            </button>
+          </div>
+          <div
+            class="flex flex-col border border-solid rounded-t-2xl border-gray-200 w-[90%] my-12"
+          >
+            <div
+              class="flex w-full rounded-t-2xl bg-gray-100 pt-8 pb-4 items-center font-extrabold"
+            >
+              <p class="w-2/12 text-3xl">01</p>
+              <p class="w-8/12 text-left">
+                How do I make a reservation on your website
+              </p>
+              <p class="w-2/12">
+                <button class="bg-black rounded-sm text-white px-2 font-normal">
+                  X
+                </button>
+              </p>
+            </div>
+            <div
+              class="flex text-xs text-gray-400 bg-gray-100 pb-8 border border-solid border-gray-200 justify-center"
+            >
+              <p class="w-8/12">
+                Provide a step-by-step guide on how users can browse and book
+                travel services on your platform. Include information on
+                searching for destinations, choosing accommodation, and
+                completing the booking process. Mention any special features or
+                tools that can help users find the best deals.
+              </p>
+            </div>
+            <div
+              class="flex w-full py-8 items-center border border-gray-200 font-extrabold"
+            >
+              <p class="w-2/12 text-3xl">02</p>
+              <p class="w-8/12 text-left">
+                What documents do I need for my trip, and how do I obtain them?
+              </p>
+              <p class="w-2/12">
+                <button class="bg-gray-200 rounded-sm text-black px-2 text-lg">
+                  +
+                </button>
+              </p>
+            </div>
+            <div
+              class="flex w-full border border-gray-200 py-8 items-center font-extrabold"
+            >
+              <p class="w-2/12 text-3xl">03</p>
+              <p class="w-8/12 text-left">
+                What documents do I need for my trip, and how do I obtain them?
+              </p>
+              <p class="w-2/12">
+                <button class="bg-gray-200 rounded-sm text-black px-2 text-lg">
+                  +
+                </button>
+              </p>
+            </div>
+            <div
+              class="flex w-full border border-gray-200 py-8 items-center font-extrabold"
+            >
+              <p class="w-2/12 text-3xl">04</p>
+              <p class="w-8/12 text-left">
+                What documents do I need for my trip, and how do I obtain them?
+              </p>
+              <p class="w-2/12">
+                <button class="bg-gray-200 rounded-sm text-black px-2 text-lg">
+                  +
+                </button>
+              </p>
+            </div>
+            <div
+              class="flex w-full border border-gray-200 py-8 items-center font-extrabold"
+            >
+              <p class="w-2/12 text-3xl">05</p>
+              <p class="w-8/12 text-left">
+                What documents do I need for my trip, and how do I obtain them?
+              </p>
+              <p class="w-2/12">
+                <button class="bg-gray-200 rounded-sm text-black px-2 text-lg">
+                  +
+                </button>
+              </p>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Eleventh section -->
+      <section class="w-[65%] my-16 flex flex-col">
+        <h2 class="text-4xl font-extrabold">News, Tips & Guides</h2>
+        <div class="flex justify-between items-center">
+          <p class="text-gray-500 text-sm mt-2">
+            Favorite destinations based on customer reviews
+          </p>
+          <button class="bg-black p-3 text-white w-fit text-sm rounded-2xl">
+            View More -&gt;
+          </button>
+        </div>
+        <div class="my-8 grid grid-cols-3 gap-4">
+          <div class="flex flex-col items-center text-left">
+            <img
+              class="object-cover w-full h-full rounded-t-3xl"
+              src="/assets/section11/tourists.png"
+              alt=""
+            />
+            <div
+              class="flex w-full flex-col rounded-3xl border border-gray-300 relative bottom-4 bg-white p-4 text-start"
+            >
+              <div class="flex text-xs justify-evenly">
+                <p>15 Feb 2025</p>
+                <p>8 mins</p>
+                <p>23 comments</p>
+              </div>
+               <p class="text-sm font-semibold mt-2">Ultimate Travel Planning Guide:</p>
+               <p class="text-sm font-semibold">10 Tips for a Seamless Journey</p>
+               <div class="flex justify-between mt-4">
+                <figure class="flex text-xs items-center font-semibold">
+                  <img class="w-8 pr-2" src="assets/section11/user.png" alt="">
+                  <figcaption>Jimmy Dave</figcaption>
+                </figure>
+                <button
+                  class="bg-gray-200 p-2 px-4 text-xs rounded-3xl font-semibold"
+                >
+                  Book Now
+                </button>
+               </div>
+            </div>
+          </div>
+          <div class="flex flex-col items-center text-left">
+            <img
+              class="object-cover w-full h-full rounded-t-3xl"
+              src="/assets/section11/tourists.png"
+              alt=""
+            />
+            <div
+              class="flex w-full flex-col rounded-3xl border border-gray-300 relative bottom-4 bg-white p-4 text-start"
+            >
+              <div class="flex text-xs justify-evenly">
+                <p>15 Feb 2025</p>
+                <p>8 mins</p>
+                <p>23 comments</p>
+              </div>
+               <p class="text-sm font-semibold mt-2">Ultimate Travel Planning Guide:</p>
+               <p class="text-sm font-semibold">10 Tips for a Seamless Journey</p>
+               <div class="flex justify-between mt-4">
+                <figure class="flex text-xs items-center font-semibold">
+                  <img class="w-8 pr-2" src="assets/section11/user.png" alt="">
+                  <figcaption>Jimmy Dave</figcaption>
+                </figure>
+                <button
+                  class="bg-gray-200 p-2 px-4 text-xs rounded-3xl font-semibold"
+                >
+                  Book Now
+                </button>
+               </div>
+            </div>
+          </div>
+          <div class="flex flex-col items-center text-left">
+            <img
+              class="object-cover w-full h-full rounded-t-3xl"
+              src="/assets/section11/tourists.png"
+              alt=""
+            />
+            <div
+              class="flex w-full flex-col rounded-3xl border border-gray-300 relative bottom-4 bg-white p-4 text-start"
+            >
+              <div class="flex text-xs justify-evenly">
+                <p>15 Feb 2025</p>
+                <p>8 mins</p>
+                <p>23 comments</p>
+              </div>
+               <p class="text-sm font-semibold mt-2">Ultimate Travel Planning Guide:</p>
+               <p class="text-sm font-semibold">10 Tips for a Seamless Journey</p>
+               <div class="flex justify-between mt-4">
+                <figure class="flex text-xs items-center font-semibold">
+                  <img class="w-8 pr-2" src="assets/section11/user.png" alt="">
+                  <figcaption>Jimmy Dave</figcaption>
+                </figure>
+                <button
+                  class="bg-gray-200 p-2 px-4 text-xs rounded-3xl font-semibold"
+                >
+                  Book Now
+                </button>
+               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <section class="w-full flex justify-center border border-b" style="background-image: url('/assets/footer/footer.png'); background-size: contain; background-position: center; background-repeat: no-repeat;">
+        <ul class="w-[65%] my-16 text-center items-center flex justify-between" >
+          <li>What
+            <ul class="flex flex-col">
+              <li>Abc afdl</li>
+              <li>Abc afdl</li>
+              <li>Abc afdl</li>
+            </ul>
+          </li>
+    
+          <li>Services
+            <ul class="flex flex-col">
+              <li>Abc afdl</li>
+              <li>Abc afdl</li>
+              <li>Abc afdl</li>
+            </ul>
+          </li>
+          <li>
+            <ul class="flex flex-col">
+              <li>Abc afdl</li>
+              <li>Abc afdl</li>
+              <li>Abc afdl</li>
+            </ul>
+          </li>
+          <li>Subscribe for newsletter
+            <ul class="flex flex-col">
+              <li>Abc afdl</li>
+              <li>Abc afdl</li>
+              <li>Abc afdl</li>
+            </ul>
+          </li>
+          </ul>
+          
+      </section>
+      <!-- JS below -->
       <script>
         // below for including dark mode
         tailwind.config = {
@@ -497,9 +1663,6 @@
             ? (document.getElementById("bulb").style.color = "grey")
             : (document.getElementById("bulb").style.color = "yellow");
         }
-
-        // for carousel scrolling
-       
       </script>
     </main>
   </body>
