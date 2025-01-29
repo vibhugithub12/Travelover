@@ -3,12 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Travellover</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script
-      src="https://kit.fontawesome.com/1ff61a1f00.js"
-      crossorigin="anonymous"
-    ></script>
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -23,23 +19,25 @@
       rel="stylesheet"
     />
     <style>
-      /* for hiding horizontal scrollbars on overflow */
       .manrope-font {
         font-family: "Manrope", serif;
         font-optical-sizing: auto;
         font-weight: 400;
         font-style: normal;
       }
+       /* for hiding horizontal scrollbars on overflow */
       .scrollbar-hide::-webkit-scrollbar {
         display: none;
       }
+
     </style>
   </head>
-  <body class="manrope-font dark:bg-gray-800">
+
+  <body class="manrope-font dark:bg-gray-800 dark:text-white">
     <header
       class="h-[10vh] flex justify-between items-center px-8 dark:bg-gray-800 dark:text-white"
     >
-      <figure class="flex items-center">
+      <figure class="flex items-center md:w-2/12">
         <img
           src="./assets/header_nav/svg/logo.svg"
           alt="logo"
@@ -47,368 +45,370 @@
         />
         <h2 class="font-bold px-1">Travila</h2>
       </figure>
-      <nav>
-      <ul id="nav_ul" class="hidden absolute top-16 p-2 right-0 bg-gray-200 md:bg-transparent md:flex md:static">
-        <li
-          class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
+      <nav class="md:w-8/12">
+        <ul
+          id="nav_ul"
+          class="hidden absolute top-16 p-2 right-0 flex-wrap bg-gray-200 md:bg-transparent md:flex md:static"
         >
-          <a href="#">Home</a
-          ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
-          <ul
-            class="absolute top-[4px] right-[100px] md:left-0 md:top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+          <li
+            class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
           >
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 1
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 2
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 3
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 4
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 5
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 6
-            </li>
-          </ul>
-        </li>
-        <li
-          class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
-        >
-          <a href="#">Tours</a
-          ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
-          <ul
-            class="absolute top-[4px] right-[100px] md:left-0 md:top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+            <a href="#">Home</a
+            ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
+            <ul
+              class="absolute top-[4px] right-[100px] md:left-0 md:top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+            >
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 1
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 2
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 3
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 4
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 5
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 6
+              </li>
+            </ul>
+          </li>
+          <li
+            class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
           >
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 1
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 2
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 3
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 4
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 5
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 6
-            </li>
-          </ul>
-        </li>
-        <li
-          class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
-        >
-          <a href="#">Destinations</a
-          ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
-          <ul
-            class="absolute top-[4px] right-[100px] md:left-0 md:top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+            <a href="#">Tours</a
+            ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
+            <ul
+              class="absolute top-[4px] right-[100px] md:left-0 md:top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+            >
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 1
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 2
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 3
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 4
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 5
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 6
+              </li>
+            </ul>
+          </li>
+          <li
+            class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
           >
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 1
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 2
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 3
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 4
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 5
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 6
-            </li>
-          </ul>
-        </li>
-        <li
-          class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
-        >
-          <a href="#">Activities</a
-          ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
-          <ul
-            class="absolute top-[4px] right-[100px] md:left-0 md:top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+            <a href="#">Destinations</a
+            ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
+            <ul
+              class="absolute top-[4px] right-[100px] md:left-0 md:top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+            >
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 1
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 2
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 3
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 4
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 5
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 6
+              </li>
+            </ul>
+          </li>
+          <li
+            class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
           >
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 1
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 2
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 3
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 4
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 5
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 6
-            </li>
-          </ul>
-        </li>
-        <li
-          class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
-        >
-          <a href="#">Hotel</a
-          ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
-          <ul
-            class="absolute top-[4px] right-[100px] md:left-0 md:top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+            <a href="#">Activities</a
+            ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
+            <ul
+              class="absolute top-[4px] right-[100px] md:left-0 md:top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+            >
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 1
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 2
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 3
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 4
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 5
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 6
+              </li>
+            </ul>
+          </li>
+          <li
+            class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
           >
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 1
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 2
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 3
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 4
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 5
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 6
-            </li>
-          </ul>
-        </li>
-        <li
-          class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
-        >
-          <a href="#">Rental</a
-          ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
-          <ul
-            class="absolute top-[4px] right-[100px] md:left-0 md:top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+            <a href="#">Hotel</a
+            ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
+            <ul
+              class="absolute top-[4px] right-[100px] md:left-0 md:top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+            >
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 1
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 2
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 3
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 4
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 5
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 6
+              </li>
+            </ul>
+          </li>
+          <li
+            class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
           >
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 1
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 2
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 3
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 4
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 5
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 6
-            </li>
-          </ul>
-        </li>
-        <li
-          class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
-        >
-          <a href="#">Tickets</a
-          ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
-          <ul
-            class="absolute top-[4px] right-[100px] md:left-0 md:top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+            <a href="#">Rental</a
+            ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
+            <ul
+              class="absolute top-[4px] right-[100px] md:left-0 md:top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+            >
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 1
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 2
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 3
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 4
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 5
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 6
+              </li>
+            </ul>
+          </li>
+          <li
+            class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
           >
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 1
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 2
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 3
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 4
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 5
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 6
-            </li>
-          </ul>
-        </li>
-        <li
-          class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
-        >
-          <a href="#">Pages</a
-          ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
-          <ul
-            class="absolute top-[4px] right-[100px] md:left-0 md:top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+            <a href="#">Tickets</a
+            ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
+            <ul
+              class="absolute top-[4px] right-[100px] md:left-0 md:top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+            >
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 1
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 2
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 3
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 4
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 5
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 6
+              </li>
+            </ul>
+          </li>
+          <li
+            class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
           >
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 1
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 2
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 3
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 4
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 5
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 6
-            </li>
-          </ul>
-        </li>
-        <li
-          class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
-        >
-          <a href="#">Blogs</a
-          ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
-          <ul
-            class="absolute top-[4px] right-[100px] md:left-0 md:top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+            <a href="#">Pages</a
+            ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
+            <ul
+              class="absolute top-[4px] right-[100px] md:left-0 md:top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+            >
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 1
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 2
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 3
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 4
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 5
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 6
+              </li>
+            </ul>
+          </li>
+          <li
+            class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
           >
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 1
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 2
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 3
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 4
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 5
-            </li>
-            <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>Option 6
-            </li>
-          </ul>
-        </li>
-        <li class="text-xs rounded p-2 cursor-pointer hover:bg-gray-100">
-          <a href="#">Contact</a>
-        </li>
-      </ul>
-
+            <a href="#">Blogs</a
+            ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
+            <ul
+              class="absolute top-[4px] right-[100px] md:left-0 md:top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+            >
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 1
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 2
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 3
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 4
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 5
+              </li>
+              <li class="md:p-2 p-4 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>Option 6
+              </li>
+            </ul>
+          </li>
+          <li class="text-xs rounded p-2 cursor-pointer hover:bg-gray-100">
+            <a href="#">Contact</a>
+          </li>
+        </ul>
       </nav>
-      <nav>
-      <ul class="flex">
-        <li
-          class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
-        >
-          <a href="#" class="flex"
-            ><img
-              class="w-4"
-              src="/assets/header_nav/svg/lang.svg.svg"
-              alt="" />EN
-            <i
-              class="fa-solid fa-caret-down px-1 self-center"
-              style="color: gray"
-            ></i
-          ></a>
-          <ul
-            class="absolute left-0 top-full hidden group-hover:grid group-hover:grid-cols-1 bg-white border rounded text-center shadow-lg mb-0 w-[100%] py-2"
+      <nav class="md:w-2/12">
+        <ul class="flex">
+          <li
+            class="group hidden sm:block relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
           >
-            <li class="p-2 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>ES
-            </li>
-            <li class="p-2 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>FR
-            </li>
-            <li class="p-2 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>HI
-            </li>
-            <li class="p-2 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>ZH
-            </li>
-            <li class="p-2 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>DE
-            </li>
-          </ul>
-        </li>
-        <li
-          class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
-        >
-          <a href="#">USD</a
-          ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
-          <ul
-            class="absolute left-0 top-full hidden group-hover:grid group-hover:grid-cols-1 bg-white border rounded text-center shadow-lg mb-0 w-[100%] py-2"
+            <a href="#" class="flex"
+              ><img
+                class="w-4"
+                src="/assets/header_nav/svg/lang.svg.svg"
+                alt="" />EN
+              <i
+                class="fa-solid fa-caret-down px-1 self-center"
+                style="color: gray"
+              ></i
+            ></a>
+            <ul
+              class="absolute left-0 top-full hidden group-hover:grid group-hover:grid-cols-1 bg-white border rounded text-center shadow-lg mb-0 w-[100%] py-2"
+            >
+              <li class="p-2 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>ES
+              </li>
+              <li class="p-2 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>FR
+              </li>
+              <li class="p-2 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>HI
+              </li>
+              <li class="p-2 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>ZH
+              </li>
+              <li class="p-2 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>DE
+              </li>
+            </ul>
+          </li>
+          <li
+            class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
           >
-            <li class="p-2 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>EUR
-            </li>
-            <li class="p-2 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>INR
-            </li>
-            <li class="p-2 hover:bg-gray-200 cursor-pointer">
-              <a href="#"></a>CNY
-            </li>
-          </ul>
-        </li>
-        <i
-          id="bulb"
-          title="Switch to dark/light mode"
-          class="bulb fa-solid fa-lightbulb fa-xl cursor-pointer p-2 self-center hover:scale-110"
-          onclick="toggleDarkMode()"
-          style="color: grey"
-        ></i>
-        <button
-          aria-label="Signin"
-          class="rounded-2xl outline outline-gray-200 px-4 text-xs hover:bg-gray-400 hover:text-white hover:underline"
-        >
-          Signin
-        </button>
-        <i
-          onclick="handleClick()"
-          class="fa-regular flex md:hidden fa-square-plus fa-2xl self-center p-2 hover:cursor-pointer hover:scale-110"
-          title="More items"
-          style="color: #ffd43b"
-        ></i>
-      </ul>
-    </nav>
+            <a class="flex" href="#">USD<i class="fa-solid fa-caret-down px-1" style="color: gray"></i></a
+            >
+            <ul
+              class="absolute left-0 top-full hidden group-hover:grid group-hover:grid-cols-1 bg-white border rounded text-center shadow-lg mb-0 w-[100%] py-2"
+            >
+              <li class="p-2 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>EUR
+              </li>
+              <li class="p-2 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>INR
+              </li>
+              <li class="p-2 hover:bg-gray-200 cursor-pointer">
+                <a href="#"></a>CNY
+              </li>
+            </ul>
+          </li>
+          <i
+            id="bulb"
+            title="Switch to dark/light mode"
+            class="bulb fa-solid fa-lightbulb fa-xl cursor-pointer p-2 self-center hover:scale-110"
+            onclick="toggleDarkMode()"
+            style="color: grey"
+          ></i>
+          <button
+            aria-label="Signin"
+            class="rounded-2xl outline outline-gray-200 px-4 text-xs hover:bg-gray-400 hover:text-white hover:underline"
+          >
+            Signin
+          </button>
+          <i
+            onclick="handleClick()"
+            class="fa-regular flex md:hidden fa-square-plus fa-2xl self-center p-2 hover:cursor-pointer hover:scale-110"
+            title="More items"
+            style="color: #ffd43b"
+          ></i>
+        </ul>
+      </nav>
     </header>
     <main class="w-full flex flex-col items-center">
       <!-- First section hero -->
       <section
-        class="w-[65%] md:h-[70vh] items-center flex flex-col md:flex md:flex-row mt-12 p-8 rounded-lg"
+        class="w-[65%] md:h-[70vh]  flex justify-between flex-col md:flex md:flex-row mt-12 p-8 rounded-lg"
         style="
           background-image: url('/assets/section1/bg_hero.png');
           background-size: cover;
           background-position: center;
         "
       >
-        <section class="md:w-[50%] flex flex-col pt-12 text-left">
+        <section class="w-full md:w-[50%] flex flex-col md:mt-4 pt-6 text-left">
           <button
             class="bg-yellow-300 py-2 px-4 font-semibold w-fit rounded-2xl"
           >
             Luxury Travel Redefined
           </button>
-          <h2 class="text-4xl font-bold py-4">
+          <h2 class="text-3xl font-bold py-4">
             Your Passport to Global Glamour
           </h2>
           <ul class="px-2">
-            <li>Personalized travel Experiences</li>
-            <li>Expert Destination Knowledge</li>
-            <li>Exceptional Customer Service</li>
+            <li class="text-[1.5vw]">Personalized travel Experiences</li>
+            <li class="text-[1.5vw]">Expert Destination Knowledge</li>
+            <li class="text-[1.5vw]">Exceptional Customer Service</li>
           </ul>
-          <p class="flex">
-            <button aria-label="Download button" class="p-2">
+          <p class="flex flex-wrap w-full">
+            <button aria-label="Download button" class="flex justify-end md:w-1/2 md:p-2">
               <svg
                 width="104"
                 height="65"
@@ -439,7 +439,7 @@
                 </defs>
               </svg>
             </button>
-            <button aria-label="Download button" class="p-2">
+            <button aria-label="Download button" class="flex md:justify-start md:w-1/2 md:p-2">
               <svg
                 width="104"
                 height="65"
@@ -472,8 +472,7 @@
             </button>
           </p>
         </section>
-        <section
-          class="w-full py-2 bg-white flex flex-col justify-evenly px-4 rounded-lg  md:w-[50%] h-[75%]"
+        <section class="w-full md:w-[50%] p-4 bg-white flex flex-col justify-evenly rounded-lg   h-fit "
         >
           <ul class="flex justify-evenly text-xs flex-wrap">
             <li class="py-2 px-4 bg-black text-white rounded-2xl">Tours</li>
@@ -499,9 +498,9 @@
             </li>
           </ul>
           <section
-            class="bg-gray-200 p-2 rounded-lg text-xs w-full grid grid-cols-2"
+            class="bg-gray-200 p-2 rounded-lg text-xs w-full grid grid-cols-1 md:grid-cols-2"
           >
-            <div class="flex flex-col p-4 border-r-2 border-gray-400">
+            <div class="flex flex-col py-2 p-1 border-r-2 border-gray-400">
               <p>Location</p>
               <h2 class="font-bold">
                 New York, USA<i
@@ -510,15 +509,15 @@
                 ></i>
               </h2>
             </div>
-            <div class="flex flex-col p-4">
+            <div class="flex flex-col py-2 p-1">
               <p>Check In</p>
               <p class="font-bold bg-transparent cursor-pointer">2025-02-05</p>
             </div>
-            <div class="flex flex-col p-4 border-r-2 border-gray-400">
+            <div class="flex flex-col py-2 p-1 border-r-2 border-gray-400">
               <p>Check Out</p>
               <p class="font-bold bg-transparent cursor-pointer">2025-02-09</p>
             </div>
-            <div class="flex flex-col p-4">
+            <div class="flex flex-col py-2 p-1">
               <p>Guests</p>
               <h2 class="font-bold">
                 2 adults, 2 children<i
@@ -528,7 +527,7 @@
               </h2>
             </div>
           </section>
-          <section class="flex justify-between items-center">
+          <section class="flex justify-between items-center py-2">
             <button
               aria-label="Search bar"
               class="bg-black text-white p-2 rounded-2xl text-sm text-center flex items-center"
@@ -637,7 +636,9 @@
         <p class="text-sm text-gray-500">
           The best booking platform you can trust
         </p>
-        <section class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 my-8">
+        <section
+          class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 my-8"
+        >
           <div class="flex flex-col items-center text-left">
             <img
               class="object-cover w-full h-full rounded-t-3xl"
@@ -654,13 +655,13 @@
                 <p>2 days 3 nights</p>
                 <p>4-6 guest</p>
               </h3>
-              <h3 class="flex justify-between mt-8">
+              <h3 class="flex justify-between mt-8 items-center">
                 <p class="font-bold text-lg">
                   $48.25 <span class="text-sm text-gray-500">/person</span>
                 </p>
                 <button
                   aria-label="Book Hotel"
-                  class="bg-gray-200 p-2 px-4 text-sm rounded-3xl font-semibold"
+                  class="bg-gray-200 px-2 py-3 text-xs rounded-3xl font-semibold"
                 >
                   Book Now
                 </button>
@@ -689,7 +690,8 @@
                 </p>
                 <button
                   aria-label="Book Hotel"
-                  class="bg-gray-200 p-2 px-4 text-sm rounded-3xl font-semibold"
+                  class="bg-gray-200 px-2 py-3 text-xs rounded-3xl font-semibold"
+
                 >
                   Book Now
                 </button>
@@ -718,7 +720,8 @@
                 </p>
                 <button
                   aria-label="Book Hotel"
-                  class="bg-gray-200 p-2 px-4 text-sm rounded-3xl font-semibold"
+                  class="bg-gray-200 px-2 py-3 text-xs rounded-3xl font-semibold"
+
                 >
                   Book Now
                 </button>
@@ -747,7 +750,8 @@
                 </p>
                 <button
                   aria-label="Book Hotel"
-                  class="bg-gray-200 p-2 px-4 text-sm rounded-3xl font-semibold"
+                  class="bg-gray-200 px-2 py-3 text-xs rounded-3xl font-semibold"
+                  
                 >
                   Book Now
                 </button>
@@ -776,7 +780,8 @@
                 </p>
                 <button
                   aria-label="Book Hotel"
-                  class="bg-gray-200 p-2 px-4 text-sm rounded-3xl font-semibold"
+                  class="bg-gray-200 px-2 py-3 text-xs rounded-3xl font-semibold"
+                  
                 >
                   Book Now
                 </button>
@@ -805,7 +810,8 @@
                 </p>
                 <button
                   aria-label="Book Hotel"
-                  class="bg-gray-200 p-2 px-4 text-sm rounded-3xl font-semibold"
+                  class="bg-gray-200 px-2 py-3 text-xs rounded-3xl font-semibold"
+                  
                 >
                   Book Now
                 </button>
@@ -823,7 +829,7 @@
 
       <!-- Fourth section -->
       <section
-        class="w-[65%] py-16 px-28 rounded-2xl grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 h-fit text-center my-16"
+        class="md:w-[65%] w-full py-16 px-28 rounded-2xl grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 justify-center h-fit text-center my-16"
         style="
           background-image: url('/assets/section4/bgImage.png');
           background-size: cover;
@@ -1049,7 +1055,9 @@
       </section>
 
       <!-- Sixth section -->
-      <section class="w-[65%] my-16 text-center items-center flex flex-col md:flex-row">
+      <section
+        class="w-[65%] my-16 text-center items-center flex flex-col md:flex-row"
+      >
         <section class="w-3/5 h-full">
           <div class="grid md:grid-cols-2 gap-2">
             <div
@@ -1130,7 +1138,9 @@
 
       <!-- Seventh section -->
       <section class="w-full bg-[#fff0ec] flex justify-center">
-        <section class="w-[65%] my-16 text-center flex flex-col md:flex-row items-center">
+        <section
+          class="w-[65%] my-16 text-center flex flex-col md:flex-row items-center"
+        >
           <div class="md:w-1/3">
             <figure>
               <img
@@ -1471,36 +1481,31 @@
               aria-label="More details"
               class="p-2 text-xs flex items-center font-semibold border border-solid border-gray-200"
             >
-              <img class="px-2" src="/assets/section10/SVG.png" alt="" />Tours
-              Booking
+              <img class="px-2" src="/assets/section10/SVG.png" alt="" />Activities
             </button>
             <button
               aria-label="More details"
               class="p-2 text-xs flex items-center font-semibold border border-solid border-gray-200"
             >
-              <img class="px-2" src="/assets/section10/SVG.png" alt="" />Tours
-              Booking
+              <img class="px-2" src="/assets/section10/SVG.png" alt="" />Destinations
             </button>
             <button
               aria-label="More details"
               class="p-2 text-xs flex items-center font-semibold border border-solid border-gray-200"
             >
-              <img class="px-2" src="/assets/section10/SVG.png" alt="" />Tours
-              Booking
+              <img class="px-2" src="/assets/section10/SVG.png" alt="" />Hotel Booking
             </button>
             <button
               aria-label="More details"
               class="p-2 text-xs flex items-center font-semibold border border-solid border-gray-200"
             >
-              <img class="px-2" src="/assets/section10/SVG.png" alt="" />Tours
-              Booking
+              <img class="px-2" src="/assets/section10/SVG.png" alt="" />Rental Car
             </button>
             <button
               aria-label="More details"
               class="p-2 text-xs flex items-center font-semibold border border-solid border-gray-200"
             >
-              <img class="px-2" src="/assets/section10/SVG.png" alt="" />Tours
-              Booking
+              <img class="px-2" src="/assets/section10/SVG.png" alt="" />Property
             </button>
           </div>
           <div
@@ -1509,7 +1514,7 @@
             <div
               class="flex w-full rounded-t-2xl bg-gray-100 pt-8 pb-4 items-center font-extrabold"
             >
-              <p class="w-2/12 text-3xl">01</p>
+              <p class="w-2/12 text-xl md:text-3xl">01</p>
               <p class="w-8/12 text-left">
                 How do I make a reservation on your website
               </p>
@@ -1536,7 +1541,7 @@
             <div
               class="flex w-full py-8 items-center border border-gray-200 font-extrabold"
             >
-              <p class="w-2/12 text-3xl">02</p>
+              <p class="w-2/12 text-xl md:text-3xl">02</p>
               <p class="w-8/12 text-left">
                 What documents do I need for my trip, and how do I obtain them?
               </p>
@@ -1552,7 +1557,7 @@
             <div
               class="flex w-full border border-gray-200 py-8 items-center font-extrabold"
             >
-              <p class="w-2/12 text-3xl">03</p>
+              <p class="w-2/12 text-xl md:text-3xl">03</p>
               <p class="w-8/12 text-left">
                 What documents do I need for my trip, and how do I obtain them?
               </p>
@@ -1568,7 +1573,7 @@
             <div
               class="flex w-full border border-gray-200 py-8 items-center font-extrabold"
             >
-              <p class="w-2/12 text-3xl">04</p>
+              <p class="w-2/12 text-xl md:text-3xl">04</p>
               <p class="w-8/12 text-left">
                 What documents do I need for my trip, and how do I obtain them?
               </p>
@@ -1584,7 +1589,7 @@
             <div
               class="flex w-full border border-gray-200 py-8 items-center font-extrabold"
             >
-              <p class="w-2/12 text-3xl">05</p>
+              <p class="w-2/12 text-xl md:text-3xl">05</p>
               <p class="w-8/12 text-left">
                 What documents do I need for my trip, and how do I obtain them?
               </p>
@@ -1604,13 +1609,13 @@
       <!-- Eleventh section -->
       <section class="w-[65%] mt-16 flex flex-col">
         <h2 class="text-4xl font-extrabold">News, Tips & Guides</h2>
-        <div class="flex justify-between items-center">
+        <div class="flex flex-col md:flex-row justify-between md:items-center">
           <p class="text-gray-500 text-sm mt-2">
             Favorite destinations based on customer reviews
           </p>
           <button
             aria-label="View news and guides"
-            class="bg-black p-3 text-white w-fit text-sm rounded-2xl"
+            class="bg-black p-2 md:p-3 text-white w-fit text-sm rounded-2xl"
           >
             View More -&gt;
           </button>
@@ -1743,50 +1748,48 @@
         background-repeat: no-repeat;
       "
     >
-      <ul class="w-[65%] my-16 flex  justify-between">
-        <li class="w-1/4">
-          <figure class="flex items-center">
-            <img
-              class="w-8"
-              src="./assets/header_nav/svg/logo.svg"
-              alt="logo"
-              title="company logo"
-            />
-            <h2 class="font-bold text-black px-1">Travila</h2>
-          </figure>
-          <ul class="flex flex-col gap-4 text-xs mt-4">
+      <div class="w-[65%] mt-16 text-xs grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
+        <div class="flex flex-col w-full ">
+          <ul class="flex flex-col gap-2 my-2">
+            <li>
+              <figure class="flex items-center">
+                <img
+                  class="w-8"
+                  src="./assets/header_nav/svg/logo.svg"
+                  alt="logo"
+                  title="company logo"
+                />
+                <h2 class="font-bold text-black px-1">Travila</h2>
+              </figure>
+            </li>
             <li>4517 Washington Ave. Manchester, Kentucky 39495</li>
             <li>Hours: 8:00 - 17:00, Mon - Sat</li>
             <li>support@travila.com</li>
           </ul>
-        </li>
-
-        <li class="font-bold text-black w-1/4 text-center">
-          Services
-          <ul
-            class="flex font-normal text-gray-500 text-xs flex-col gap-4 mt-4"
-          >
+        </div>
+        <nav class="flex flex-col w-full md:items-center my-2">
+          <ul class="flex flex-col gap-2">
+            <li class="font-bold text-black px-1">Services</li>
             <li>Tour Guide</li>
             <li>Tour Booking</li>
             <li>Hotel Booking</li>
           </ul>
-        </li>
-        <li class="w-1/4 text-center self-center">
-          <ul class="flex flex-col gap-4 text-xs">
+        </nav>
+        <nav class="flex flex-col w-full my-2">
+          <ul class="flex flex-col gap-2">
+            &nbsp;
             <li>Ticket Booking</li>
             <li>Rental Services</li>
             <li>Travel plane</li>
           </ul>
-        </li>
-        <li class="font-bold text-black w-1/4">
-          Subscribe for newsletter
-          <ul
-            class="flex font-normal text-xs text-gray-500 flex-col gap-4 mt-4"
-          >
+        </nav>
+        <div class="flex flex-col w-full my-2">
+          <ul class="flex flex-col gap-2">
+          <li class="font-bold text-black px-1">  Subscribe for Newsletter</li>
             <li
               class="flex items-center pl-4 border border-gray-400 rounded-3xl justify-between"
             >
-              <p>Enter your email</p>
+              <input type="text" name="email" class="p-2 rounded-l-2xl outline-none" placeholder="Enter your email"></input>
               <button
                 aria-label="Subscribe now"
                 class="p-2 rounded-3xl text-white bg-black"
@@ -1796,14 +1799,14 @@
             </li>
             <li>No ads. No trails. No commitments</li>
           </ul>
-        </li>
-      </ul>
+        </div>
+      </div>
 
-      <!-- Social media section -->
-      <ul class="flex w-[65%] font-bold text-black justify-between items-start">
-        <li>
-          Follow us
-          <ul class="flex gap-2">
+      <!-- Social Media -->
+      <div class="w-[65%] my-4 text-xs grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
+        <div class="flex flex-col">
+          <h2>Follow us</h2>
+          <ul class="flex">
             <li>
               <svg
                 width="32"
@@ -1925,16 +1928,14 @@
               </svg>
             </li>
           </ul>
-        </li>
-        <li>
-          Need help? Call us
-          <ul class="flex gap-2">
-            <li class="text-orange-400 text-lg">1-800-222-8888</li>
-          </ul>
-        </li>
-        <li>
-          Payments
-          <ul class="flex gap-2">
+        </div>
+        <div class="flex flex-col">
+          <h2>Follow us</h2>
+          <p class="text-orange-400 text-lg">1-800-222-8888</p>
+        </div>
+        <div class="flex flex-col">
+          <h2>Payments</h2>
+          <ul class="flex">
             <li>
               <svg
                 width="40"
@@ -2144,15 +2145,15 @@
               </svg>
             </li>
           </ul>
-        </li>
-      </ul>
+        </div>
+      </div>
 
-      <!-- Copyright section -->
+      <!-- Copyright -->
       <div
-        class="flex text-xs justify-between w-[65%] p-4 border-t-[1px] border-black mb-24 mt-8"
+        class="flex text-xs justify-between w-[65%] p-4 border-t-[1px] border-black mb-24"
       >
         <p>© 2024 Travila Inc. All rights reserved.</p>
-        <ul class="flex gap-4">
+        <ul class="flex gap-4 flex-wrap">
           <li>Terms</li>
           <li>Privacy Policy</li>
           <li>Legal Notice</li>
