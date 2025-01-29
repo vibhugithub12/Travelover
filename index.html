@@ -308,7 +308,7 @@
         </ul>
       </nav>
       <nav class="md:w-2/12">
-        <ul class="flex">
+        <ul class="flex items-center">
           <li
             class="group hidden sm:block relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
           >
@@ -342,44 +342,28 @@
               </li>
             </ul>
           </li>
-          <li
-            class="group relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
-          >
-            <a class="flex" href="#">USD<i class="fa-solid fa-caret-down px-1" style="color: gray"></i></a
-            >
-            <ul
-              class="absolute left-0 top-full hidden group-hover:grid group-hover:grid-cols-1 bg-white border rounded text-center shadow-lg mb-0 w-[100%] py-2"
-            >
-              <li class="p-2 hover:bg-gray-200 cursor-pointer">
-                <a href="#"></a>EUR
-              </li>
-              <li class="p-2 hover:bg-gray-200 cursor-pointer">
-                <a href="#"></a>INR
-              </li>
-              <li class="p-2 hover:bg-gray-200 cursor-pointer">
-                <a href="#"></a>CNY
-              </li>
-            </ul>
-          </li>
-          <i
+          
+          <li><i
             id="bulb"
             title="Switch to dark/light mode"
             class="bulb fa-solid fa-lightbulb fa-xl cursor-pointer p-2 self-center hover:scale-110"
             onclick="toggleDarkMode()"
             style="color: grey"
-          ></i>
-          <button
+          ></i></li>
+         <li> <button
             aria-label="Signin"
-            class="rounded-2xl outline outline-gray-200 px-4 text-xs hover:bg-gray-400 hover:text-white hover:underline"
+            class="rounded-2xl outline outline-gray-200 px-4 py-2 text-xs hover:bg-gray-400 hover:text-white hover:underline"
           >
             Signin
           </button>
-          <i
+        </li>
+          <li><i
             onclick="handleClick()"
             class="fa-regular flex md:hidden fa-square-plus fa-2xl self-center p-2 hover:cursor-pointer hover:scale-110"
             title="More items"
             style="color: #ffd43b"
           ></i>
+        </li>
         </ul>
       </nav>
     </header>
@@ -551,7 +535,7 @@
         <div
           class="flex overflow-x-scroll max-w-full scrollbar-hide space-x-8 mx-10 mt-4 text-xs"
         >
-          <figure class="flex-shrink-0 w-24">
+          <figure class="flex-shrink-0 w-24 hover:scale-110">
             <img
               class="rounded-full"
               src="/assets/section2/eiffel-tower.png.svg"
@@ -560,7 +544,7 @@
             <figcaption>Effiel Tower</figcaption>
             <figcaption>355 Tours</figcaption>
           </figure>
-          <figure class="flex-shrink-0 w-24">
+          <figure class="flex-shrink-0 w-24 hover:scale-110">
             <img
               class="rounded-full"
               src="/assets/section2/Container.svg"
@@ -569,7 +553,7 @@
             <figcaption>Machu Picchu</figcaption>
             <figcaption>29 Tours</figcaption>
           </figure>
-          <figure class="flex-shrink-0 w-24">
+          <figure class="flex-shrink-0 w-24 hover:scale-110">
             <img
               class="rounded-full"
               src="/assets/section2/GreatWall.png.svg"
@@ -578,7 +562,7 @@
             <figcaption>Great Wall</figcaption>
             <figcaption>230 Tours</figcaption>
           </figure>
-          <figure class="flex-shrink-0 w-24">
+          <figure class="flex-shrink-0 w-24 hover:scale-110">
             <img
               class="rounded-full"
               src="/assets/section2/liberty.png"
@@ -587,17 +571,17 @@
             <figcaption>Statue of Liberty</figcaption>
             <figcaption>80 Tours</figcaption>
           </figure>
-          <figure class="flex-shrink-0 w-24">
+          <figure class="flex-shrink-0 w-24 hover:scale-110">
             <img class="rounded-full" src="/assets/section2/taj.png" alt="" />
             <figcaption>Taj Mahal</figcaption>
             <figcaption>95 Tours</figcaption>
           </figure>
-          <figure class="flex-shrink-0 w-24">
+          <figure class="flex-shrink-0 w-24 hover:scale-110">
             <img class="rounded-full" src="/assets/section2/opera.png" alt="" />
             <figcaption>Opera House</figcaption>
             <figcaption>40 Tours</figcaption>
           </figure>
-          <figure class="flex-shrink-0 w-24">
+          <figure class="flex-shrink-0 w-24 hover:scale-110">
             <img
               class="rounded-full"
               src="/assets/section2/collosium.png"
@@ -606,7 +590,7 @@
             <figcaption>Colosseum</figcaption>
             <figcaption>155 Tours</figcaption>
           </figure>
-          <figure class="flex-shrink-0 w-24">
+          <figure class="flex-shrink-0 w-24 hover:scale-110">
             <img
               class="rounded-full"
               src="/assets/section2/grandCanyon.png"
@@ -639,7 +623,7 @@
         <section
           class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 my-8"
         >
-          <div class="flex flex-col items-center text-left">
+          <div class="flex flex-col hover:scale-105 items-center text-left">
             <img
               class="object-cover w-full h-full rounded-t-3xl"
               src="/assets/section3/first.png"
@@ -668,7 +652,7 @@
               </h3>
             </div>
           </div>
-          <div class="flex flex-col items-center text-left">
+          <div class="flex flex-col hover:scale-105 items-center text-left">
             <img
               class="object-cover w-full h-full rounded-t-3xl"
               src="/assets/section3/i2.png"
@@ -698,7 +682,7 @@
               </h3>
             </div>
           </div>
-          <div class="flex flex-col items-center text-left">
+          <div class="flex flex-col hover:scale-105 items-center text-left">
             <img
               class="object-cover w-full h-full rounded-t-3xl"
               src="/assets/section3/i3.png"
@@ -728,7 +712,7 @@
               </h3>
             </div>
           </div>
-          <div class="flex flex-col items-center text-left">
+          <div class="flex flex-col hover:scale-105 items-center text-left">
             <img
               class="object-cover w-full h-full rounded-t-3xl"
               src="/assets/section3/first.png"
@@ -758,7 +742,7 @@
               </h3>
             </div>
           </div>
-          <div class="flex flex-col items-center text-left">
+          <div class="flex flex-col hover:scale-105 items-center text-left">
             <img
               class="object-cover w-full h-full rounded-t-3xl"
               src="/assets/section3/i2.png"
@@ -788,7 +772,7 @@
               </h3>
             </div>
           </div>
-          <div class="flex flex-col items-center text-left">
+          <div class="flex flex-col hover:scale-105 items-center text-left">
             <img
               class="object-cover w-full h-full rounded-t-3xl"
               src="/assets/section3/i3.png"
@@ -861,7 +845,7 @@
           Competitive fares for your route-specific searches.
         </p>
         <section class="grid grid-cols-1 md:grid-cols-2 my-8 gap-4">
-          <div class="flex items-center text-left w-full h-64">
+          <div class="flex items-center hover:scale-105 text-left w-full h-64">
             <img
               class="object-cover w-2/5 rounded-l-3xl h-full"
               src="/assets/section5/denmark.png"
@@ -905,7 +889,7 @@
               </div>
             </div>
           </div>
-          <div class="flex items-center text-left w-full h-64">
+          <div class="flex items-center hover:scale-105 text-left w-full h-64">
             <img
               class="object-cover w-2/5 rounded-l-3xl h-full"
               src="/assets/section5/i1.png"
@@ -949,7 +933,7 @@
               </div>
             </div>
           </div>
-          <div class="flex items-center text-left w-full h-64">
+          <div class="flex items-center hover:scale-105 text-left w-full h-64">
             <img
               class="object-cover w-2/5 rounded-l-3xl h-full"
               src="/assets/section5/i2.png"
@@ -993,7 +977,7 @@
               </div>
             </div>
           </div>
-          <div class="flex items-center text-left w-full h-64">
+          <div class="flex items-center hover:scale-105 text-left w-full h-64">
             <img
               class="object-cover w-2/5 rounded-l-3xl h-full"
               src="/assets/section5/i3.png"
@@ -1058,10 +1042,10 @@
       <section
         class="w-[65%] my-16 text-center items-center flex flex-col md:flex-row"
       >
-        <section class="w-3/5 h-full">
-          <div class="grid md:grid-cols-2 gap-2">
+        <section class="w-3/5 h-full ">
+          <div class="grid md:grid-cols-2 gap-2 ">
             <div
-              class="row-span-2 text-left p-4 rounded-3xl flex flex-col bg-[#a8baf9]"
+              class="row-span-2 text-left p-4 hover:scale-105 rounded-3xl flex flex-col bg-[#a8baf9]"
               style="
                 background-image: url('assets/section6/bg_support.png');
                 background-size: contain;
@@ -1074,18 +1058,18 @@
                 We are here to help, before, during, and even after your trip.
               </p>
               <img
-                class="w-5/6 rounded-3xl p-2"
+                class="w-5/6 rounded-3xl hover:scale-105 p-2"
                 src="/assets/section6/support.png"
                 alt=""
               />
               <img
-                class="w-5/6 rounded-3xl p-2"
+                class="w-5/6 rounded-3xl hover:scale-105 p-2"
                 src="/assets/section6/support2.png"
                 alt=""
               />
             </div>
             <div
-              class="flex flex-col p-4 rounded-3xl text-left bg-[#d4f6c0]"
+              class="flex flex-col p-4 rounded-3xl hover:scale-105 text-left bg-[#d4f6c0]"
               style="
                 background-image: url('/assets/section6/airplane.png');
                 background-size: contain;
@@ -1105,7 +1089,7 @@
               </button>
             </div>
             <div
-              class="flex flex-col p-4 rounded-3xl text-left bg-[#a8e2ef]"
+              class="flex flex-col p-4 rounded-3xl hover:scale-105 text-left bg-[#a8e2ef]"
               style="
                 background-image: url('/assets/section6/tree.png');
                 background-size: cover;
@@ -1154,7 +1138,7 @@
             <h2 class="text-4xl font-bold py-2">You will love us</h2>
             <p>Because more than 268 other customers have loved us too</p>
             <div class="grid grid-cols-1 md:grid-cols-2 my-8">
-              <div class="flex p-2">
+              <div class="flex hover:scale-105 p-2">
                 <div class="">
                   <figure>
                     <img
@@ -1173,7 +1157,7 @@
                   <p class="text-xs px-2">Learn more</p>
                 </div>
               </div>
-              <div class="flex p-2">
+              <div class="flex hover:scale-105 p-2">
                 <div class="">
                   <figure>
                     <img
@@ -1184,7 +1168,7 @@
                   </figure>
                 </div>
                 <div class="flex flex-col justify-evenly">
-                  <h3 class="text-md font-bold px-2">Security Assurance</h3>
+                  <h3 class="text-md font-bold px-2">Customer Support</h3>
                   <p class="text-gray-500 text-xs p-2">
                     Demonstrates commitment to user data security through
                     encryption and secure payment practices
@@ -1192,7 +1176,7 @@
                   <p class="text-xs px-2">Learn more</p>
                 </div>
               </div>
-              <div class="flex p-2">
+              <div class="flex hover:scale-105 p-2">
                 <div class="">
                   <figure>
                     <img
@@ -1203,7 +1187,7 @@
                   </figure>
                 </div>
                 <div class="flex flex-col justify-evenly">
-                  <h3 class="text-md font-bold px-2">Security Assurance</h3>
+                  <h3 class="text-md font-bold px-2">Transparent Policies</h3>
                   <p class="text-gray-500 text-xs p-2">
                     Demonstrates commitment to user data security through
                     encryption and secure payment practices
@@ -1211,7 +1195,7 @@
                   <p class="text-xs px-2">Learn more</p>
                 </div>
               </div>
-              <div class="flex p-2">
+              <div class="flex hover:scale-105 p-2">
                 <div class="">
                   <figure>
                     <img
@@ -1222,7 +1206,7 @@
                   </figure>
                 </div>
                 <div class="flex flex-col justify-evenly">
-                  <h3 class="text-md font-bold px-2">Security Assurance</h3>
+                  <h3 class="text-md font-bold px-2">Reputable Affiliations</h3>
                   <p class="text-gray-500 text-xs p-2">
                     Demonstrates commitment to user data security through
                     encryption and secure payment practices
@@ -1281,7 +1265,7 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 my-4">
           <div
-            class="border border-solid text-left border-gray-200 rounded-2xl p-2"
+            class="border border-solid hover:scale-105 text-left border-gray-200 rounded-2xl p-2"
           >
             <figure>
               <img class="rounded-2xl" src="assets/section8/i5.png" alt="" />
@@ -1298,7 +1282,7 @@
             </div>
           </div>
           <div
-            class="border border-solid text-left border-gray-200 rounded-2xl p-2"
+            class="border border-solid hover:scale-105 text-left border-gray-200 rounded-2xl p-2"
           >
             <figure>
               <img
@@ -1319,7 +1303,7 @@
             </div>
           </div>
           <div
-            class="border border-solid text-left border-gray-200 rounded-2xl p-2"
+            class="border border-solid hover:scale-105 text-left border-gray-200 rounded-2xl p-2"
           >
             <figure>
               <img class="rounded-2xl" src="assets/section8/i1.png" alt="" />
@@ -1336,7 +1320,7 @@
             </div>
           </div>
           <div
-            class="border border-solid text-left border-gray-200 rounded-2xl p-2"
+            class="border border-solid hover:scale-105 text-left border-gray-200 rounded-2xl p-2"
           >
             <figure>
               <img class="rounded-2xl" src="assets/section8/i2.png" alt="" />
@@ -1353,7 +1337,7 @@
             </div>
           </div>
           <div
-            class="border border-solid text-left border-gray-200 rounded-2xl p-2"
+            class="border border-solid hover:scale-105 text-left border-gray-200 rounded-2xl p-2"
           >
             <figure>
               <img class="rounded-2xl" src="assets/section8/i3.png" alt="" />
@@ -1370,7 +1354,7 @@
             </div>
           </div>
           <div
-            class="border border-solid text-left border-gray-200 rounded-2xl p-2"
+            class="border border-solid hover:scale-105 text-left border-gray-200 rounded-2xl p-2"
           >
             <figure>
               <img class="rounded-2xl" src="assets/section8/i4.png" alt="" />
@@ -1387,7 +1371,7 @@
             </div>
           </div>
           <div
-            class="border border-solid text-left border-gray-200 rounded-2xl p-2"
+            class="border border-solid hover:scale-105 text-left border-gray-200 rounded-2xl p-2"
           >
             <figure>
               <img class="rounded-2xl" src="assets/section8/i5.png" alt="" />
@@ -1404,7 +1388,7 @@
             </div>
           </div>
           <div
-            class="border border-solid text-left border-gray-200 rounded-2xl p-2"
+            class="border border-solid hover:scale-105 text-left border-gray-200 rounded-2xl p-2"
           >
             <figure>
               <img class="rounded-2xl" src="assets/section8/i6.png" alt="" />
@@ -1437,20 +1421,20 @@
             Beautiful Places on Earth
           </p>
           <div class="grid grid-cols-12 gap-4 w-full my-8">
-            <figure class="col-span-6 row-span-2">
+            <figure class="col-span-6 hover:scale-105 row-span-2">
               <img src="assets/section9/c1.png" alt="" />
             </figure>
-            <figure class="col-span-3 row-span-1">
+            <figure class="col-span-3 hover:scale-105 row-span-1">
               <img src="assets/section9/c2.png" alt="" />
             </figure>
-            <figure class="col-span-3 row-span-1">
+            <figure class="col-span-3 hover:scale-105 row-span-1">
               <img class="h-full" src="assets/section9/c3.png" alt="" />
             </figure>
-            <figure class="col-span-3 row-span-1">
+            <figure class="col-span-3 hover:scale-105 row-span-1">
               <img class="h-full" src="assets/section9/c4.png" alt="" />
             </figure>
-            <figure class="col-span-3 row-span-1">
-              <img class="h-full" src="assets/section9/c5.png" alt="" />
+            <figure class="col-span-3 hover:scale-105 row-span-1">
+              <img src="assets/section9/c5.png" alt="" />
             </figure>
           </div>
           <button
@@ -1621,7 +1605,7 @@
           </button>
         </div>
         <div class="my-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-          <div class="flex flex-col items-center text-left">
+          <div class="flex flex-col hover:scale-105 items-center text-left">
             <img
               class="object-cover w-full h-full rounded-t-3xl"
               src="/assets/section11/tourists.png"
@@ -1659,7 +1643,7 @@
               </div>
             </div>
           </div>
-          <div class="flex flex-col items-center text-left">
+          <div class="flex flex-col hover:scale-105 items-center text-left">
             <img
               class="object-cover w-full h-full rounded-t-3xl"
               src="/assets/section11/i2.png"
@@ -1697,7 +1681,7 @@
               </div>
             </div>
           </div>
-          <div class="flex flex-col items-center text-left">
+          <div class="flex flex-col hover:scale-105 items-center text-left">
             <img
               class="object-cover w-full h-full rounded-t-3xl"
               src="/assets/section11/i3.png"
@@ -1764,23 +1748,23 @@
             </li>
             <li>4517 Washington Ave. Manchester, Kentucky 39495</li>
             <li>Hours: 8:00 - 17:00, Mon - Sat</li>
-            <li>support@travila.com</li>
+            <li><a href="mailto:support@travila.com">support@travila.com</a></li>
           </ul>
         </div>
         <nav class="flex flex-col w-full md:items-center my-2">
           <ul class="flex flex-col gap-2">
             <li class="font-bold text-black px-1">Services</li>
-            <li>Tour Guide</li>
-            <li>Tour Booking</li>
-            <li>Hotel Booking</li>
+            <li class="hover:scale-105"><a href="">Tour Guide</a></li>
+            <li class="hover:scale-105"><a href="">Tour Booking</a></li>
+            <li class="hover:scale-105"><a href="">Hotel Booking</a></li>
           </ul>
         </nav>
         <nav class="flex flex-col w-full my-2">
           <ul class="flex flex-col gap-2">
             &nbsp;
-            <li>Ticket Booking</li>
-            <li>Rental Services</li>
-            <li>Travel plane</li>
+            <li class="hover:scale-105"><a href="">Ticket Booking</a></li>
+            <li class="hover:scale-105"><a href="">Rental Services</a></li>
+            <li class="hover:scale-105"><a href="">Travel plane</a></li>
           </ul>
         </nav>
         <div class="flex flex-col w-full my-2">
@@ -1807,7 +1791,7 @@
         <div class="flex flex-col">
           <h2>Follow us</h2>
           <ul class="flex">
-            <li>
+            <li class="hover:scale-105"><a href="">
               <svg
                 width="32"
                 height="44"
@@ -1836,8 +1820,8 @@
                   fill="black"
                 />
               </svg>
-            </li>
-            <li>
+            </a> </li>
+            <li class="hover:scale-105"><a href="">
               <svg
                 width="32"
                 height="44"
@@ -1866,8 +1850,8 @@
                   fill="black"
                 />
               </svg>
-            </li>
-            <li>
+            </a></li>
+            <li class="hover:scale-105"><a href="">
               <svg
                 width="32"
                 height="44"
@@ -1896,8 +1880,8 @@
                   fill="black"
                 />
               </svg>
-            </li>
-            <li>
+            </a></li>
+            <li class="hover:scale-105"><a href="">
               <svg
                 width="32"
                 height="44"
@@ -1926,7 +1910,7 @@
                   fill="black"
                 />
               </svg>
-            </li>
+            </a></li>
           </ul>
         </div>
         <div class="flex flex-col">
@@ -2154,10 +2138,10 @@
       >
         <p>© 2024 Travila Inc. All rights reserved.</p>
         <ul class="flex gap-4 flex-wrap">
-          <li>Terms</li>
-          <li>Privacy Policy</li>
-          <li>Legal Notice</li>
-          <li>Accessability</li>
+          <li class="hover:scale-105"><a href="#">Terms</a></li>
+          <li class="hover:scale-105"><a href="#">Privacy Policy</a></li>
+          <li class="hover:scale-105"><a href="#">Legal Notice</a></li>
+          <li class="hover:scale-105"><a href="#">Accessability</a></li>
         </ul>
       </div>
     </section>
