@@ -1,44 +1,42 @@
 // fetching the json file only once.
-let dynamicData=null;
+let dynamicData = null;
 
-const fetchData=async()=>{
-  try{
-  const response = await fetch("./data.json");
-  const data = await response.json();
-  dynamicData=data;
-  }catch(error){
-    console.log("Error fetching data. ->",error);
+const fetchData = async () => {
+  try {
+    const response = await fetch("./data.json");
+    const data = await response.json();
+    dynamicData = data;
+  } catch (error) {
+    console.log("Error fetching data. ->", error);
   }
-}
-
-
-
-// ----------- fetching complete till above --------------
+};
+// ----------- fetching data complete in the above function --------------
 
 // Header
-// Navigation links
+
+// Main navigation links
 let navElement = document.getElementById("nav_ul");
 
-let getNavItems = async() => {
+let getNavItems = async () => {
   try {
     await fetchData();
     const navList = dynamicData.navHeading;
     const navDropDown = dynamicData.navDropDowns;
 
-    return [navList,navDropDown];
+    return [navList, navDropDown];
   } catch (error) {
     console.log("Your error is " + error);
   }
 };
 
-let setNavItems = async() => {
+let setNavItems = async () => {
   let navLists = await getNavItems();
-  const [navArray,navDropDownArray]=navLists;
+  const [navArray, navDropDownArray] = navLists;
 
-  let dropMarkup='';
+  let dropMarkup = "";
 
   for (let j = 0; j < navDropDownArray.length; j++) {
-      dropMarkup += `<li class="md:p-2 p-4 text-center hover:bg-gray-200 cursor-pointer">
+    dropMarkup += `<li class="md:p-2 p-4 text-center hover:bg-gray-200 cursor-pointer">
         <a href="#">${navDropDownArray[j]}</a>
         </li>`;
   }
@@ -66,8 +64,27 @@ setNavItems();
 // Lang drop down
 const langElement = document.getElementById("langDropDown");
 
-const getLangItems=async()=>{
-  let langDropDown=await dynamicData.langDropDown;
+const getLangItems= async()=>{
+  await fetchData();
+  let langDropDown = dynamicData.langDropDown;
   return langDropDown;
 }
+
+const setLangItems = async () => {
+  let langDropDown=await getLangItems();
+  let markup='';
+  for (let i = 0; i < langDropDown.length; i++) {
+        markup+= `
+            <li class="p-2 hover:bg-gray-200 cursor-pointer">
+                <a href="#">${langDropDown[i]}</a>
+              </li>`;
+  }
+  langElement.insertAdjacentHTML("beforeend",markup);
+};
+
+setLangItems();
+// Lang dropdown complete
+
+// ---------------------- Header Complete --------------------------------
+
 
