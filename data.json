@@ -1,5 +1,126 @@
 {
-   "navHeading":["Home","Tours","Destinations","Activities","Hotel","Rental","Tickets","Pages","Blogs","Contact"],
-   "navDropDowns":["Packages","Suggestions","Customers","Partners","Packages","Visa"],
-   "langDropDown":["FR","HI","ES"]
+  "navHeadingData": [
+    "Home",
+    "Tours",
+    "Destinations",
+    "Activities",
+    "Hotel",
+    "Rental",
+    "Tickets",
+    "Pages",
+    "Blogs",
+    "Contact"
+  ],
+
+  "navDropDownData": [
+    "Packages",
+    "Suggestions",
+    "Customers",
+    "Partners",
+    "Packages",
+    "Visa"
+  ],
+
+  "langDropDownData": ["FR", "HI", "ES"],
+
+  "popularDestinationsData": [
+    {
+      "name": "Eiffel Tower",
+      "tours": 355,
+      "imgLink": "/assets/section2/eiffel-tower.png.svg"
+    },
+    {
+      "name": "Machu Picchu",
+      "tours": 29,
+      "imgLink": "/assets/section2/Container.svg"
+    },
+    {
+      "name": "Great Wall",
+      "tours": 230,
+      "imgLink": "/assets/section2/GreatWall.png.svg"
+    },
+    {
+      "name": "Statue of Liberty",
+      "tours": 80,
+      "imgLink": "/assets/section2/liberty.png"
+    },
+    {
+      "name": "Taj Mahal",
+      "tours": 95,
+      "imgLink": "/assets/section2/taj.png"
+    },
+    {
+      "name": "Opera House",
+      "tours": 40,
+      "imgLink": "/assets/section2/opera.png"
+    },
+    {
+      "name": "Colosseum",
+      "tours": 155,
+      "imgLink": "/assets/section2/collosium.png"
+    },
+    {
+      "name": "Grand Canyon",
+      "tours": 224,
+      "imgLink": "/assets/section2/grandCanyon.png"
+    }
+  ],
+  
+  "recommendationSectionData": [
+   {  
+      "hotelImage": "/assets/section3/i3.png",
+      "stayInfo": "California Sunset/Twilight Boat Cruise",
+      "days": 2,
+      "nights": 3,
+      "guestsFrom": 4,
+      "guestsUpto": 6,
+      "pricePerPerson": 48.25
+   },
+   {
+      "hotelImage": "/assets/section3/first.png",
+      "stayInfo": "California Sunset/Twilight Boat Cruise",
+      "days": 2,
+      "nights": 3,
+      "guestsFrom": 4,
+      "guestsUpto": 6,
+      "pricePerson": 48.25
+   },
+   {
+      "hotelImage": "/assets/section3/i2.png",
+      "stayInfo": "California Sunset/Twilight Boat Cruise",
+      "days": 2,
+      "nights": 3,
+      "guestsFrom": 4,
+      "guestsUpto": 6,
+      "pricePerson": 48.25
+   },
+   {
+      "hotelImage": "/assets/section3/first.png",
+      "stayInfo": "California Sunset/Twilight Boat Cruise",
+      "days": 2,
+      "nights": 3,
+      "guestsFrom": 4,
+      "guestsUpto": 6,
+      "pricePerson": 48.25
+   },
+   {
+      "hotelImage": "/assets/section3/i2.png",
+      "stayInfo": "California Sunset/Twilight Boat Cruise",
+      "days": 2,
+      "nights": 3,
+      "guestsFrom": 4,
+      "guestsUpto": 6,
+      "pricePerson": 48.25
+   },
+   {
+      "hotelImage": "/assets/section3/i3.png",
+      "stayInfo": "California Sunset/Twilight Boat Cruise",
+      "days": 2,
+      "nights": 3,
+      "guestsFrom": 4,
+      "guestsUpto": 6,
+      "pricePerson": 48.25
+   }
+]
+
 }
