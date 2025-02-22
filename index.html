@@ -1,900 +1,361 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Travellover</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      .manrope-font {
-        font-family: "Manrope", serif;
-        font-optical-sizing: auto;
-        font-weight: 400;
-        font-style: normal;
-      }
-       /* for hiding horizontal scrollbars on overflow */
-      .scrollbar-hide::-webkit-scrollbar {
-        display: none;
-      }
 
-    </style>
-  </head>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travellover</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+    rel="stylesheet" />
+  <style>
+    .manrope-font {
+      font-family: "Manrope", serif;
+      font-optical-sizing: auto;
+      font-weight: 400;
+      font-style: normal;
+    }
 
-  <body class="manrope-font dark:bg-gray-800 dark:text-white">
-    <header
-      class="h-[10vh] sticky top-0 bg-white z-10 flex justify-between items-center px-8 dark:bg-gray-800 dark:text-white"
-    >
-      <figure class="flex items-center md:w-2/12">
-        <img
-          src="./assets/header_nav/svg/logo.svg"
-          alt="logo"
-          title="company logo"
-        />
-        <h2 class="font-bold px-1">Travila</h2>
-      </figure>
-      <nav class="md:w-8/12">
-        <ul
-          id="nav_ul_Element"
-          class="hidden absolute top-16 p-2 right-0 flex-wrap bg-gray-400  md:bg-gray-200 md:bg-transparent md:flex md:static"
-        >
-                  <!-- Dynamic data here -->
-        </ul>
-      </nav>
-      <nav class="md:w-2/12">
-        <ul class="flex items-center">
-          <li
-            class="group dark:hover:text-black hidden sm:block relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100"
-          >
-            <a href="#" class="flex"
-              ><img
-                class="w-4"
-                src="/assets/header_nav/svg/lang.svg.svg"
-                alt="" />EN
-              <i
-                class="fa-solid fa-caret-down px-1 self-center"
-                style="color: gray"
-              ></i
-            ></a>
-            <ul
-              id="langDropDownElement"
-              class="absolute left-0 top-full hidden group-hover:grid group-hover:grid-cols-1 bg-white border rounded text-center shadow-lg mb-0 w-[100%] py-2"
-            >
-                  <!-- Dynamic data here -->
-            </ul>
-          </li>
-          
-          <li><i
-            id="bulb"
-            title="Switch to dark/light mode"
+    /* for hiding horizontal scrollbars on overflow */
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+
+<body class="manrope-font dark:bg-gray-800 dark:text-white">
+  <header
+    class="h-[10vh] sticky top-0 bg-white z-10 flex justify-between items-center px-8 dark:bg-gray-800 dark:text-white">
+    <figure class="flex items-center md:w-2/12">
+      <img src="./assets/header_nav/svg/logo.svg" alt="logo" title="company logo" />
+      <h2 class="font-bold px-1">Travila</h2>
+    </figure>
+    <nav class="md:w-8/12">
+      <ul id="nav_ul_Element"
+        class="hidden absolute top-16 p-2 right-0 flex-wrap bg-gray-400  md:bg-gray-200 md:bg-transparent md:flex md:static">
+        <!-- Dynamic data here -->
+      </ul>
+    </nav>
+    <nav class="md:w-2/12">
+      <ul class="flex items-center">
+        <li
+          class="group dark:hover:text-black hidden sm:block relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100">
+          <a href="#" class="flex"><img class="w-4" src="/assets/header_nav/svg/lang.svg.svg" alt="" />EN
+            <i class="fa-solid fa-caret-down px-1 self-center" style="color: gray"></i></a>
+          <ul id="langDropDownElement"
+            class="absolute left-0 top-full hidden group-hover:grid group-hover:grid-cols-1 bg-white border rounded text-center shadow-lg mb-0 w-[100%] py-2">
+            <!-- Dynamic data here -->
+          </ul>
+        </li>
+
+        <li><i id="bulb" title="Switch to dark/light mode"
             class="bulb fa-solid fa-lightbulb fa-xl cursor-pointer p-2 self-center hover:scale-110"
-            onclick="toggleDarkMode()"
-            style="color: grey"
-          ></i></li>
-         <li> <button
-            aria-label="Signin"
-            class="rounded-2xl dark:hover:text-black outline outline-gray-200 px-4 py-2 text-xs hover:bg-gray-400 hover:text-white hover:underline"
-          >
+            onclick="toggleDarkMode()" style="color: grey"></i></li>
+        <li> <button aria-label="Signin"
+            class="rounded-2xl dark:hover:text-black outline outline-gray-200 px-4 py-2 text-xs hover:bg-gray-400 hover:text-white hover:underline">
             Signin
           </button>
         </li>
-          <li><i
-            onclick="handleClick()"
+        <li><i onclick="handleClick()"
             class="fa-regular flex md:hidden fa-square-plus fa-2xl self-center p-2 hover:cursor-pointer hover:scale-110"
-            title="More items"
-            style="color: #ffd43b"
-          ></i>
+            title="More items" style="color: #ffd43b"></i>
         </li>
-        </ul>
-      </nav>
-    </header>
-    <main class="w-full flex flex-col items-center">
-      <!-- First section hero -->
-      <section
-        class="w-[65%] md:h-[70vh]  flex justify-between flex-col md:flex md:flex-row mt-12 p-8 rounded-lg"
-        style="
+      </ul>
+    </nav>
+  </header>
+  <main class="w-full flex flex-col items-center">
+    <!-- First section hero -->
+    <section class="w-[65%] md:h-[70vh]  flex justify-between flex-col md:flex md:flex-row mt-12 p-8 rounded-lg" style="
           background-image: url('/assets/section1/bg_hero.png');
           background-size: cover;
           background-position: center;
-        "
-      >
-        <section class="w-full md:w-[50%] flex flex-col md:mt-4 pt-6 text-center md:text-left">
-          <button
-            class="bg-yellow-300 py-2 px-4 font-semibold w-fit rounded-2xl dark:bg-yellow-400"
-          >
-            Luxury Travel Redefined
-          </button>
-          <h2 class="text-3xl font-bold py-4">
-            Your Passport to Global Glamour
-          </h2>
-          <ul class="px-2">
-            <li class="md:text-[1.5vw]">Personalized travel Experiences</li>
-            <li class="md:text-[1.5vw]">Expert Destination Knowledge</li>
-            <li class="md:text-[1.5vw]">Exceptional Customer Service</li>
-          </ul>
-          <p class="flex flex-wrap w-full justify-center">
-            <button aria-label="Download button" class="flex justify-end md:w-1/2 md:p-2">
-              <svg
-                width="104"
-                height="65"
-                viewBox="0 0 204 65"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                xmlns:xlink="http://www.w3.org/1999/xlink"
-              >
-                <rect width="204" height="65" fill="url(#pattern0_1_2703)" />
-                <defs>
-                  <pattern
-                    id="pattern0_1_2703"
-                    patternContentUnits="objectBoundingBox"
-                    width="1"
-                    height="1"
-                  >
-                    <use
-                      xlink:href="#image0_1_2703"
-                      transform="scale(0.00490196 0.0153846)"
-                    />
-                  </pattern>
-                  <image
-                    id="image0_1_2703"
-                    width="204"
-                    height="65"
-                    xlink:href="data:image/png;base64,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"
-                  />
-                </defs>
-              </svg>
-            </button>
-            <button aria-label="Download button" class="flex md:justify-start md:w-1/2 md:p-2">
-              <svg
-                width="104"
-                height="65"
-                viewBox="0 0 202 65"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                xmlns:xlink="http://www.w3.org/1999/xlink"
-              >
-                <rect width="202" height="65" fill="url(#pattern0_1_2704)" />
-                <defs>
-                  <pattern
-                    id="pattern0_1_2704"
-                    patternContentUnits="objectBoundingBox"
-                    width="1"
-                    height="1"
-                  >
-                    <use
-                      xlink:href="#image0_1_2704"
-                      transform="scale(0.0049505 0.0153846)"
-                    />
-                  </pattern>
-                  <image
-                    id="image0_1_2704"
-                    width="202"
-                    height="65"
-                    xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMoAAABBCAMAAACnzMuBAAAAAXNSR0IArs4c6QAAADZQTFRFAAAAAAAAAAAAAAAAAAAA////7+/v39/fz8/Pv7+/o6OjkJCQgICAcHBwYGBgREREIyMjDw8POpZjdgAAAAV0Uk5T/wZVgMtwJvHJAAAFEUlEQVR42u2a23LiOhBFNxlabbUu3fr/nz2jS0kmgxPgJFMTivVkC7WsZW0ZUwVOp9OvM34457ffGjidzngCSlU54yk4n/CGJ+Ht7YlUEp6EhBcvXry4ikUWHGG4gRLtcGzDp2jE1xCJKOA6johYDJ9glHEdpYxPEcKX4Ino8HoUzDKzfZdK8fnrVAJV7Egltol6ACVHBWBaADXADJaLJp0qJSfF6glo0qVStLeqlpwNnUxRC4RKTjZLH8SoIvhIBd4Bxk6YDUoKpQA4qY7OURoq5liatHhxviWXvesqqx5+YyYuo5EcG4RGk7EXSngMqSZsH6sIGYQNRgHFBQTHTcloq55DhRnIYyKZam8BQlMZY5jz/UAp7ZMppL3JCxBdwUNUE2f4TAUgAbAxIBu2RJYYMEpAoDajfgIngIWNSZvs2itO0LWlFcZLFbQLFNpEhOzhfHnDJyq8DRXP7YaTbcnLmEjsKmPSzsPcppkUeacy6oU+VDGS+JvHVIoEBT5UGSFhjx6QQuIRxek7lUJNLiDR2FG1OHeVviBg/4dK2qnAyf0GUTYvQ0KDZ95Er6r4GBylln7Jm7M2qQwlh6kyD0JmNmjtWRs8SdiGSmsV0qXScRzLUkkkOSXcjgl1WNSipwFfkRHvJRVUsvdiAKBigKS2plpP20HvEQxA8qKitdWLiaKTxfdeoffvqJeC3MKXR6c7VMzRARE/g2OTRcKPgukQKfhJRDok4FkWhfGzUDpEgSfJ14YDLOdsuJeSg0jUgm9D7t8pnoj8vSLBUcfwXXi690vFqFLuM9neb0At/4BKJmKidG+MXSyA5YhKcGR/USUcV+i9CXvv/i1Bk3u3vRFtxb1PWDHDBWYFkzKnvlc5Li42R7nDONAhepSvAD/vsjJHqCcizqgEZivRXf7uuRjNmGt3ZmnTjvXMiaGSmLUIkc5POBTcRqZD/GG+kOanSiRxH8lIlDbqpF0R21TZX8CYBnFU562L20YdvtGl0DHher64V5X1FetCTjymHomYOGVxPUWrl4yzEqt7iDF3E1ZTGdWZqGqzAhtRsCYkD+/7hdi1VZReleYtZhvPW1eaCm1lvHH7y2/iLb/fK0KjWnp1pqq2uxDavnz4637BejVfaAmbKnl/FOc0I81JzLiIXaiUi+oE5NmwjS4IROnxhC30ar52CbM585aIJrCtkRUTlRn8qaLLtgapqTiMYqeNcHvChI7hK/kiroxsN5U1kABxxcoR5T9+eMe9SlqXkFaX12pPbldROiZ/tLP8Zyq8Blhd3F4lHqroIyoIty+KtUdPpRaV0VKmZrhQuQjYnOBS6XlaKnK5Koy7KY4O0Cv54lWU1l5ZeVo3WudHhyqX1WmoHD64Ho9YxGLd+H0gxjqhkvq04rwFMqVQVtF2sV5MJKt6qKxL3U+8LV6wOYX58LHmPOYiYyyXgRJ2e41FDdDZxESbVcE8qtX1mS8VnY9utf/7UsmGg3ythHUVJmLXKrqKI3K8f10wmoTdvYvjiGUjog1TZa4TOeY5zF1b3yczU+nHhmv5kv2JH2nnWdG3fbx8BSvG1HFptPBQWYkIZaoMMlNHcBcWJNnIteUQFFdQ1bIqVLWr1AJJOsPqYUkkFSwsRQlpV52DREOlFodU5qCGiaYYYzb8DYbKYKl8LS+Vl8pL5d/CzLCnmNnrvzUvXvw7lOcROeNJOD/Rv7+f6T/5p+ryDCZV5fR2/vEiv06n03+NCVQQqR9h/wAAAABJRU5ErkJggg=="
-                  />
-                </defs>
-              </svg>
-            </button>
-          </p>
-        </section>
-        <section class="w-full md:w-[50%] p-4 bg-white flex dark:text-black flex-col justify-evenly rounded-lg   h-fit "
-        >
-          <ul class="flex justify-evenly text-xs flex-wrap">
-            <li class="py-2 px-4 bg-black text-white rounded-2xl">Tours</li>
-            <li
-              class="py-2 px-4 cursor-pointer active:bg-black active:text-white"
-            >
-              Hotels
-            </li>
-            <li
-              class="py-2 px-4 cursor-pointer active:bg-black active:text-white"
-            >
-              Tickets
-            </li>
-            <li
-              class="py-2 px-4 cursor-pointer active:bg-black active:text-white"
-            >
-              Rental
-            </li>
-            <li
-              class="py-2 px-4 cursor-pointer active:bg-black active:text-white"
-            >
-              Activities
-            </li>
-          </ul>
-          <section
-            class="bg-gray-200 dark:bg-gray-600 dark:text-white p-2 rounded-lg text-xs w-full grid grid-cols-1 md:grid-cols-2"
-          >
-            <div class="flex flex-col py-2 p-1 border-r-2 border-gray-400">
-              <p>Location</p>
-              <h2 class="font-bold">
-                New York, USA
-              </h2>
-            </div>
-            <div class="flex flex-col py-2 p-1">
-              <p>Check In</p>
-              <p class="font-bold bg-transparent cursor-pointer">2025-02-05</p>
-            </div>
-            <div class="flex flex-col py-2 p-1 border-r-2 border-gray-400">
-              <p>Check Out</p>
-              <p class="font-bold bg-transparent cursor-pointer">2025-02-09</p>
-            </div>
-            <div class="flex flex-col py-2 p-1">
-              <p>Guests</p>
-              <h2 class="font-bold">
-                2 adults, 2 children
-              </h2>
-            </div>
-          </section>
-          <section class="flex justify-between items-center py-2">
-            <button
-              aria-label="Search bar"
-              class="bg-black text-white p-2 rounded-2xl text-sm text-center flex items-center"
-            >
-              <i class="fa-solid fa-magnifying-glass px-1"></i>
-              <p class="px-1">Search</p>
-            </button>
-
-            <button class="text-gray-400 text-xs">
-              <i class="fa-solid fa-user px-1" style="color: #bdc0c7"></i>Need
-              some help
-            </button>
-          </section>
-        </section>
-      </section>
-
-      <!-- Second section -->
-      <section class="w-[65%] text-center my-16 relative overflow-hidden">
-        <h2 class="text-2xl font-semibold">Popular Destinations</h2>
-        <p class="text-gray-500 text-sm">Navigate the globe with confidence</p>
-        <div id="destinationElement"
-          class="flex overflow-x-scroll max-w-full scrollbar-hide space-x-8 mx-10 mt-4 text-xs"
-        >
-                  <!-- Dynamic data here -->
-        </div>
-      </section>
-
-      <!-- Third section -->
-      <section class="w-[65%] text-center ">
-        <h2 class="text-3xl font-bold">Recommended For You</h2>
-        <p class="text-sm text-gray-500">
-          The best booking platform you can trust
-        </p>
-        <section id="recommendationElement"
-          class="dark:text-black grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 my-8"
-        >
-                  <!-- Dynamic data here -->
-        </section>
-        <button
-          aria-label="Browse more tours"
-          class="bg-black text-md text-white p-4 rounded-3xl"
-        >
-          Load more tours
+        ">
+      <section class="w-full md:w-[50%] flex flex-col md:mt-4 pt-6 text-center md:text-left">
+        <button class="bg-yellow-300 py-2 px-4 font-semibold w-fit rounded-2xl dark:bg-yellow-400">
+          Luxury Travel Redefined
         </button>
+        <h2 class="text-3xl font-bold py-4">
+          Your Passport to Global Glamour
+        </h2>
+        <ul class="px-2">
+          <li class="md:text-[1.5vw]">Personalized travel Experiences</li>
+          <li class="md:text-[1.5vw]">Expert Destination Knowledge</li>
+          <li class="md:text-[1.5vw]">Exceptional Customer Service</li>
+        </ul>
+        <p class="flex flex-wrap w-full justify-center">
+          <button aria-label="Download button" class="flex justify-end md:w-1/2 md:p-2">
+            <svg width="104" height="65" viewBox="0 0 204 65" fill="none" xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink">
+              <rect width="204" height="65" fill="url(#pattern0_1_2703)" />
+              <defs>
+                <pattern id="pattern0_1_2703" patternContentUnits="objectBoundingBox" width="1" height="1">
+                  <use xlink:href="#image0_1_2703" transform="scale(0.00490196 0.0153846)" />
+                </pattern>
+                <image id="image0_1_2703" width="204" height="65"
+                  xlink:href="data:image/png;base64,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" />
+              </defs>
+            </svg>
+          </button>
+          <button aria-label="Download button" class="flex md:justify-start md:w-1/2 md:p-2">
+            <svg width="104" height="65" viewBox="0 0 202 65" fill="none" xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink">
+              <rect width="202" height="65" fill="url(#pattern0_1_2704)" />
+              <defs>
+                <pattern id="pattern0_1_2704" patternContentUnits="objectBoundingBox" width="1" height="1">
+                  <use xlink:href="#image0_1_2704" transform="scale(0.0049505 0.0153846)" />
+                </pattern>
+                <image id="image0_1_2704" width="202" height="65"
+                  xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMoAAABBCAMAAACnzMuBAAAAAXNSR0IArs4c6QAAADZQTFRFAAAAAAAAAAAAAAAAAAAA////7+/v39/fz8/Pv7+/o6OjkJCQgICAcHBwYGBgREREIyMjDw8POpZjdgAAAAV0Uk5T/wZVgMtwJvHJAAAFEUlEQVR42u2a23LiOhBFNxlabbUu3fr/nz2jS0kmgxPgJFMTivVkC7WsZW0ZUwVOp9OvM34457ffGjidzngCSlU54yk4n/CGJ+Ht7YlUEp6EhBcvXry4ikUWHGG4gRLtcGzDp2jE1xCJKOA6johYDJ9glHEdpYxPEcKX4Ino8HoUzDKzfZdK8fnrVAJV7Egltol6ACVHBWBaADXADJaLJp0qJSfF6glo0qVStLeqlpwNnUxRC4RKTjZLH8SoIvhIBd4Bxk6YDUoKpQA4qY7OURoq5liatHhxviWXvesqqx5+YyYuo5EcG4RGk7EXSngMqSZsH6sIGYQNRgHFBQTHTcloq55DhRnIYyKZam8BQlMZY5jz/UAp7ZMppL3JCxBdwUNUE2f4TAUgAbAxIBu2RJYYMEpAoDajfgIngIWNSZvs2itO0LWlFcZLFbQLFNpEhOzhfHnDJyq8DRXP7YaTbcnLmEjsKmPSzsPcppkUeacy6oU+VDGS+JvHVIoEBT5UGSFhjx6QQuIRxek7lUJNLiDR2FG1OHeVviBg/4dK2qnAyf0GUTYvQ0KDZ95Er6r4GBylln7Jm7M2qQwlh6kyD0JmNmjtWRs8SdiGSmsV0qXScRzLUkkkOSXcjgl1WNSipwFfkRHvJRVUsvdiAKBigKS2plpP20HvEQxA8qKitdWLiaKTxfdeoffvqJeC3MKXR6c7VMzRARE/g2OTRcKPgukQKfhJRDok4FkWhfGzUDpEgSfJ14YDLOdsuJeSg0jUgm9D7t8pnoj8vSLBUcfwXXi690vFqFLuM9neb0At/4BKJmKidG+MXSyA5YhKcGR/USUcV+i9CXvv/i1Bk3u3vRFtxb1PWDHDBWYFkzKnvlc5Li42R7nDONAhepSvAD/vsjJHqCcizqgEZivRXf7uuRjNmGt3ZmnTjvXMiaGSmLUIkc5POBTcRqZD/GG+kOanSiRxH8lIlDbqpF0R21TZX8CYBnFU562L20YdvtGl0DHher64V5X1FetCTjymHomYOGVxPUWrl4yzEqt7iDF3E1ZTGdWZqGqzAhtRsCYkD+/7hdi1VZReleYtZhvPW1eaCm1lvHH7y2/iLb/fK0KjWnp1pqq2uxDavnz4637BejVfaAmbKnl/FOc0I81JzLiIXaiUi+oE5NmwjS4IROnxhC30ar52CbM585aIJrCtkRUTlRn8qaLLtgapqTiMYqeNcHvChI7hK/kiroxsN5U1kABxxcoR5T9+eMe9SlqXkFaX12pPbldROiZ/tLP8Zyq8Blhd3F4lHqroIyoIty+KtUdPpRaV0VKmZrhQuQjYnOBS6XlaKnK5Koy7KY4O0Cv54lWU1l5ZeVo3WudHhyqX1WmoHD64Ho9YxGLd+H0gxjqhkvq04rwFMqVQVtF2sV5MJKt6qKxL3U+8LV6wOYX58LHmPOYiYyyXgRJ2e41FDdDZxESbVcE8qtX1mS8VnY9utf/7UsmGg3ythHUVJmLXKrqKI3K8f10wmoTdvYvjiGUjog1TZa4TOeY5zF1b3yczU+nHhmv5kv2JH2nnWdG3fbx8BSvG1HFptPBQWYkIZaoMMlNHcBcWJNnIteUQFFdQ1bIqVLWr1AJJOsPqYUkkFSwsRQlpV52DREOlFodU5qCGiaYYYzb8DYbKYKl8LS+Vl8pL5d/CzLCnmNnrvzUvXvw7lOcROeNJOD/Rv7+f6T/5p+ryDCZV5fR2/vEiv06n03+NCVQQqR9h/wAAAABJRU5ErkJggg==" />
+              </defs>
+            </svg>
+          </button>
+        </p>
       </section>
+      <section class="w-full md:w-[50%] p-4 bg-white flex dark:text-black flex-col justify-evenly rounded-lg   h-fit ">
+        <ul class="flex justify-evenly text-xs flex-wrap">
+          <li class="py-2 px-4 bg-black text-white rounded-2xl">Tours</li>
+          <li class="py-2 px-4 cursor-pointer active:bg-black active:text-white">
+            Hotels
+          </li>
+          <li class="py-2 px-4 cursor-pointer active:bg-black active:text-white">
+            Tickets
+          </li>
+          <li class="py-2 px-4 cursor-pointer active:bg-black active:text-white">
+            Rental
+          </li>
+          <li class="py-2 px-4 cursor-pointer active:bg-black active:text-white">
+            Activities
+          </li>
+        </ul>
+        <section
+          class="bg-gray-200 dark:bg-gray-600 dark:text-white p-2 rounded-lg text-xs w-full grid grid-cols-1 md:grid-cols-2">
+          <div class="flex flex-col py-2 p-1 border-r-2 border-gray-400">
+            <p>Location</p>
+            <h2 class="font-bold">
+              New York, USA
+            </h2>
+          </div>
+          <div class="flex flex-col py-2 p-1">
+            <p>Check In</p>
+            <p class="font-bold bg-transparent cursor-pointer">2025-02-05</p>
+          </div>
+          <div class="flex flex-col py-2 p-1 border-r-2 border-gray-400">
+            <p>Check Out</p>
+            <p class="font-bold bg-transparent cursor-pointer">2025-02-09</p>
+          </div>
+          <div class="flex flex-col py-2 p-1">
+            <p>Guests</p>
+            <h2 class="font-bold">
+              2 adults, 2 children
+            </h2>
+          </div>
+        </section>
+        <section class="flex justify-between items-center py-2">
+          <button aria-label="Search bar"
+            class="bg-black text-white p-2 rounded-2xl text-sm text-center flex items-center">
+            <i class="fa-solid fa-magnifying-glass px-1"></i>
+            <p class="px-1">Search</p>
+          </button>
 
-      <!-- Fourth section -->
-      <section
-        class="md:w-[65%] w-full py-16 px-28 rounded-2xl grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 justify-center h-fit text-center my-16"
-        style="
+          <button class="text-gray-400 text-xs">
+            <i class="fa-solid fa-user px-1" style="color: #bdc0c7"></i>Need
+            some help
+          </button>
+        </section>
+      </section>
+    </section>
+
+    <!-- Second section -->
+    <section class="w-[65%] text-center my-16 relative overflow-hidden">
+      <h2 class="text-2xl font-semibold">Popular Destinations</h2>
+      <p class="text-gray-500 text-sm">Navigate the globe with confidence</p>
+      <div id="destinationElement"
+        class="flex overflow-x-scroll max-w-full scrollbar-hide space-x-8 mx-10 mt-4 text-xs">
+        <!-- Dynamic data here -->
+      </div>
+    </section>
+
+    <!-- Third section -->
+    <section class="w-[65%] text-center ">
+      <h2 class="text-3xl font-bold">Recommended For You</h2>
+      <p class="text-sm text-gray-500">
+        The best booking platform you can trust
+      </p>
+      <section id="recommendationElement"
+        class="dark:text-black grid grid-cols-1 justify-items-center sm:grid-cols-2 md:grid-cols-3 gap-4 my-8">
+        <!-- Dynamic data here -->
+      </section>
+      <button onclick="loadTours()" id="recommendationBtn" aria-label="Browse more tours"
+        class="bg-black text-md text-white p-4 rounded-3xl">
+        Load more tours
+      </button>
+    </section>
+
+    <!-- Fourth section -->
+    <section
+      class="md:w-[65%] w-full py-16 px-28 rounded-2xl grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 justify-center h-fit text-center my-16"
+      style="
           background-image: url('/assets/section4/bgImage.png');
           background-size: cover;
           background-position: center;
-        "
-      >
-        <div class="flex flex-col text-white">
-          <h2 class="text-4xl font-bold">168k</h2>
-          <p class="text-lg font-semibold">Happy Clients</p>
-        </div>
-        <div class="flex flex-col text-white">
-          <h2 class="text-4xl font-bold">+45k</h2>
-          <p class="text-lg font-semibold">Destinations</p>
-        </div>
-        <div class="flex flex-col text-white">
-          <h2 class="text-4xl font-bold">+49</h2>
-          <p class="text-lg font-semibold">Global Branches</p>
-        </div>
-        <div class="flex flex-col text-white">
-          <h2 class="text-4xl font-bold">+26k</h2>
-          <p class="text-lg font-semibold">Campains</p>
-        </div>
-      </section>
+        ">
+      <div class="flex flex-col text-white">
+        <h2 id="clientNum" class="text-4xl font-bold">k</h2>
+        <p class="text-lg font-semibold">Happy Clients</p>
+      </div>
+      <div class="flex flex-col text-white">
+        <h2 id="destinationNum" class="text-4xl font-bold">k+</h2>
+        <p class="text-lg font-semibold">Destinations</p>
+      </div>
+      <div class="flex flex-col text-white">
+        <h2 id="branchNum" class="text-4xl font-bold">+</h2>
+        <p class="text-lg font-semibold">Global Branches</p>
+      </div>
+      <div class="flex flex-col text-white">
+        <h2 id="campaignNum" class="text-4xl font-bold">k+</h2>
+        <p class="text-lg font-semibold">Campaigns</p>
+      </div>
+    </section>
 
-      <!-- Fifth section -->
-      <section class="w-[65%] my-16 text-center">
-        <h2 class="text-4xl font-bold">Flight Offer Deals</h2>
-        <p class="text-gray-500 text-sm">
-          Competitive fares for your route-specific searches.
-        </p>
-        <section class="grid dark:text-black grid-cols-1 md:grid-cols-2 my-8 gap-4">
-          <div class="flex items-center hover:scale-105 text-left w-full h-64">
-            <img
-              class="object-cover w-2/5 rounded-l-3xl h-full"
-              src="/assets/section5/denmark.png"
-              alt=""
-            />
-            <div
-              class="flex flex-col justify-evenly h-full w-full relative left-[-24px] border border-gray-300 bg-white p-4 rounded-3xl"
-            >
-              <div class="flex flex-col">
-                <div class="flex justify-between text-xs text-gray-500">
-                  <p>09 Feb 2025</p>
-                  <p>12 Feb 2025</p>
-                </div>
-                <div class="flex justify-between font-bold text-lg">
-                  <p>Denmark</p>
-                  <p>&gt;</p>
-                  <p>New York</p>
-                </div>
-              </div>
-              <div class="flex flex-col">
-                <div class="flex justify-between text-xs text-gray-500">
-                  <p>Business</p>
-                  <p class="text-gray-200">|</p>
-                  <p>Business</p>
-                </div>
-                <div class="flex justify-between font-bold text-lg">
-                  <p>$288.15</p>
-                  <p>$288.15</p>
-                </div>
-              </div>
-              <div
-                class="flex justify-between text-xs text-gray-500 items-center"
-              >
-                <p>18 seats left</p>
-                <button
-                  aria-label="Book Flight"
-                  class="font-semibold p-2 bg-gray-200 rounded-2xl text-black"
-                >
-                  Book now
-                </button>
-              </div>
-            </div>
-          </div>
-          <div class="flex items-center hover:scale-105 text-left w-full h-64">
-            <img
-              class="object-cover w-2/5 rounded-l-3xl h-full"
-              src="/assets/section5/i1.png"
-              alt=""
-            />
-            <div
-              class="flex flex-col justify-evenly h-full w-full relative left-[-24px] border border-gray-300 bg-white p-4 rounded-3xl"
-            >
-              <div class="flex flex-col">
-                <div class="flex justify-between text-xs text-gray-500">
-                  <p>09 Feb 2025</p>
-                  <p>12 Feb 2025</p>
-                </div>
-                <div class="flex justify-between font-bold text-lg">
-                  <p>Denmark</p>
-                  <p>&gt;</p>
-                  <p>New York</p>
-                </div>
-              </div>
-              <div class="flex flex-col">
-                <div class="flex justify-between text-xs text-gray-500">
-                  <p>Business</p>
-                  <p class="text-gray-200">|</p>
-                  <p>Business</p>
-                </div>
-                <div class="flex justify-between font-bold text-lg">
-                  <p>$288.15</p>
-                  <p>$288.15</p>
-                </div>
-              </div>
-              <div
-                class="flex justify-between text-xs text-gray-500 items-center"
-              >
-                <p>18 seats left</p>
-                <button
-                  aria-label="Book Flight"
-                  class="font-semibold p-2 bg-gray-200 rounded-2xl text-black"
-                >
-                  Book now
-                </button>
-              </div>
-            </div>
-          </div>
-          <div class="flex items-center hover:scale-105 text-left w-full h-64">
-            <img
-              class="object-cover w-2/5 rounded-l-3xl h-full"
-              src="/assets/section5/i2.png"
-              alt=""
-            />
-            <div
-              class="flex flex-col justify-evenly h-full w-full relative left-[-24px] border border-gray-300 bg-white p-4 rounded-3xl"
-            >
-              <div class="flex flex-col">
-                <div class="flex justify-between text-xs text-gray-500">
-                  <p>09 Feb 2025</p>
-                  <p>12 Feb 2025</p>
-                </div>
-                <div class="flex justify-between font-bold text-lg">
-                  <p>Denmark</p>
-                  <p>&gt;</p>
-                  <p>New York</p>
-                </div>
-              </div>
-              <div class="flex flex-col">
-                <div class="flex justify-between text-xs text-gray-500">
-                  <p>Business</p>
-                  <p class="text-gray-200">|</p>
-                  <p>Business</p>
-                </div>
-                <div class="flex justify-between font-bold text-lg">
-                  <p>$288.15</p>
-                  <p>$288.15</p>
-                </div>
-              </div>
-              <div
-                class="flex justify-between text-xs text-gray-500 items-center"
-              >
-                <p>18 seats left</p>
-                <button
-                  aria-label="Book Flight"
-                  class="font-semibold p-2 bg-gray-200 rounded-2xl text-black"
-                >
-                  Book now
-                </button>
-              </div>
-            </div>
-          </div>
-          <div class="flex items-center hover:scale-105 text-left w-full h-64">
-            <img
-              class="object-cover w-2/5 rounded-l-3xl h-full"
-              src="/assets/section5/i3.png"
-              alt=""
-            />
-            <div
-              class="flex flex-col justify-evenly h-full w-full relative left-[-24px] border border-gray-300 bg-white p-4 rounded-3xl"
-            >
-              <div class="flex flex-col">
-                <div class="flex justify-between text-xs text-gray-500">
-                  <p>09 Feb 2025</p>
-                  <p>12 Feb 2025</p>
-                </div>
-                <div class="flex justify-between font-bold text-lg">
-                  <p>Denmark</p>
-                  <p>&gt;</p>
-                  <p>New York</p>
-                </div>
-              </div>
-              <div class="flex flex-col">
-                <div class="flex justify-between text-xs text-gray-500">
-                  <p>Business</p>
-                  <p class="text-gray-200">|</p>
-                  <p>Business</p>
-                </div>
-                <div class="flex justify-between font-bold text-lg">
-                  <p>$288.15</p>
-                  <p>$288.15</p>
-                </div>
-              </div>
-              <div
-                class="flex justify-between text-xs text-gray-500 items-center"
-              >
-                <p>18 seats left</p>
-                <button
-                  aria-label="Book Flight"
-                  class="font-semibold p-2 bg-gray-200 rounded-2xl text-black"
-                >
-                  Book now
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-        <div class="flex justify-center">
-          <button
-            aria-label="more flights left"
-            class="p-2 m-2 text-black rounded-3xl w-8 bg-gray-200"
-          >
-            &lt;
-          </button>
-          <button
-            aria-label="more flights left"
-            class="p-2 m-2 text-black rounded-3xl w-8 bg-gray-200"
-          >
-            &gt;
-          </button>
-        </div>
-      </section>
+    <!-- Fifth section -->
+    <section class="w-[65%] my-16 text-center">
+      <h2 class="text-4xl font-bold">Flight Offer Deals</h2>
+      <p class="text-gray-500 text-sm">
+        Competitive fares for your route-specific searches.
+      </p>
+      <section id="flightElement" class="grid dark:text-black grid-cols-1 md:grid-cols-2 my-8 gap-4">
 
-      <!-- Sixth section -->
-      <section
-        class="w-[65%] my-16 text-center items-center flex flex-col md:flex-row"
-      >
-        <section class="w-3/5 h-full dark:text-black">
-          <div class="grid md:grid-cols-2 gap-2 ">
-            <div
-              class="row-span-2 text-left p-4 hover:scale-105 rounded-3xl flex flex-col bg-[#a8baf9]"
-              style="
+
+      </section>
+      <div class="flex justify-center">
+        <button aria-label="more flights left" class="p-2 m-2 text-black rounded-3xl w-8 bg-gray-200">
+          &lt;
+        </button>
+        <button aria-label="more flights left" class="p-2 m-2 text-black rounded-3xl w-8 bg-gray-200">
+          &gt;
+        </button>
+      </div>
+    </section>
+
+    <!-- Sixth section -->
+    <section class="w-[65%] my-16 text-center items-center flex flex-col md:flex-row">
+      <section class="w-3/5 h-full dark:text-black">
+        <div class="grid md:grid-cols-2 gap-2 ">
+          <div class="row-span-2 text-left p-4 hover:scale-105 rounded-3xl flex flex-col bg-[#a8baf9]" style="
                 background-image: url('assets/section6/bg_support.png');
                 background-size: contain;
                 background-position: center;
                 background-repeat: no-repeat;
-              "
-            >
-              <p class="px-2 font-bold text-lg">24/7 Support</p>
-              <p class="px-2 text-xs">
-                We are here to help, before, during, and even after your trip.
-              </p>
-              <img
-                class="w-5/6 rounded-3xl hover:scale-105 p-2"
-                src="/assets/section6/support.png"
-                alt=""
-              />
-              <img
-                class="w-5/6 rounded-3xl hover:scale-105 p-2"
-                src="/assets/section6/support2.png"
-                alt=""
-              />
-            </div>
-            <div
-              class="flex flex-col p-4 rounded-3xl hover:scale-105 text-left bg-[#d4f6c0]"
-              style="
+              ">
+            <p class="px-2 font-bold text-lg">24/7 Support</p>
+            <p class="px-2 text-xs">
+              We are here to help, before, during, and even after your trip.
+            </p>
+            <img class="w-5/6 rounded-3xl hover:scale-105 p-2" src="/assets/section6/support.png" alt="" />
+            <img class="w-5/6 rounded-3xl hover:scale-105 p-2" src="/assets/section6/support2.png" alt="" />
+          </div>
+          <div class="flex flex-col p-4 rounded-3xl hover:scale-105 text-left bg-[#d4f6c0]" style="
                 background-image: url('/assets/section6/airplane.png');
                 background-size: contain;
                 background-position: center;
                 background-repeat: no-repeat;
-              "
-            >
-              <h2 class="font-bold text-lg">Best Price</h2>
-              <p class="text-xs w-4/5">
-                Price match within 48 hours of order confirmation
-              </p>
-              <button
-                aria-label="Price info"
-                class="bg-[#fefa17] text-sm font-semibold w-fit p-2 rounded-2xl"
-              >
-                View more
-              </button>
-            </div>
-            <div
-              class="flex flex-col p-4 rounded-3xl hover:scale-105 text-left bg-[#a8e2ef]"
-              style="
+              ">
+            <h2 class="font-bold text-lg">Best Price</h2>
+            <p class="text-xs w-4/5">
+              Price match within 48 hours of order confirmation
+            </p>
+            <button aria-label="Price info" class="bg-[#fefa17] text-sm font-semibold w-fit p-2 rounded-2xl">
+              View more
+            </button>
+          </div>
+          <div class="flex flex-col p-4 rounded-3xl hover:scale-105 text-left bg-[#a8e2ef]" style="
                 background-image: url('/assets/section6/tree.png');
                 background-size: cover;
                 background-position: center;
-              "
-            >
-              <p class="text-xs">Save your time!</p>
-              <h2 class="font-bold text-lg">
-                Explore, Book, Soar: Your Journey Awaits!
-              </h2>
-              <button
-                aria-label="Explore"
-                class="bg-[#fefa17] text-sm font-semibold w-fit p-2 rounded-2xl"
-              >
-                View more
-              </button>
-            </div>
+              ">
+            <p class="text-xs">Save your time!</p>
+            <h2 class="font-bold text-lg">
+              Explore, Book, Soar: Your Journey Awaits!
+            </h2>
+            <button aria-label="Explore" class="bg-[#fefa17] text-sm font-semibold w-fit p-2 rounded-2xl">
+              View more
+            </button>
           </div>
-        </section>
-        <div
-          class="w-2/5 md:h-96 h-48 scale-[1.25]"
-          style="
+        </div>
+      </section>
+      <div class="w-2/5 md:h-96 h-48 scale-[1.25]" style="
             background-image: url('/assets/section6/travellers.png');
             background-size: contain;
             background-position: center;
             background-repeat: no-repeat;
-          "
-        ></div>
-      </section>
+          "></div>
+    </section>
 
-      <!-- Seventh section -->
-      <section class="w-full bg-[#fff0ec] flex justify-center">
-        <section
-          class="w-[65%] my-16 text-center flex flex-col md:flex-row items-center"
-        >
-          <div class="md:w-1/3">
-            <figure>
-              <img
-                class="w-full rounded-3xl"
-                src="/assets/section7/leftSide.png"
-                alt=""
-              />
-            </figure>
-          </div>
-          <div class="md:w-2/3 flex flex-col dark:text-black text-left">
-            <h2 class="text-4xl font-bold py-2">You will love us</h2>
-            <p>Because more than 268 other customers have loved us too</p>
-            <div class="grid grid-cols-1 md:grid-cols-2 my-8">
-              <div class="flex hover:scale-105 p-2">
-                <div class="">
-                  <figure>
-                    <img
-                      class="w-20 p-2 bg-white rounded-md"
-                      src="/assets/section7/secure.png"
-                      alt=""
-                    />
-                  </figure>
-                </div>
-                <div class="flex flex-col justify-evenly">
-                  <h3 class="text-md font-bold px-2">Security Assurance</h3>
-                  <p class="text-gray-500 text-xs p-2">
-                    Demonstrates commitment to user data security through
-                    encryption and secure payment practices
-                  </p>
-                  <p class="text-xs px-2">Learn more</p>
-                </div>
-              </div>
-              <div class="flex hover:scale-105 p-2">
-                <div class="">
-                  <figure>
-                    <img
-                      class="w-20 p-2 bg-white rounded-md"
-                      src="/assets/section7/c1.png"
-                      alt=""
-                    />
-                  </figure>
-                </div>
-                <div class="flex flex-col justify-evenly">
-                  <h3 class="text-md font-bold px-2">Customer Support</h3>
-                  <p class="text-gray-500 text-xs p-2">
-                    Demonstrates commitment to user data security through
-                    encryption and secure payment practices
-                  </p>
-                  <p class="text-xs px-2">Learn more</p>
-                </div>
-              </div>
-              <div class="flex hover:scale-105 p-2">
-                <div class="">
-                  <figure>
-                    <img
-                      class="w-20 p-2 bg-white rounded-md"
-                      src="/assets/section7/c2.png"
-                      alt=""
-                    />
-                  </figure>
-                </div>
-                <div class="flex flex-col justify-evenly">
-                  <h3 class="text-md font-bold px-2">Transparent Policies</h3>
-                  <p class="text-gray-500 text-xs p-2">
-                    Demonstrates commitment to user data security through
-                    encryption and secure payment practices
-                  </p>
-                  <p class="text-xs px-2">Learn more</p>
-                </div>
-              </div>
-              <div class="flex hover:scale-105 p-2">
-                <div class="">
-                  <figure>
-                    <img
-                      class="w-20 p-2 bg-white rounded-md"
-                      src="/assets/section7/c3.png"
-                      alt=""
-                    />
-                  </figure>
-                </div>
-                <div class="flex flex-col justify-evenly">
-                  <h3 class="text-md font-bold px-2">Reputable Affiliations</h3>
-                  <p class="text-gray-500 text-xs p-2">
-                    Demonstrates commitment to user data security through
-                    encryption and secure payment practices
-                  </p>
-                  <p class="text-xs px-2">Learn more</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </section>
+    <!-- Seventh section -->
+    <section class="w-full bg-[#fff0ec] flex justify-center">
+      <section class="w-[65%] my-16 text-center flex flex-col md:flex-row items-center">
+        <div class="md:w-1/3">
+          <figure>
+            <img class="w-full rounded-3xl" src="/assets/section7/leftSide.png" alt="" />
+          </figure>
+        </div>
+        <div class="md:w-2/3 flex flex-col dark:text-black text-left">
+          <h2 class="text-4xl font-bold py-2">You will love us</h2>
+          <p>Because more than 268 other customers have loved us too</p>
+          <div id="featureElement" class="grid grid-cols-1 md:grid-cols-2 my-8">
 
-      <!-- Eighth section -->
-      <section class="w-[65%] my-16  text-center flex flex-col">
-        <h2 class="text-4xl font-bold">Popular Destinations</h2>
-        <p class="text-gray-500 my-2">
-          Favorite destinations based on customer reviews
+            <!-- Dynamic Data here -->
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Eighth section -->
+    <section class="w-[65%] my-16  text-center flex flex-col">
+      <h2 class="text-4xl font-bold">Popular Destinations</h2>
+      <p class="text-gray-500 my-2">
+        Favorite destinations based on customer reviews
+      </p>
+      <div class="flex flex-wrap dark:text-black justify-center my-2">
+        <button aria-label="Dropdown" class="bg-gray-200 p-2 m-2 text-xs rounded-2xl">
+          Categories<i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
+        </button>
+        <button aria-label="Dropdown" class="bg-gray-200 p-2 m-2 text-xs rounded-2xl">
+          Duration<i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
+        </button>
+        <button aria-label="Dropdown" class="bg-gray-200 p-2 m-2 text-xs rounded-2xl">
+          Review/Rating<i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
+        </button>
+        <button aria-label="Dropdown" class="bg-gray-200 p-2 m-2 text-xs rounded-2xl">
+          Price range<i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
+        </button>
+      </div>
+      <div id="placesElement"
+        class="grid dark:text-black dark:bg-white grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 my-4">
+
+        <!-- Dynamic data here -->
+
+      </div>
+    </section>
+
+    <!-- Nineth section -->
+    <section class="w-full bg-black flex justify-center">
+      <section class="w-[65%] my-16 text-center flex flex-col items-center">
+        <button aria-label="Show Videos"
+          class="bg-[#fefa17] p-2 px-4 rounded-2xl text-black w-fit text-sm font-semibold">
+          Video Gallery
+        </button>
+        <p class="text-white text-3xl font-semibold">Journey to the Most</p>
+        <p class="text-white text-3xl font-semibold">
+          Beautiful Places on Earth
         </p>
-        <div class="flex flex-wrap dark:text-black justify-center my-2">
-          <button
-            aria-label="Dropdown"
-            class="bg-gray-200 p-2 m-2 text-xs rounded-2xl"
-          >
-            Categories<i
-              class="fa-solid fa-caret-down px-1"
-              style="color: gray"
-            ></i>
-          </button>
-          <button
-            aria-label="Dropdown"
-            class="bg-gray-200 p-2 m-2 text-xs rounded-2xl"
-          >
-            Duration<i
-              class="fa-solid fa-caret-down px-1"
-              style="color: gray"
-            ></i>
-          </button>
-          <button
-            aria-label="Dropdown"
-            class="bg-gray-200 p-2 m-2 text-xs rounded-2xl"
-          >
-            Review/Rating<i
-              class="fa-solid fa-caret-down px-1"
-              style="color: gray"
-            ></i>
-          </button>
-          <button
-            aria-label="Dropdown"
-            class="bg-gray-200 p-2 m-2 text-xs rounded-2xl"
-          >
-            Price range<i
-              class="fa-solid fa-caret-down px-1"
-              style="color: gray"
-            ></i>
-          </button>
-        </div>
-        <div class="grid dark:text-black dark:bg-white grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 my-4">
-          <div
-            class="border border-solid hover:scale-105 text-left border-gray-200 rounded-2xl p-2"
-          >
-            <figure>
-              <img class="rounded-2xl" src="assets/section8/i5.png" alt="" />
-            </figure>
-            <h3 class="font-bold">Venice</h3>
-            <div class="flex items-center justify-between">
-              <p class="text-gray-500 text-xs">356 tours, 48 activities</p>
-              <button
-                aria-label="View More"
-                class="bg-gray-100 text-black self-center rounded-3xl p-1 px-2 text-xs"
-              >
-                &gt;
-              </button>
-            </div>
-          </div>
-          <div
-            class="border border-solid hover:scale-105 text-left border-gray-200 rounded-2xl p-2"
-          >
-            <figure>
-              <img
-                class="rounded-2xl"
-                src="assets/section8/venice.png"
-                alt=""
-              />
-            </figure>
-            <h3 class="font-bold">Venice</h3>
-            <div class="flex items-center justify-between">
-              <p class="text-gray-500 text-xs">356 tours, 48 activities</p>
-              <button
-                aria-label="View More"
-                class="bg-gray-100 text-black self-center rounded-3xl p-1 px-2 text-xs"
-              >
-                &gt;
-              </button>
-            </div>
-          </div>
-          <div
-            class="border border-solid hover:scale-105 text-left border-gray-200 rounded-2xl p-2"
-          >
-            <figure>
-              <img class="rounded-2xl" src="assets/section8/i1.png" alt="" />
-            </figure>
-            <h3 class="font-bold">Venice</h3>
-            <div class="flex items-center justify-between">
-              <p class="text-gray-500 text-xs">356 tours, 48 activities</p>
-              <button
-                aria-label="View More"
-                class="bg-gray-100 text-black self-center rounded-3xl p-1 px-2 text-xs"
-              >
-                &gt;
-              </button>
-            </div>
-          </div>
-          <div
-            class="border border-solid hover:scale-105 text-left border-gray-200 rounded-2xl p-2"
-          >
-            <figure>
-              <img class="rounded-2xl" src="assets/section8/i2.png" alt="" />
-            </figure>
-            <h3 class="font-bold">Venice</h3>
-            <div class="flex items-center justify-between">
-              <p class="text-gray-500 text-xs">356 tours, 48 activities</p>
-              <button
-                aria-label="View More"
-                class="bg-gray-100 text-black self-center rounded-3xl p-1 px-2 text-xs"
-              >
-                &gt;
-              </button>
-            </div>
-          </div>
-          <div
-            class="border border-solid hover:scale-105 text-left border-gray-200 rounded-2xl p-2"
-          >
-            <figure>
-              <img class="rounded-2xl" src="assets/section8/i3.png" alt="" />
-            </figure>
-            <h3 class="font-bold">Venice</h3>
-            <div class="flex items-center justify-between">
-              <p class="text-gray-500 text-xs">356 tours, 48 activities</p>
-              <button
-                aria-label="View More"
-                class="bg-gray-100 text-black self-center rounded-3xl p-1 px-2 text-xs"
-              >
-                &gt;
-              </button>
-            </div>
-          </div>
-          <div
-            class="border border-solid hover:scale-105 text-left border-gray-200 rounded-2xl p-2"
-          >
-            <figure>
-              <img class="rounded-2xl" src="assets/section8/i4.png" alt="" />
-            </figure>
-            <h3 class="font-bold">Venice</h3>
-            <div class="flex items-center justify-between">
-              <p class="text-gray-500 text-xs">356 tours, 48 activities</p>
-              <button
-                aria-label="View More"
-                class="bg-gray-100 text-black self-center rounded-3xl p-1 px-2 text-xs"
-              >
-                &gt;
-              </button>
-            </div>
-          </div>
-          <div
-            class="border border-solid hover:scale-105 text-left border-gray-200 rounded-2xl p-2"
-          >
-            <figure>
-              <img class="rounded-2xl" src="assets/section8/i5.png" alt="" />
-            </figure>
-            <h3 class="font-bold">Venice</h3>
-            <div class="flex items-center justify-between">
-              <p class="text-gray-500 text-xs">356 tours, 48 activities</p>
-              <button
-                aria-label="View More"
-                class="bg-gray-100 text-black self-center rounded-3xl p-1 px-2 text-xs"
-              >
-                &gt;
-              </button>
-            </div>
-          </div>
-          <div
-            class="border border-solid hover:scale-105 text-left border-gray-200 rounded-2xl p-2"
-          >
-            <figure>
-              <img class="rounded-2xl" src="assets/section8/i6.png" alt="" />
-            </figure>
-            <h3 class="font-bold">Venice</h3>
-            <div class="flex items-center justify-between">
-              <p class="text-gray-500 text-xs">356 tours, 48 activities</p>
-              <button
-                aria-label="View More"
-                class="bg-gray-100 text-black self-center rounded-3xl p-1 px-2 text-xs"
-              >
-                &gt;
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Nineth section -->
-      <section class="w-full bg-black flex justify-center">
-        <section class="w-[65%] my-16 text-center flex flex-col items-center">
-          <button
-            aria-label="Show Videos"
-            class="bg-[#fefa17] p-2 px-4 rounded-2xl text-black w-fit text-sm font-semibold"
-          >
-            Video Gallery
-          </button>
-          <p class="text-white text-3xl font-semibold">Journey to the Most</p>
-          <p class="text-white text-3xl font-semibold">
-            Beautiful Places on Earth
-          </p>
-          <div class="grid grid-cols-12 gap-4 w-full my-8">
+        <!-- <div class="grid grid-cols-12 gap-4 w-full my-8">
             <figure class="col-span-6 hover:scale-105 row-span-2">
               <img src="assets/section9/c1.png" alt="" />
             </figure>
@@ -910,84 +371,45 @@
             <figure class="col-span-3 hover:scale-105 row-span-1">
               <img src="assets/section9/c5.png" alt="" />
             </figure>
-          </div>
-          <button
-            aria-label="Show more tours"
-            class="bg-[#fefa17] p-2 px-4 rounded-2xl text-black w-fit text-sm font-semibold"
-          >
-            Load More Tours
-          </button>
-        </section>
+          </div> -->
+        <div id="videosElement" class="grid grid-cols-12 gap-4 w-full my-8">
+          <!-- Dynamic data here -->
+        </div>
       </section>
+    </section>
 
-      <!-- Tenth section -->
-      <section class="w-full flex justify-center border border-b">
-        <section class="w-[65%] my-16 text-center items-center flex flex-col">
-          <h2 class="font-bold text-4xl">Frequently Asked Questions</h2>
-          <p class="text-gray-400 text-sm mt-2">
-            You need to come at least once in your life
-          </p>
-          <div class="flex flex-wrap gap-2 justify-center md:-[80%] mt-2">
-            <button
-              aria-label="More details"
-              class="p-2 text-xs flex items-center font-semibold border border-solid border-gray-200"
-            >
-              <img class="px-2" src="/assets/section10/SVG.png" alt="" />Tours
-              Booking
-            </button>
-            <button
-              aria-label="More details"
-              class="p-2 text-xs flex items-center font-semibold border border-solid border-gray-200"
-            >
-              <img class="px-2" src="/assets/section10/SVG.png" alt="" />Activities
-            </button>
-            <button
-              aria-label="More details"
-              class="p-2 text-xs flex items-center font-semibold border border-solid border-gray-200"
-            >
-              <img class="px-2" src="/assets/section10/SVG.png" alt="" />Destinations
-            </button>
-            <button
-              aria-label="More details"
-              class="p-2 text-xs flex items-center font-semibold border border-solid border-gray-200"
-            >
-              <img class="px-2" src="/assets/section10/SVG.png" alt="" />Hotel Booking
-            </button>
-            <button
-              aria-label="More details"
-              class="p-2 text-xs flex items-center font-semibold border border-solid border-gray-200"
-            >
-              <img class="px-2" src="/assets/section10/SVG.png" alt="" />Rental Car
-            </button>
-            <button
-              aria-label="More details"
-              class="p-2 text-xs flex items-center font-semibold border border-solid border-gray-200"
-            >
-              <img class="px-2" src="/assets/section10/SVG.png" alt="" />Property
-            </button>
-          </div>
-          <div
-            class="flex flex-col border border-solid rounded-t-2xl border-gray-200 w-[90%] my-12"
-          >
-            <div
-              class="flex w-full rounded-t-2xl bg-gray-100 pt-8 pb-4 items-center font-extrabold"
-            >
+    <!-- Tenth section -->
+    <section class="w-full flex justify-center border border-b">
+      <section class="w-[65%] my-16 text-center items-center flex flex-col">
+        <h2 class="font-bold text-4xl">Frequently Asked Questions</h2>
+        <p class="text-gray-400 text-sm mt-2">
+          You need to come at least once in your life
+        </p>
+        <div id="buttonElement" class="flex flex-wrap gap-2 justify-center md:-[80%] mt-2">
+          <!-- Dynamic data here -->
+
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="flex flex-col border border-solid rounded-t-2xl border-gray-200 w-[90%] my-12">
+          <!-- Q1 -->
+          <div class="mb-2">
+
+            <div class="flex w-full rounded-t-2xl bg-gray-100 pt-8 pb-4 items-center font-extrabold">
               <p class="w-2/12 text-xl md:text-3xl dark:text-black">01</p>
               <p class="w-8/12 text-left dark:text-black">
                 How do I make a reservation on your website
               </p>
               <p class="w-2/12">
-                <button
-                  aria-label="Close"
-                  class="bg-black rounded-sm text-white px-2 font-normal"
-                >
+                <button onclick="toggleAccordion(1)" aria-label="Close"
+                  class="bg-black rounded-sm text-white px-2 font-normal">
                   X
                 </button>
               </p>
             </div>
-            <div
-              class="flex text-xs text-gray-400 bg-gray-100 pb-8 border border-solid border-gray-200 justify-center"
-            >
+
+            <div id="subSection1"
+              class=" text-xs text-gray-400 bg-gray-100 pb-8 border hidden border-solid border-gray-200 justify-center">
               <p class="w-8/12">
                 Provide a step-by-step guide on how users can browse and book
                 travel services on your platform. Include information on
@@ -996,553 +418,306 @@
                 tools that can help users find the best deals.
               </p>
             </div>
-            <div
-              class="flex w-full py-8 items-center border border-gray-200 font-extrabold"
-            >
-              <p class="w-2/12 text-xl md:text-3xl">02</p>
-              <p class="w-8/12 text-left">
-                What documents do I need for my trip, and how do I obtain them?
-              </p>
-              <p class="w-2/12">
-                <button
-                  aria-label="More"
-                  class="bg-gray-200 rounded-sm text-black px-2 text-lg"
-                >
-                  +
-                </button>
-              </p>
-            </div>
-            <div
-              class="flex w-full border border-gray-200 py-8 items-center font-extrabold"
-            >
-              <p class="w-2/12 text-xl md:text-3xl">03</p>
-              <p class="w-8/12 text-left">
-                What documents do I need for my trip, and how do I obtain them?
-              </p>
-              <p class="w-2/12">
-                <button
-                  aria-label="More"
-                  class="bg-gray-200 rounded-sm text-black px-2 text-lg"
-                >
-                  +
-                </button>
-              </p>
-            </div>
-            <div
-              class="flex w-full border border-gray-200 py-8 items-center font-extrabold"
-            >
-              <p class="w-2/12 text-xl md:text-3xl">04</p>
-              <p class="w-8/12 text-left">
-                What documents do I need for my trip, and how do I obtain them?
-              </p>
-              <p class="w-2/12">
-                <button
-                  aria-label="More"
-                  class="bg-gray-200 rounded-sm text-black px-2 text-lg"
-                >
-                  +
-                </button>
-              </p>
-            </div>
-            <div
-              class="flex w-full border border-gray-200 py-8 items-center font-extrabold"
-            >
-              <p class="w-2/12 text-xl md:text-3xl">05</p>
-              <p class="w-8/12 text-left">
-                What documents do I need for my trip, and how do I obtain them?
-              </p>
-              <p class="w-2/12">
-                <button
-                  aria-label="More"
-                  class="bg-gray-200 rounded-sm text-black px-2 text-lg"
-                >
-                  +
-                </button>
-              </p>
-            </div>
           </div>
-        </section>
-      </section>
+          
+          <!-- Q2-->
+          <div class="flex w-full border border-gray-200 py-8 items-center font-extrabold">
+            <p class="w-2/12 text-xl md:text-3xl">02</p>
+            <p class="w-8/12 text-left">
+              What documents do I need for my trip, and how do I obtain them?
+            </p>
+            <p class="w-2/12">
+              <button aria-label="More" class="bg-gray-200 rounded-sm text-black px-2 text-lg">
+                +
+              </button>
+            </p>
+          </div>
 
-      <!-- Eleventh section -->
-      <section class="w-[65%] mt-16 flex flex-col">
-        <h2 class="text-4xl font-extrabold">News, Tips & Guides</h2>
-        <div class="flex flex-col md:flex-row justify-between md:items-center">
-          <p class="text-gray-500 text-sm mt-2">
-            Favorite destinations based on customer reviews
-          </p>
-          <button
-            aria-label="View news and guides"
-            class="bg-black p-2 md:p-3 text-white w-fit text-sm rounded-2xl"
-          >
-            View More -&gt;
-          </button>
-        </div>
-        <div class="my-8 dark:text-black grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-          <div class="flex flex-col hover:scale-105 items-center text-left">
-            <img
-              class="object-cover w-full h-full rounded-t-3xl"
-              src="/assets/section11/tourists.png"
-              alt=""
-            />
-            <div
-              class="flex w-full flex-col rounded-3xl border border-gray-300 relative bottom-4 bg-white p-4 text-start"
-            >
-              <div class="flex text-xs justify-evenly">
-                <p>15 Feb 2025</p>
-                <p>8 mins</p>
-                <p>23 comments</p>
-              </div>
-              <p class="text-sm font-semibold mt-2">
-                Ultimate Travel Planning Guide:
-              </p>
-              <p class="text-sm font-semibold">
-                10 Tips for a Seamless Journey
-              </p>
-              <div class="flex justify-between mt-4">
-                <figure class="flex text-xs items-center font-semibold">
-                  <img
-                    class="w-8 pr-2"
-                    src="assets/section11/user.png"
-                    alt=""
-                  />
-                  <figcaption>Jimmy Dave</figcaption>
-                </figure>
-                <button
-                  aria-label="Click to book"
-                  class="bg-gray-200 p-2 px-4 text-xs rounded-3xl font-semibold"
-                >
-                  Book Now
-                </button>
-              </div>
-            </div>
-          </div>
-          <div class="flex flex-col hover:scale-105 items-center text-left">
-            <img
-              class="object-cover w-full h-full rounded-t-3xl"
-              src="/assets/section11/i2.png"
-              alt=""
-            />
-            <div
-              class="flex w-full flex-col rounded-3xl border border-gray-300 relative bottom-4 bg-white p-4 text-start"
-            >
-              <div class="flex text-xs justify-evenly">
-                <p>15 Feb 2025</p>
-                <p>8 mins</p>
-                <p>23 comments</p>
-              </div>
-              <p class="text-sm font-semibold mt-2">
-                Ultimate Travel Planning Guide:
-              </p>
-              <p class="text-sm font-semibold">
-                10 Tips for a Seamless Journey
-              </p>
-              <div class="flex justify-between mt-4">
-                <figure class="flex text-xs items-center font-semibold">
-                  <img
-                    class="w-8 pr-2"
-                    src="assets/section11/user.png"
-                    alt=""
-                  />
-                  <figcaption>Jimmy Dave</figcaption>
-                </figure>
-                <button
-                  aria-label="Click to book"
-                  class="bg-gray-200 p-2 px-4 text-xs rounded-3xl font-semibold"
-                >
-                  Book Now
-                </button>
-              </div>
-            </div>
-          </div>
-          <div class="flex flex-col hover:scale-105 items-center text-left">
-            <img
-              class="object-cover w-full h-full rounded-t-3xl"
-              src="/assets/section11/i3.png"
-              alt=""
-            />
-            <div
-              class="flex w-full flex-col rounded-3xl border border-gray-300 relative bottom-4 bg-white p-4 text-start"
-            >
-              <div class="flex text-xs justify-evenly">
-                <p>15 Feb 2025</p>
-                <p>8 mins</p>
-                <p>23 comments</p>
-              </div>
-              <p class="text-sm font-semibold mt-2">
-                Ultimate Travel Planning Guide:
-              </p>
-              <p class="text-sm font-semibold">
-                10 Tips for a Seamless Journey
-              </p>
-              <div class="flex justify-between mt-4">
-                <figure class="flex text-xs items-center font-semibold">
-                  <img
-                    class="w-8 pr-2"
-                    src="assets/section11/user.png"
-                    alt=""
-                  />
-                  <figcaption>Jimmy Dave</figcaption>
-                </figure>
-                <button
-                  aria-label="Click to book"
-                  class="bg-gray-200 p-2 px-4 text-xs rounded-3xl font-semibold"
-                >
-                  Book Now
-                </button>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
-    </main>
-    <!-- Footer -->
-    <section
-      class="w-full dark:text-white flex flex-col justify-center text-sm items-center border border-b text-gray-500 mt-8"
-      style="
+    </section>
+
+    <!-- Eleventh section -->
+    <section class="w-[65%] mt-16 flex flex-col">
+      <h2 class="text-4xl font-extrabold">News, Tips & Guides</h2>
+      <div class="flex flex-col md:flex-row justify-between md:items-center">
+        <p class="text-gray-500 text-sm mt-2">
+          Favorite destinations based on customer reviews
+        </p>
+        <button aria-label="View news and guides" class="bg-black p-2 md:p-3 text-white w-fit text-sm rounded-2xl">
+          View More -&gt;
+        </button>
+      </div>
+      <div class="my-8 dark:text-black grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+        <div class="flex flex-col hover:scale-105 items-center text-left">
+          <img class="object-cover w-full h-full rounded-t-3xl" src="/assets/section11/tourists.png" alt="" />
+          <div
+            class="flex w-full flex-col rounded-3xl border border-gray-300 relative bottom-4 bg-white p-4 text-start">
+            <div class="flex text-xs justify-evenly">
+              <p>15 Feb 2025</p>
+              <p>8 mins</p>
+              <p>23 comments</p>
+            </div>
+            <p class="text-sm font-semibold mt-2">
+              Ultimate Travel Planning Guide:
+            </p>
+            <p class="text-sm font-semibold">
+              10 Tips for a Seamless Journey
+            </p>
+            <div class="flex justify-between mt-4">
+              <figure class="flex text-xs items-center font-semibold">
+                <img class="w-8 pr-2" src="assets/section11/user.png" alt="" />
+                <figcaption>Jimmy Dave</figcaption>
+              </figure>
+              <button aria-label="Click to book" class="bg-gray-200 p-2 px-4 text-xs rounded-3xl font-semibold">
+                Book Now
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col hover:scale-105 items-center text-left">
+          <img class="object-cover w-full h-full rounded-t-3xl" src="/assets/section11/i2.png" alt="" />
+          <div
+            class="flex w-full flex-col rounded-3xl border border-gray-300 relative bottom-4 bg-white p-4 text-start">
+            <div class="flex text-xs justify-evenly">
+              <p>15 Feb 2025</p>
+              <p>8 mins</p>
+              <p>23 comments</p>
+            </div>
+            <p class="text-sm font-semibold mt-2">
+              Ultimate Travel Planning Guide:
+            </p>
+            <p class="text-sm font-semibold">
+              10 Tips for a Seamless Journey
+            </p>
+            <div class="flex justify-between mt-4">
+              <figure class="flex text-xs items-center font-semibold">
+                <img class="w-8 pr-2" src="assets/section11/user.png" alt="" />
+                <figcaption>Jimmy Dave</figcaption>
+              </figure>
+              <button aria-label="Click to book" class="bg-gray-200 p-2 px-4 text-xs rounded-3xl font-semibold">
+                Book Now
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col hover:scale-105 items-center text-left">
+          <img class="object-cover w-full h-full rounded-t-3xl" src="/assets/section11/i3.png" alt="" />
+          <div
+            class="flex w-full flex-col rounded-3xl border border-gray-300 relative bottom-4 bg-white p-4 text-start">
+            <div class="flex text-xs justify-evenly">
+              <p>15 Feb 2025</p>
+              <p>8 mins</p>
+              <p>23 comments</p>
+            </div>
+            <p class="text-sm font-semibold mt-2">
+              Ultimate Travel Planning Guide:
+            </p>
+            <p class="text-sm font-semibold">
+              10 Tips for a Seamless Journey
+            </p>
+            <div class="flex justify-between mt-4">
+              <figure class="flex text-xs items-center font-semibold">
+                <img class="w-8 pr-2" src="assets/section11/user.png" alt="" />
+                <figcaption>Jimmy Dave</figcaption>
+              </figure>
+              <button aria-label="Click to book" class="bg-gray-200 p-2 px-4 text-xs rounded-3xl font-semibold">
+                Book Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Footer -->
+  <section
+    class="w-full dark:text-white flex flex-col justify-center text-sm items-center border border-b text-gray-500 mt-8"
+    style="
         background-image: url('/assets/footer/footer.png');
         background-size: contain;
         background-position: bottom;
         background-repeat: no-repeat;
-      "
-    >
-      <div class="w-[65%] mt-16 text-xs grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
-        <div class="flex flex-col w-full ">
-          <ul class="flex flex-col gap-2 my-2">
-            <li>
-              <figure class="flex items-center">
-                <img
-                  class="w-8"
-                  src="./assets/header_nav/svg/logo.svg"
-                  alt="logo"
-                  title="company logo"
-                />
-                <h2 class="font-bold text-black px-1 dark:text-white">Travila</h2>
-              </figure>
-            </li>
-            <li>4517 Washington Ave. Manchester, Kentucky 39495</li>
-            <li>Hours: 8:00 - 17:00, Mon - Sat</li>
-            <li><a href="mailto:support@travila.com">support@travila.com</a></li>
-          </ul>
-        </div>
-        <nav class="flex flex-col w-full md:items-center my-2">
-          <ul class="flex flex-col gap-2">
-            <li class="font-bold text-black px-1 dark:text-white">Services</li>
-            <li class="hover:scale-105"><a href="#">Tour Guide</a></li>
-            <li class="hover:scale-105"><a href="#">Tour Booking</a></li>
-            <li class="hover:scale-105"><a href="#">Hotel Booking</a></li>
-          </ul>
-        </nav>
-        <nav class="flex flex-col w-full my-2">
-          <ul class="flex flex-col gap-2">
-            &nbsp;
-            <li class="hover:scale-105"><a href="#">Ticket Booking</a></li>
-            <li class="hover:scale-105"><a href="#">Rental Services</a></li>
-            <li class="hover:scale-105"><a href="#">Travel plane</a></li>
-          </ul>
-        </nav>
-        <div class="flex flex-col w-full my-2">
-          <ul class="flex flex-col gap-2">
-          <li class="font-bold text-black px-1 dark:text-white">  Subscribe for Newsletter</li>
-            <li
-              class="flex items-center pl-4 border border-gray-400 rounded-3xl justify-between"
-            >
-              <input type="text" name="email" class="p-2 rounded-l-2xl outline-none" placeholder="Enter your email"></input>
-              <button
-                aria-label="Subscribe now"
-                class="p-2 rounded-3xl text-white bg-black"
-              >
-                Subscribe
-              </button>
-            </li>
-            <li>No ads. No trails. No commitments</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Social Media -->
-      <div class="w-[65%] my-4 text-xs grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
-        <div class="flex flex-col">
-          <h2 class="font-bold text-black px-1 dark:text-white">Follow us</h2>
-          <ul class="flex">
-            <li class="hover:scale-105 px-2"><a href="#">
-              <img class="w-4" src="/assets/footer/insta.png" alt="Logo">
-              
-            </a> </li>
-            <li class="hover:scale-105 px-2"><a href="#"><img class="w-4"  src="/assets/footer/fb.png" alt="Logo">
-              
-            </a></li>
-            <li class="hover:scale-105 px-2"><a href="#">
-              
-              <img class="w-4"  src="/assets/footer/twitter.png" alt="Logo">
-            </a></li>
-            <li class="hover:scale-105 px-2"><a href="#">
-              
-            <img  class="w-4" src="/assets/footer/yt.png" alt="Logo">
-            </a>
+      ">
+    <div class="w-[65%] mt-16 text-xs grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
+      <div class="flex flex-col w-full ">
+        <ul class="flex flex-col gap-2 my-2">
+          <li>
+            <figure class="flex items-center">
+              <img class="w-8" src="./assets/header_nav/svg/logo.svg" alt="logo" title="company logo" />
+              <h2 class="font-bold text-black px-1 dark:text-white">Travila</h2>
+            </figure>
           </li>
-          </ul>
-        </div>
-        <div class="flex flex-col">
-          <h2 class="font-bold text-black px-1 dark:text-white">Need help? Call us</h2>
-          <p class="text-orange-400 text-lg">1-800-222-8888</p>
-        </div>
-        <div class="flex flex-col">
-          <h2 class="font-bold text-black px-1 dark:text-white">Payments</h2>
-          <ul class="flex">
-            <li>
-              <svg
-                width="40"
-                height="29"
-                viewBox="0 0 60 29"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                xmlns:xlink="http://www.w3.org/1999/xlink"
-              >
-                <rect
-                  x="0.5"
-                  y="0.519531"
-                  width="59"
-                  height="27"
-                  rx="4.5"
-                  fill="white"
-                />
-                <rect
-                  x="0.5"
-                  y="0.519531"
-                  width="59"
-                  height="27"
-                  rx="4.5"
-                  stroke="#E4E6E8"
-                />
-                <rect
-                  width="47.45"
-                  height="12"
-                  transform="translate(6.27002 9.15918)"
-                  fill="url(#pattern0_1_3758)"
-                />
-                <defs>
-                  <pattern
-                    id="pattern0_1_3758"
-                    patternContentUnits="objectBoundingBox"
-                    width="1"
-                    height="1"
-                  >
-                    <use
-                      xlink:href="#image0_1_3758"
-                      transform="scale(0.0114943 0.0454545)"
-                    />
-                  </pattern>
-                  <image
-                    id="image0_1_3758"
-                    width="87"
-                    height="22"
-                    xlink:href="data:image/png;base64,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"
-                  />
-                </defs>
-              </svg>
-            </li>
-            <li>
-              <svg
-                width="40"
-                height="29"
-                viewBox="0 0 60 29"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                xmlns:xlink="http://www.w3.org/1999/xlink"
-              >
-                <rect
-                  x="0.5"
-                  y="0.519531"
-                  width="59"
-                  height="27"
-                  rx="4.5"
-                  fill="white"
-                />
-                <rect
-                  x="0.5"
-                  y="0.519531"
-                  width="59"
-                  height="27"
-                  rx="4.5"
-                  stroke="#E4E6E8"
-                />
-                <rect
-                  width="27.52"
-                  height="12"
-                  transform="translate(16.23 9.15918)"
-                  fill="url(#pattern0_1_3760)"
-                />
-                <defs>
-                  <pattern
-                    id="pattern0_1_3760"
-                    patternContentUnits="objectBoundingBox"
-                    width="1"
-                    height="1"
-                  >
-                    <use
-                      xlink:href="#image0_1_3760"
-                      transform="scale(0.0128205 0.0294118)"
-                    />
-                  </pattern>
-                  <image
-                    id="image0_1_3760"
-                    width="78"
-                    height="34"
-                    xlink:href="data:image/png;base64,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"
-                  />
-                </defs>
-              </svg>
-            </li>
-            <li>
-              <svg
-                width="40"
-                height="29"
-                viewBox="0 0 60 29"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                xmlns:xlink="http://www.w3.org/1999/xlink"
-              >
-                <rect
-                  x="0.5"
-                  y="0.519531"
-                  width="59"
-                  height="27"
-                  rx="4.5"
-                  fill="white"
-                />
-                <rect
-                  x="0.5"
-                  y="0.519531"
-                  width="59"
-                  height="27"
-                  rx="4.5"
-                  stroke="#E4E6E8"
-                />
-                <rect
-                  width="19.88"
-                  height="12"
-                  transform="translate(20.0601 9.15918)"
-                  fill="url(#pattern0_1_3762)"
-                />
-                <defs>
-                  <pattern
-                    id="pattern0_1_3762"
-                    patternContentUnits="objectBoundingBox"
-                    width="1"
-                    height="1"
-                  >
-                    <use
-                      xlink:href="#image0_1_3762"
-                      transform="scale(0.0188679 0.03125)"
-                    />
-                  </pattern>
-                  <image
-                    id="image0_1_3762"
-                    width="53"
-                    height="32"
-                    xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADUAAAAgCAYAAACy/TBYAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAN6SURBVHgB3ZnLThNRGMf/Z6YXoCCgVGMiocbLVjBxZUzqyiW+Ae3ahfQJaJ9AeILCG5Stq67cWlYujLFEEzRq2iiR0s7M8ftmOmUK03ZaPmPiLxk4PT05Z/79LuemMCbfEMsaUKtUXAHUgl/vAIcKqHXQrt0E6lH702UstIDnVMyYivvs0bS01+d0HlWMgYrSqCtknYq5oJAhndYc6J0ldHYHtTkpI0ciNjSQxWia1GfF1tiLInCoqCP69ZKIlzVUFpNR19CloLjTMllF4RUVM5iMiqNRIHH1QQ0Gimog/pJcqhjFMqNQ0FX1qFOYeYEteK52aQyFYnwDpfDxQmggseUJksFIacytW7CfkLNNQ4xBwi6I+huCrjyzYMySI04BnTWICiMB24kcCn1jBj+cuZwcc089Qe4LUJqLv6WCBTGo581WGZvBup6lOCkk3CEvH0M+0w9s9zmPfYue+xClo7E2m0eNyz1LkaAtSUHsdmGCGPMzfd+AKAkvo3pj858jN72qHAQZJMjHrEMUnu9o7sty2RXlWUkOlQCSd53hbdhSgrHF0GTu6nBj6gcSHzH5ZHiB5B0Hqcej39i+R88yREloLBq8BIKgICZ2w4nUzvgOcX6TG5L7uYtTUWJXdaR26hfEIUGrhmTG8zEjinJjSj6uVmilIet646KERTkcU/jPICvNkyjdhDC6PUbbGKSpG3qMXWpUdDvS3pMySvcRhDaShyyqCmE6X6OJ0nMQhyaTmnEdnZq0C1pfooWqswRxZshI7uhkrT0I0v5kRIorJw1RtMa+yqPZFaUrEIQFnX4wh7Zx6MiJN42i49KGkf+7otKwqnyOAEFa74Zby74NUSiKq/5Jk3FWaeYlY8s5ViQs3FrOsryVKOvl/XJP1CJadfpYgiAnByYljf5MyGKkrUSriFLwyKwvTV3D6TalRFFhx29iZDWvzIKsh7ITLiWHHRJUDNZdyL1ptIuSwtgNf76Ow7a6ggTdjgVN5fsPXZjQCYWFUUYUizH7GNXW+/ianRSbOpokqBAmiBk69TcwlbHhFKnRBiZCNx2K0zS5tV/DZ+iGt+3OYAI4y3FSmOjYOciZOL0eZf+l+ZgZ2DeQ2l1EM9Ta/+yCIAz/KkfDyNDrz/v12r3K0XUTqcogIWGQuAzvVimOV89d5YCucg74BoXCsMYrhah9/gFghTp3l4rjJQAAAABJRU5ErkJggg=="
-                  />
-                </defs>
-              </svg>
-            </li>
-            <li>
-              <svg
-                width="40"
-                height="29"
-                viewBox="0 0 60 29"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                xmlns:xlink="http://www.w3.org/1999/xlink"
-              >
-                <rect
-                  x="0.5"
-                  y="0.519531"
-                  width="59"
-                  height="27"
-                  rx="4.5"
-                  fill="white"
-                />
-                <rect
-                  x="0.5"
-                  y="0.519531"
-                  width="59"
-                  height="27"
-                  rx="4.5"
-                  stroke="#E4E6E8"
-                />
-                <rect
-                  width="33.27"
-                  height="12"
-                  transform="translate(13.3599 9.15918)"
-                  fill="url(#pattern0_1_3764)"
-                />
-                <defs>
-                  <pattern
-                    id="pattern0_1_3764"
-                    patternContentUnits="objectBoundingBox"
-                    width="1"
-                    height="1"
-                  >
-                    <use
-                      xlink:href="#image0_1_3764"
-                      transform="scale(0.0163934 0.0454545)"
-                    />
-                  </pattern>
-                  <image
-                    id="image0_1_3764"
-                    width="61"
-                    height="22"
-                    xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD0AAAAWCAYAAABzCZQcAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAPiSURBVHgB1VhdbttGEP5mSSopXLTqDVbpAaKcoM4Jqp7ASmMXfbP6aBuFaQS2+2b1oUARp7BygtonsHoD9wL19gTRQwI4VsTJDH8ciyIlxpGc5ANWpGaHuzOzszOzC3xGeGJXl7XhA0FlHaFt14G7dQ9v7Ai+i2nuT4cKSL5V/t4Ac8C+bVtQcMqAjQmE483/Dn9A+fxW5nbFfT9bPz84o7YOitoysgg+imfw4iew11iDTHxGTP0RopNf3bO+0p/Yxy0PZGHMd2BuCslGqFl5zkXpCMEyZQorGC1dcZ0/kdlvkfHuRxw1ha9JhJ5wPVLWXftjm+DfB6lc2kb1K6V/u7e2HjG6OuIUB9Cepg4gSrbkb2NfLMc0+jsRhrEYsM3L5IFjb4pglonogDmakDqV7SjRKZVeYPRn1661E4U/VdAxxryG3CWCM9wQsdKGsD2FZ4A5uelNseUOZUt5D8SRftd2yeZh1fhSBF/3I1/fLyl08CGWwtB1Y4VD25Gg9lLcWt0b34u1LRYEDTYaQPU9ixsbiZIdzAG+ATWLOphqB+F592qFU+X7aeuqEVABGnA8otM8nRgnG+6wlePbzoJNuv+ctMaeXe2BaGVMPuadLfcsxA0gnl3suh4N2xr6yz7MPGAWEkUmwYh62fv+vbWj1DDLSdZYLHxJRmdeQYdYMqxREF6lKSLHEZ/I/uqhInTrIFYkD3Kb7i8NTqLw6rZspTZuEUb3DIkQ05jiNMXckvx3JEY4r1IVEV9+45M5KOpT19SnFjHMFOKWEUfviFmrm6oR2qor7n3708o0JjK0XRQgdZUzb/HgF8eTOEJ7jc3zwwYWgFjpLCXMWvExRNzNys1CiGcUkTXdvJs8spMcsVE6H5KSZsFkL5oSNs6fNkbMD9XSInVfBNcCoMwD6jX4bbwHxJV3ZilDzP9iwfDzhDQv9q/Tdu3jLpFZz/MyyJYXrJPwDL6eyWTwAguGqcIUJWXg5MfTlZjwEIkdnWlp8LbgZ0W5uPRz+X+m+/s6g9TlemopjMJRhH/KrMY8+oXIO8rT75hA8/YjfERk7i0nlSSfal5GUgkJ4pNMabAawuvfKelj+uLUYOg4PiFdo0tOltXeKTvv3gbKFsomrbw6qhKU5Hz7vIgeIJhLDX1TVNrTeajCW+5pOIvPwO8V0cWrVqamuwXDvMbFIE5Ps4uTgWjb15RWRWGFpkE5WLiCrnoA08JHgp/eY8UFg56cArySq57kVkKLB7mZcHISG+QDXAZVTI6CE5VT6P74X5+vsfQAfFGwqkuJkfmiP0bmuxPGv8SXHeELx6kJ3xBfHZeNUSbbW5kapEZmSTRMAAAAAElFTkSuQmCC"
-                  />
-                </defs>
-              </svg>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Copyright -->
-      <div
-        class="flex text-xs justify-between w-[65%] p-4 border-t-[1px] border-black mb-24"
-      >
-        <p>© 2024 Travila Inc. All rights reserved.</p>
-        <ul class="flex gap-4 flex-wrap">
-          <li class="hover:scale-105"><a href="#">Terms</a></li>
-          <li class="hover:scale-105"><a href="#">Privacy Policy</a></li>
-          <li class="hover:scale-105"><a href="#">Legal Notice</a></li>
-          <li class="hover:scale-105"><a href="#">Accessability</a></li>
+          <li>4517 Washington Ave. Manchester, Kentucky 39495</li>
+          <li>Hours: 8:00 - 17:00, Mon - Sat</li>
+          <li><a href="mailto:support@travila.com">support@travila.com</a></li>
         </ul>
       </div>
-    </section>
+      <nav class="flex flex-col w-full md:items-center my-2">
+        <ul class="flex flex-col gap-2">
+          <li class="font-bold text-black px-1 dark:text-white">Services</li>
+          <li class="hover:scale-105"><a href="#">Tour Guide</a></li>
+          <li class="hover:scale-105"><a href="#">Tour Booking</a></li>
+          <li class="hover:scale-105"><a href="#">Hotel Booking</a></li>
+        </ul>
+      </nav>
+      <nav class="flex flex-col w-full my-2">
+        <ul class="flex flex-col gap-2">
+          &nbsp;
+          <li class="hover:scale-105"><a href="#">Ticket Booking</a></li>
+          <li class="hover:scale-105"><a href="#">Rental Services</a></li>
+          <li class="hover:scale-105"><a href="#">Travel plane</a></li>
+        </ul>
+      </nav>
+      <div class="flex flex-col w-full my-2">
+        <ul class="flex flex-col gap-2">
+          <li class="font-bold text-black px-1 dark:text-white"> Subscribe for Newsletter</li>
+          <li class="flex items-center pl-4 border border-gray-400 rounded-3xl justify-between">
+            <input type="text" name="email" class="p-2 rounded-l-2xl outline-none"
+              placeholder="Enter your email"></input>
+            <button aria-label="Subscribe now" class="p-2 rounded-3xl text-white bg-black">
+              Subscribe
+            </button>
+          </li>
+          <li>No ads. No trails. No commitments</li>
+        </ul>
+      </div>
+    </div>
 
-    <!-- JS below -->
+    <!-- Social Media -->
+    <div class="w-[65%] my-4 text-xs grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
+      <div class="flex flex-col">
+        <h2 class="font-bold text-black px-1 dark:text-white">Follow us</h2>
+        <ul class="flex">
+          <li class="hover:scale-105 px-2"><a href="#">
+              <img class="w-4" src="/assets/footer/insta.png" alt="Logo">
 
-    <script>
-      // below for including dark mode
-      tailwind.config = {
-        darkMode: "class",
-      };
-      function toggleDarkMode() {
-        document.documentElement.classList.toggle("dark");
-        document.getElementById("bulb").style.color == "yellow"
-          ? (document.getElementById("bulb").style.color = "grey")
-          : (document.getElementById("bulb").style.color = "yellow");
+            </a> </li>
+          <li class="hover:scale-105 px-2"><a href="#"><img class="w-4" src="/assets/footer/fb.png" alt="Logo">
+
+            </a></li>
+          <li class="hover:scale-105 px-2"><a href="#">
+
+              <img class="w-4" src="/assets/footer/twitter.png" alt="Logo">
+            </a></li>
+          <li class="hover:scale-105 px-2"><a href="#">
+
+              <img class="w-4" src="/assets/footer/yt.png" alt="Logo">
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="flex flex-col">
+        <h2 class="font-bold text-black px-1 dark:text-white">Need help? Call us</h2>
+        <p class="text-orange-400 text-lg">1-800-222-8888</p>
+      </div>
+      <div class="flex flex-col">
+        <h2 class="font-bold text-black px-1 dark:text-white">Payments</h2>
+        <ul class="flex">
+          <li>
+            <svg width="40" height="29" viewBox="0 0 60 29" fill="none" xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink">
+              <rect x="0.5" y="0.519531" width="59" height="27" rx="4.5" fill="white" />
+              <rect x="0.5" y="0.519531" width="59" height="27" rx="4.5" stroke="#E4E6E8" />
+              <rect width="47.45" height="12" transform="translate(6.27002 9.15918)" fill="url(#pattern0_1_3758)" />
+              <defs>
+                <pattern id="pattern0_1_3758" patternContentUnits="objectBoundingBox" width="1" height="1">
+                  <use xlink:href="#image0_1_3758" transform="scale(0.0114943 0.0454545)" />
+                </pattern>
+                <image id="image0_1_3758" width="87" height="22"
+                  xlink:href="data:image/png;base64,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" />
+              </defs>
+            </svg>
+          </li>
+          <li>
+            <svg width="40" height="29" viewBox="0 0 60 29" fill="none" xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink">
+              <rect x="0.5" y="0.519531" width="59" height="27" rx="4.5" fill="white" />
+              <rect x="0.5" y="0.519531" width="59" height="27" rx="4.5" stroke="#E4E6E8" />
+              <rect width="27.52" height="12" transform="translate(16.23 9.15918)" fill="url(#pattern0_1_3760)" />
+              <defs>
+                <pattern id="pattern0_1_3760" patternContentUnits="objectBoundingBox" width="1" height="1">
+                  <use xlink:href="#image0_1_3760" transform="scale(0.0128205 0.0294118)" />
+                </pattern>
+                <image id="image0_1_3760" width="78" height="34"
+                  xlink:href="data:image/png;base64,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" />
+              </defs>
+            </svg>
+          </li>
+          <li>
+            <svg width="40" height="29" viewBox="0 0 60 29" fill="none" xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink">
+              <rect x="0.5" y="0.519531" width="59" height="27" rx="4.5" fill="white" />
+              <rect x="0.5" y="0.519531" width="59" height="27" rx="4.5" stroke="#E4E6E8" />
+              <rect width="19.88" height="12" transform="translate(20.0601 9.15918)" fill="url(#pattern0_1_3762)" />
+              <defs>
+                <pattern id="pattern0_1_3762" patternContentUnits="objectBoundingBox" width="1" height="1">
+                  <use xlink:href="#image0_1_3762" transform="scale(0.0188679 0.03125)" />
+                </pattern>
+                <image id="image0_1_3762" width="53" height="32"
+                  xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADUAAAAgCAYAAACy/TBYAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAN6SURBVHgB3ZnLThNRGMf/Z6YXoCCgVGMiocbLVjBxZUzqyiW+Ae3ahfQJaJ9AeILCG5Stq67cWlYujLFEEzRq2iiR0s7M8ftmOmUK03ZaPmPiLxk4PT05Z/79LuemMCbfEMsaUKtUXAHUgl/vAIcKqHXQrt0E6lH702UstIDnVMyYivvs0bS01+d0HlWMgYrSqCtknYq5oJAhndYc6J0ldHYHtTkpI0ciNjSQxWia1GfF1tiLInCoqCP69ZKIlzVUFpNR19CloLjTMllF4RUVM5iMiqNRIHH1QQ0Gimog/pJcqhjFMqNQ0FX1qFOYeYEteK52aQyFYnwDpfDxQmggseUJksFIacytW7CfkLNNQ4xBwi6I+huCrjyzYMySI04BnTWICiMB24kcCn1jBj+cuZwcc089Qe4LUJqLv6WCBTGo581WGZvBup6lOCkk3CEvH0M+0w9s9zmPfYue+xClo7E2m0eNyz1LkaAtSUHsdmGCGPMzfd+AKAkvo3pj858jN72qHAQZJMjHrEMUnu9o7sty2RXlWUkOlQCSd53hbdhSgrHF0GTu6nBj6gcSHzH5ZHiB5B0Hqcej39i+R88yREloLBq8BIKgICZ2w4nUzvgOcX6TG5L7uYtTUWJXdaR26hfEIUGrhmTG8zEjinJjSj6uVmilIet646KERTkcU/jPICvNkyjdhDC6PUbbGKSpG3qMXWpUdDvS3pMySvcRhDaShyyqCmE6X6OJ0nMQhyaTmnEdnZq0C1pfooWqswRxZshI7uhkrT0I0v5kRIorJw1RtMa+yqPZFaUrEIQFnX4wh7Zx6MiJN42i49KGkf+7otKwqnyOAEFa74Zby74NUSiKq/5Jk3FWaeYlY8s5ViQs3FrOsryVKOvl/XJP1CJadfpYgiAnByYljf5MyGKkrUSriFLwyKwvTV3D6TalRFFhx29iZDWvzIKsh7ITLiWHHRJUDNZdyL1ptIuSwtgNf76Ow7a6ggTdjgVN5fsPXZjQCYWFUUYUizH7GNXW+/ianRSbOpokqBAmiBk69TcwlbHhFKnRBiZCNx2K0zS5tV/DZ+iGt+3OYAI4y3FSmOjYOciZOL0eZf+l+ZgZ2DeQ2l1EM9Ta/+yCIAz/KkfDyNDrz/v12r3K0XUTqcogIWGQuAzvVimOV89d5YCucg74BoXCsMYrhah9/gFghTp3l4rjJQAAAABJRU5ErkJggg==" />
+              </defs>
+            </svg>
+          </li>
+          <li>
+            <svg width="40" height="29" viewBox="0 0 60 29" fill="none" xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink">
+              <rect x="0.5" y="0.519531" width="59" height="27" rx="4.5" fill="white" />
+              <rect x="0.5" y="0.519531" width="59" height="27" rx="4.5" stroke="#E4E6E8" />
+              <rect width="33.27" height="12" transform="translate(13.3599 9.15918)" fill="url(#pattern0_1_3764)" />
+              <defs>
+                <pattern id="pattern0_1_3764" patternContentUnits="objectBoundingBox" width="1" height="1">
+                  <use xlink:href="#image0_1_3764" transform="scale(0.0163934 0.0454545)" />
+                </pattern>
+                <image id="image0_1_3764" width="61" height="22"
+                  xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD0AAAAWCAYAAABzCZQcAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAPiSURBVHgB1VhdbttGEP5mSSopXLTqDVbpAaKcoM4Jqp7ASmMXfbP6aBuFaQS2+2b1oUARp7BygtonsHoD9wL19gTRQwI4VsTJDH8ciyIlxpGc5ANWpGaHuzOzszOzC3xGeGJXl7XhA0FlHaFt14G7dQ9v7Ai+i2nuT4cKSL5V/t4Ac8C+bVtQcMqAjQmE483/Dn9A+fxW5nbFfT9bPz84o7YOitoysgg+imfw4iew11iDTHxGTP0RopNf3bO+0p/Yxy0PZGHMd2BuCslGqFl5zkXpCMEyZQorGC1dcZ0/kdlvkfHuRxw1ha9JhJ5wPVLWXftjm+DfB6lc2kb1K6V/u7e2HjG6OuIUB9Cepg4gSrbkb2NfLMc0+jsRhrEYsM3L5IFjb4pglonogDmakDqV7SjRKZVeYPRn1661E4U/VdAxxryG3CWCM9wQsdKGsD2FZ4A5uelNseUOZUt5D8SRftd2yeZh1fhSBF/3I1/fLyl08CGWwtB1Y4VD25Gg9lLcWt0b34u1LRYEDTYaQPU9ixsbiZIdzAG+ATWLOphqB+F592qFU+X7aeuqEVABGnA8otM8nRgnG+6wlePbzoJNuv+ctMaeXe2BaGVMPuadLfcsxA0gnl3suh4N2xr6yz7MPGAWEkUmwYh62fv+vbWj1DDLSdZYLHxJRmdeQYdYMqxREF6lKSLHEZ/I/uqhInTrIFYkD3Kb7i8NTqLw6rZspTZuEUb3DIkQ05jiNMXckvx3JEY4r1IVEV9+45M5KOpT19SnFjHMFOKWEUfviFmrm6oR2qor7n3708o0JjK0XRQgdZUzb/HgF8eTOEJ7jc3zwwYWgFjpLCXMWvExRNzNys1CiGcUkTXdvJs8spMcsVE6H5KSZsFkL5oSNs6fNkbMD9XSInVfBNcCoMwD6jX4bbwHxJV3ZilDzP9iwfDzhDQv9q/Tdu3jLpFZz/MyyJYXrJPwDL6eyWTwAguGqcIUJWXg5MfTlZjwEIkdnWlp8LbgZ0W5uPRz+X+m+/s6g9TlemopjMJRhH/KrMY8+oXIO8rT75hA8/YjfERk7i0nlSSfal5GUgkJ4pNMabAawuvfKelj+uLUYOg4PiFdo0tOltXeKTvv3gbKFsomrbw6qhKU5Hz7vIgeIJhLDX1TVNrTeajCW+5pOIvPwO8V0cWrVqamuwXDvMbFIE5Ps4uTgWjb15RWRWGFpkE5WLiCrnoA08JHgp/eY8UFg56cArySq57kVkKLB7mZcHISG+QDXAZVTI6CE5VT6P74X5+vsfQAfFGwqkuJkfmiP0bmuxPGv8SXHeELx6kJ3xBfHZeNUSbbW5kapEZmSTRMAAAAAElFTkSuQmCC" />
+              </defs>
+            </svg>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="flex text-xs justify-between w-[65%] p-4 border-t-[1px] border-black mb-24">
+      <p>© 2024 Travila Inc. All rights reserved.</p>
+      <ul class="flex gap-4 flex-wrap">
+        <li class="hover:scale-105"><a href="#">Terms</a></li>
+        <li class="hover:scale-105"><a href="#">Privacy Policy</a></li>
+        <li class="hover:scale-105"><a href="#">Legal Notice</a></li>
+        <li class="hover:scale-105"><a href="#">Accessability</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- JS below -->
+
+  <script>
+    // below for including dark mode
+    tailwind.config = {
+      darkMode: "class",
+    };
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle("dark");
+      document.getElementById("bulb").style.color == "yellow"
+        ? (document.getElementById("bulb").style.color = "grey")
+        : (document.getElementById("bulb").style.color = "yellow");
+    }
+    // resisizing buttons
+    document.querySelectorAll("button").forEach((button) => {
+      button.classList.add("hover:scale-110");
+    });
+
+    function handleClick() {
+      let navUl = document.getElementById("nav_ul");
+      if (navUl.classList.contains("hidden")) {
+        navUl.classList.remove("hidden");
+      } else {
+        navUl.classList.add("hidden");
       }
-      // resisizing buttons
-      document.querySelectorAll("button").forEach((button) => {
-        button.classList.add("hover:scale-110");
-      });
+    }
+  </script>
+  <script src="index.js"></script>
+</body>
 
-      function handleClick() {
-        let navUl = document.getElementById("nav_ul");
-        if (navUl.classList.contains("hidden")) {
-          navUl.classList.remove("hidden");
-        } else {
-          navUl.classList.add("hidden");
-        }
-      }
-    </script>
-    <script src="index.js"></script>
-  </body>
 </html>

@@ -65,9 +65,9 @@
       "imgLink": "/assets/section2/grandCanyon.png"
     }
   ],
-  
+
   "recommendationSectionData": [
-   {  
+    {
       "hotelImage": "/assets/section3/i3.png",
       "stayInfo": "California Sunset/Twilight Boat Cruise",
       "days": 2,
@@ -75,52 +75,202 @@
       "guestsFrom": 4,
       "guestsUpto": 6,
       "pricePerPerson": 48.25
-   },
-   {
+    },
+    {
       "hotelImage": "/assets/section3/first.png",
       "stayInfo": "California Sunset/Twilight Boat Cruise",
       "days": 2,
       "nights": 3,
       "guestsFrom": 4,
       "guestsUpto": 6,
-      "pricePerson": 48.25
-   },
-   {
+      "pricePerPerson": 48.25
+    },
+    {
       "hotelImage": "/assets/section3/i2.png",
       "stayInfo": "California Sunset/Twilight Boat Cruise",
       "days": 2,
       "nights": 3,
       "guestsFrom": 4,
       "guestsUpto": 6,
-      "pricePerson": 48.25
-   },
-   {
+      "pricePerPerson": 48.25
+    },
+    {
       "hotelImage": "/assets/section3/first.png",
       "stayInfo": "California Sunset/Twilight Boat Cruise",
       "days": 2,
       "nights": 3,
       "guestsFrom": 4,
       "guestsUpto": 6,
-      "pricePerson": 48.25
-   },
-   {
+      "pricePerPerson": 48.25
+    },
+    {
       "hotelImage": "/assets/section3/i2.png",
       "stayInfo": "California Sunset/Twilight Boat Cruise",
       "days": 2,
       "nights": 3,
       "guestsFrom": 4,
       "guestsUpto": 6,
-      "pricePerson": 48.25
-   },
-   {
+      "pricePerPerson": 48.25
+    },
+    {
       "hotelImage": "/assets/section3/i3.png",
       "stayInfo": "California Sunset/Twilight Boat Cruise",
       "days": 2,
       "nights": 3,
       "guestsFrom": 4,
       "guestsUpto": 6,
-      "pricePerson": 48.25
-   }
-]
+      "pricePerPerson": 48.25
+    },
+    {
+      "hotelImage": "/assets/section3/i2.png",
+      "stayInfo": "California Sunset/Twilight Boat Cruise",
+      "days": 2,
+      "nights": 3,
+      "guestsFrom": 4,
+      "guestsUpto": 6,
+      "pricePerPerson": 48.25
+    },
+    {
+      "hotelImage": "/assets/section3/first.png",
+      "stayInfo": "California Sunset/Twilight Boat Cruise",
+      "days": 2,
+      "nights": 3,
+      "guestsFrom": 4,
+      "guestsUpto": 6,
+      "pricePerPerson": 48.25
+    }
+  ],
 
+  "clientData": {
+    "clientNum": 172,
+    "destinationNum": 45,
+    "branchNum": 49,
+    "campaignNum": 26
+  },
+
+  "flightData": [
+    {
+      "flightImage": "/assets/section5/denmark.png",
+      "fromPlace": "Denmark",
+      "toPlace": "New York",
+      "fromDate": "09 Feb 2025",
+      "toDate": "12 Feb 2025",
+      "price": 288.15,
+      "seatsLeft": 18
+    },
+
+    {
+      "flightImage": "/assets/section5/i1.png",
+      "fromPlace": "Spain",
+      "toPlace": "Germany",
+      "fromDate": "15 Mar 2025",
+      "toDate": "20 Mar 2025",
+      "price": 375.4,
+      "seatsLeft": 10
+    },
+    {
+      "flightImage": "/assets/section5/i2.png",
+      "fromPlace": "Madrid",
+      "toPlace": "France",
+      "fromDate": "22 Mar 2025",
+      "toDate": "27 Mar 2025",
+      "price": 450.75,
+      "seatsLeft": 5
+    },
+    {
+      "flightImage": "/assets/section5/i3.png",
+      "fromPlace": "Barcelona",
+      "toPlace": "Munich",
+      "fromDate": "03 Apr 2025",
+      "toDate": "08 Apr 2025",
+      "price": 520.99,
+      "seatsLeft": 3
+    }
+  ],
+
+  "featureData": [
+    {
+      "featureImg": "/assets/section7/secure.png",
+      "featureHeading": "Security Assurance",
+      "featureInfo": "Demonstrates commitment to user data security through encryption and secure payment practices"
+    },
+    {
+      "featureImg": "/assets/section7/c1.png",
+      "featureHeading": "Customer Support",
+      "featureInfo": "Demonstrates commitment to user data security through encryption and secure payment practices"
+    },
+    {
+      "featureImg": "/assets/section7/c2.png",
+      "featureHeading": "Transparent Policies",
+      "featureInfo": "Demonstrates commitment to user data security through encryption and secure payment practices"
+    },
+    {
+      "featureImg": "/assets/section7/c3.png",
+      "featureHeading": "Reputable Affiliations",
+      "featureInfo": "Demonstrates commitment to user data security through encryption and secure payment practices"
+    }
+  ],
+
+  "placesData":[
+    {
+      "placeImg":"assets/section8/i5.png",
+      "placeName":"Venice",
+      "tours":356,
+      "activites":48
+    },
+    {
+      "placeImg": "assets/section8/venice.png",
+      "placeName": "Paris",
+      "tours": 412,
+      "activites": 62
+    },
+    {
+      "placeImg": "assets/section8/i1.png",
+      "placeName": "Tokyo",
+      "tours": 324,
+      "activites": 56
+    },
+    {
+      "placeImg": "assets/section8/i2.png",
+      "placeName": "New York",
+      "tours": 500,
+      "activites": 80
+    },
+    {
+      "placeImg": "assets/section8/i3.png",
+      "placeName": "London",
+      "tours": 265,
+      "activites": 45
+    },
+    {
+      "placeImg": "assets/section8/i4.png",
+      "placeName": "Rome",
+      "tours": 390,
+      "activites": 70
+    },
+    {
+      "placeImg": "assets/section8/i5.png",
+      "placeName": "Berlin",
+      "tours": 430,
+      "activites": 85
+    },
+    {
+      "placeImg": "assets/section8/i6.png",
+      "placeName": "Sydney",
+      "tours": 310,
+      "activites": 55
+    }
+  ],
+
+  "videosData":[
+    "./assets/section9/beach.mp4",
+    "./assets/section9/hotel.mp4",
+    "./assets/section9/villa.mp4",
+    "./assets/section9/running.mp4",
+    "./assets/section9/walk.mp4"
+  ],
+
+  "buttonData":[
+    "Tours Booking","Activities","Destinations","Hotel Booking","Rental Car","Property"
+  ]
 }

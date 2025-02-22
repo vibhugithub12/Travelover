@@ -5,7 +5,7 @@ const fetchData = async () => {
   try {
     const response = await fetch("./data.json");
     const data = await response.json();
-    dynamicData=data;
+    dynamicData = data;
   } catch (error) {
     console.log("Error fetching data. ->", error);
   }
@@ -21,7 +21,7 @@ let getNavItems = async () => {
     await fetchData();
     const navHeadingData = dynamicData.navHeadingData;
     const navDropDownData = dynamicData.navDropDownData;
-    
+
     return [navHeadingData, navDropDownData];
   } catch (error) {
     console.log("Your error is " + error);
@@ -36,7 +36,7 @@ let setNavItems = async () => {
   let dropDownMarkup = "";
 
   for (let j = 0; j < navDropDownData.length; j++) {
-      dropDownMarkup += `<li class="md:p-2 p-4 text-center hover:bg-gray-200 cursor-pointer">
+    dropDownMarkup += `<li class="md:p-2 p-4 text-center hover:bg-gray-200 cursor-pointer">
         <a href="#">${navDropDownData[j]}</a>
         </li>`;
   }
@@ -63,24 +63,24 @@ setNavItems();
 
 // Lang drop down
 
-const getLangItems= async()=>{
+const getLangItems = async () => {
   await fetchData();
   let langDropDownData = dynamicData.langDropDownData;
   return langDropDownData;
-}
+};
 
 const setLangItems = async () => {
   const langElement = document.getElementById("langDropDownElement");
-  let langDropDownData=await getLangItems();
+  let langDropDownData = await getLangItems();
 
-  let markup='';
+  let markup = "";
   for (let i = 0; i < langDropDownData.length; i++) {
-        markup+= `
+    markup += `
             <li class="p-2 hover:bg-gray-200 cursor-pointer">
                 <a href="#">${langDropDownData[i]}</a>
               </li>`;
   }
-  langElement.insertAdjacentHTML("beforeend",markup);
+  langElement.insertAdjacentHTML("beforeend", markup);
 };
 
 setLangItems();
@@ -88,27 +88,28 @@ setLangItems();
 
 // ---------------------- Header Complete --------------------------------
 
+
 // First Hero section
 
+// to be done
 
 // --- First section complete ---------------
 
 
 // Second section
 
-const getDestinationData=async()=>{
+const getDestinationData = async () => {
   await fetchData();
-  const popularDestinationsData=dynamicData.popularDestinationsData;
+  const popularDestinationsData = dynamicData.popularDestinationsData;
   return popularDestinationsData;
-}
+};
 
-const setDestinationData=async()=>{
-  let destinationElement=document.getElementById("destinationElement");
-  let popularDestinationsData=await getDestinationData();
-  let markup='';
-  for(let i=0;i<popularDestinationsData.length;i++){
-    markup+=
-    `
+const setDestinationData = async () => {
+  let destinationElement = document.getElementById("destinationElement");
+  let popularDestinationsData = await getDestinationData();
+  let markup = "";
+  for (let i = 0; i < popularDestinationsData.length; i++) {
+    markup += `
     <figure class="flex-shrink-0 w-24 hover:scale-110">
             <img
               class="rounded-full"
@@ -118,29 +119,32 @@ const setDestinationData=async()=>{
             <figcaption>${popularDestinationsData[i].name}</figcaption>
             <figcaption>${popularDestinationsData[i].tours} Tours</figcaption>
           </figure>
-    `
+    `;
   }
-  destinationElement.insertAdjacentHTML("beforeend",markup);
-}
+  destinationElement.insertAdjacentHTML("beforeend", markup);
+};
 setDestinationData();
 // --- Second section complete ---------------
 
 
 // Third section
 
-const getRecommendationData=async()=>{
+const getRecommendationData = async () => {
   await fetchData();
-  const recommendationSectionData=dynamicData.recommendationSectionData;
+  const recommendationSectionData = dynamicData.recommendationSectionData;
   return recommendationSectionData;
-}
+};
 
-const setRecommendationData=async()=>{
-  let recommendationElement=document.getElementById('recommendationElement');
-  let recommendationSectionData=await getRecommendationData();
-  let markup='';
-  for(let i=0;i<recommendationSectionData.length;i++){
-    markup+=
-    `<div class="flex flex-col hover:scale-105 items-center text-left">
+let recommendationSectionData;
+let recommendationElement = document.getElementById("recommendationElement");
+const setRecommendationData = async () => {
+  recommendationElement.innerHTML = "";
+
+  recommendationSectionData = await getRecommendationData();
+
+  let markup = "";
+  for (let i = 0; i < 6; i++) {
+    markup += `<div class="flex flex-col hover:scale-105 items-center text-left">
             <img
               class="object-cover w-full h-full rounded-t-3xl"
               src="${recommendationSectionData[i].hotelImage}"
@@ -169,9 +173,321 @@ const setRecommendationData=async()=>{
                 </button>
               </h3>
             </div>
-          </div>`
+          </div>`;
   }
-  recommendationElement.insertAdjacentHTML("beforeend",markup);
-}
+  recommendationElement.insertAdjacentHTML("beforeend", markup);
+};
 setRecommendationData();
+
+let isLoaded = false;
+function loadTours() {
+  let markupFull = "";
+  for (let i = 6; i < recommendationSectionData.length; i++) {
+    markupFull += `<div class="flex flex-col hotelFull hover:scale-105 items-center text-left">
+          <img
+            class="object-cover w-full h-full rounded-t-3xl"
+            src="${recommendationSectionData[i].hotelImage}"
+            alt=""
+          />
+          <div
+            class="flex flex-col rounded-3xl border border-gray-300 relative bottom-4 bg-white p-8"
+          >
+            <h3 class="text-lg font-bold">
+            ${recommendationSectionData[i].stayInfo}
+            </h3>
+            <h3 class="text-gray-500 flex justify-between">
+              <p>${recommendationSectionData[i].days} days ${recommendationSectionData[i].nights} nights</p>
+              <p>${recommendationSectionData[i].guestsFrom}-${recommendationSectionData[i].guestsUpto} guest</p>
+            </h3>
+            <h3 class="flex justify-between mt-8">
+              <p class="font-bold text-lg">
+                ${recommendationSectionData[i].pricePerPerson} <span class="text-sm text-gray-500">/person</span>
+              </p>
+              <button
+                aria-label="Book Hotel"
+                class="bg-gray-200 px-2 py-3 text-xs rounded-3xl font-semibold"
+                
+              >
+                Book Now
+              </button>
+            </h3>
+          </div>
+        </div>`;
+  }
+  if (!isLoaded) {
+    recommendationElement.insertAdjacentHTML("beforeend", markupFull);
+    isLoaded = !isLoaded;
+    document.getElementById("recommendationBtn").textContent = "Show less";
+  } else {
+    const hotelListElements = document.querySelectorAll(".hotelFull");
+    hotelListElements.forEach(function (element) {
+      element.classList.add("hidden");
+    });
+    document.getElementById("recommendationBtn").textContent =
+      "Load more tours";
+    isLoaded = !isLoaded;
+  }
+}
 // --- Third section complete ---------------
+
+
+// Fourth section
+
+const getClientData = async () => {
+  await fetchData();
+
+  const clientData = dynamicData.clientData;
+  return clientData;
+};
+
+const setClientData = async () => {
+  const clientData = await getClientData();
+
+  document
+    .getElementById("clientNum")
+    .insertAdjacentText("afterbegin", clientData.clientNum);
+  document
+    .getElementById("destinationNum")
+    .insertAdjacentText("afterbegin", clientData.destinationNum);
+  document
+    .getElementById("branchNum")
+    .insertAdjacentText("afterbegin", clientData.branchNum);
+  document
+    .getElementById("campaignNum")
+    .insertAdjacentText("afterbegin", clientData.campaignNum);
+};
+
+setClientData();
+// --- Fourth section complete ---------------
+
+
+// Fifth section
+const getFlightData = async () => {
+  await fetchData();
+
+  const flightData = dynamicData.flightData;
+  return flightData;
+};
+
+const setFlightData = async () => {
+  const flightData = await getFlightData();
+
+let flightElement = document.getElementById("flightElement");
+let markup = "";
+for (let i = 0; i < flightData.length; i++) {
+  markup+= `
+  <div class="flex items-center hover:scale-105 text-left w-full h-64">
+            <img
+              class="object-cover w-2/5 rounded-l-3xl h-full"
+              src=${flightData[i].flightImage}
+              alt=""
+            />
+            <div
+              class="flex flex-col justify-evenly h-full w-full relative left-[-24px] border border-gray-300 bg-white p-4 rounded-3xl"
+            >
+              <div class="flex flex-col">
+                <div class="flex justify-between text-xs text-gray-500">
+                  <p>${flightData[i].fromDate}</p>
+                  <p>${flightData[i].toDate}</p>
+                </div>
+                <div class="flex justify-between font-bold text-lg">
+                  <p>${flightData[i].fromPlace}</p>
+                  <p>&gt;</p>
+                  <p>${flightData[i].toPlace}</p>
+                </div>
+              </div>
+              <div class="flex flex-col">
+                <div class="flex justify-between text-xs text-gray-500">
+                  <p>Business</p>
+                  <p class="text-gray-200">|</p>
+                  <p>Business</p>
+                </div>
+                <div class="flex justify-between font-bold text-lg">
+                  <p>${flightData[i].price}</p>
+                  <p>${flightData[i].price}</p>
+                </div>
+              </div>
+              <div
+                class="flex justify-between text-xs text-gray-500 items-center"
+              >
+                <p>${flightData[i].seatsLeft} seats left</p>
+                <button
+                  aria-label="Book Flight"
+                  class="font-semibold p-2 bg-gray-200 rounded-2xl text-black"
+                >
+                  Book now
+                </button>
+              </div>
+            </div>
+          </div>`
+}
+flightElement.insertAdjacentHTML("beforeend",markup);
+};
+
+setFlightData();
+
+// --- Fifth section complete ---------------
+
+
+// Sixth section
+
+// --- Sixth section complete ---------------
+
+
+// Seventh section
+
+const getFeatureData = async () => {
+  await fetchData();
+
+  const featureData = dynamicData.featureData;
+  return featureData;
+};
+
+const setFeatureData = async () => {
+  const featureData = await getFeatureData();
+
+let featureElement = document.getElementById("featureElement");
+let markup = "";
+for (let i = 0; i < featureData.length; i++) {
+  markup+= `
+   <div class="flex hover:scale-105 p-2">
+                <div class="">
+                  <figure>
+                    <img
+                      class="w-20 p-2 bg-white rounded-md"
+                      src="${featureData[i].featureImg}"
+                      alt=""
+                    />
+                  </figure>
+                </div>
+                <div class="flex flex-col justify-evenly">
+                  <h3 class="text-md font-bold px-2">${featureData[i].featureHeading}</h3>
+                  <p class="text-gray-500 text-xs p-2">
+                  ${featureData[i].featureInfo}
+                  </p>
+                  <p class="text-xs px-2">Learn more</p>
+                </div>
+              </div>`
+}
+featureElement.insertAdjacentHTML("beforeend",markup);
+};
+
+setFeatureData();
+
+// --- Seventh section complete ---------------
+
+
+// Eighth section
+
+const getPlacesData = async () => {
+  await fetchData();
+
+  const placesData = dynamicData.placesData;
+  return placesData;
+};
+
+const setPlacesData = async () => {
+  const placesData = await getPlacesData();
+
+let placesElement = document.getElementById("placesElement");
+let markup = "";
+for (let i = 0; i < placesData.length; i++) {
+  markup+= `
+  <div
+            class="border border-solid hover:scale-105 text-left border-gray-200 rounded-2xl p-2"
+          >
+            <figure>
+              <img class="rounded-2xl" src="${placesData[i].placeImg}" alt="" />
+            </figure>
+            <h3 class="font-bold">${placesData[i].placeName}</h3>
+            <div class="flex items-center justify-between">
+              <p class="text-gray-500 text-xs">${placesData[i].tours} tours,${placesData[i].activities} activities</p>
+              <button
+                aria-label="View More"
+                class="bg-gray-100 text-black self-center rounded-3xl p-1 px-2 text-xs"
+              >
+                &gt;
+              </button>
+            </div>
+          </div>
+   `
+}
+placesElement.insertAdjacentHTML("beforeend",markup);
+};
+
+setPlacesData();
+
+// --- Eighth section complete ---------------
+
+
+// Nineth section
+function togglePlay(video) {
+  if (video.paused) {
+      video.play();
+  } else {
+      video.pause();
+  }
+}
+
+const getVideosData=async()=>{
+  await fetchData();
+  const videosData = dynamicData.videosData;
+  return videosData;
+}
+
+const setVideosData=async()=>{
+  const videosData = await getVideosData();
+
+let videosElement = document.getElementById("videosElement");
+let markup = "";
+for(let i=0;i<videosData.length;i++){
+  markup+=`
+   <video class=" ${i > 3 ? 'col-span-12' : 'col-span-6'} hover:scale-105 row-span-2 cursor-pointer" onmouseenter="togglePlay(this)" onmouseleave="togglePlay(this)" src="${videosData[i]}" muted></video>
+  `
+}
+videosElement.insertAdjacentHTML("beforeend",markup);
+}
+
+setVideosData();
+// --- Nineth section complete ---------------
+
+
+// Tenth section
+
+// Tenth subsection
+const getButtonData=async()=>{
+  await fetchData();
+  const buttonData=dynamicData.buttonData;
+  return buttonData;
+}
+
+const setButtonData=async()=>{
+  const buttonData=await getButtonData();
+  let buttonElement = document.getElementById("buttonElement");
+  let markup='';
+
+  for(let i=0;i<buttonData.length;i++){
+    markup+=`
+     <button
+              aria-label="More details"
+              class="p-2 text-xs flex items-center font-semibold border border-solid border-gray-200"
+            >
+              <img class="px-2" src="/assets/section10/SVG.png" alt="" />${buttonData[i]}
+            </button>`
+  }
+  buttonElement.insertAdjacentHTML("beforeend",markup);
+}
+
+setButtonData();
+
+// Tenth FAQ subsection
+function toggleAccordion(index) {
+  for(let i=1;i<=3;i++){
+      if(i==index){
+          document.getElementById(`subSection${index}`).classList.toggle("hidden");
+          document.getElementById(`subSection${index}`).classList.toggle("flex");
+      }else{
+          document.getElementById(`subSection${i}`).classList.add("hidden");
+      }
+  }
+}
