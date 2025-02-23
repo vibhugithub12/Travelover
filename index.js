@@ -136,7 +136,7 @@ let setNavItems = async () => {
   let dropDownMarkup = "";
 
   for (let j = 0; j < navDropDownData.length; j++) {
-    dropDownMarkup += `<li class="md:p-2 p-4 text-center hover:bg-gray-200 cursor-pointer">
+    dropDownMarkup += `<li class="md:p-2 p-2 text-center hover:bg-gray-200 cursor-pointer">
         <a href="#supportSection">${navDropDownData[j]}</a>
         </li>`;
   }
@@ -149,7 +149,7 @@ let setNavItems = async () => {
             <a  href="#">${navHeadingData[i]}</a
             ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
             <ul
-              class="absolute top-[4px] right-[100px] md:left-0 md:top-full hidden group-hover:grid group-hover:grid-cols-2 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+              class="absolute top-[4px] right-[100px] md:left-0 md:top-full hidden group-hover:grid group-hover:grid-cols-1 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
             >
             ${dropDownMarkup}
             </ul>
