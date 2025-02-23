@@ -30,6 +30,74 @@ document.getElementById("install-btn").addEventListener("click", () => {
 });
 //  Above for PWA to make website downloadable.
 
+// Chatbot implementation
+
+const chatBtn = document.getElementById("chat-btn");
+const chatModal = document.getElementById("chat-modal");
+const closeChat = document.getElementById("close-chat");
+const sendBtn = document.getElementById("send-btn");
+const userInput = document.getElementById("user-input");
+const chatBox = document.getElementById("chat-box");
+
+// Show chat modal
+chatBtn.addEventListener("click", () => {
+    chatModal.classList.remove("hidden");
+    chatModal.classList.add("flex");
+
+});
+
+// Close chat modal
+closeChat.addEventListener("click", () => {
+    chatModal.classList.add("hidden");
+});
+
+// Function to append messages to chat
+function appendMessage(sender, message) {
+    const messageDiv = document.createElement("div");
+    messageDiv.classList.add("p-2", "rounded-lg", "max-w-xs", "text-white", "text-sm");
+
+    if (sender === "user") {
+        messageDiv.classList.add("bg-blue-500", "self-end", "ml-auto");
+    } else {
+        messageDiv.classList.add("bg-gray-700");
+    }
+
+    messageDiv.textContent = message;
+    chatBox.appendChild(messageDiv);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+// Function to fetch AI response from Gemini API
+async function fetchGeminiResponse(userMessage) {
+  try {
+      const response = await fetch("/api/gemini", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: userMessage })
+      });
+
+      const data = await response.json();
+      return data.reply || "I couldn't understand that.";
+  } catch (error) {
+      console.error("Error fetching response:", error);
+      return "Error connecting to AI.";
+  }
+}
+
+
+// Handle message send
+sendBtn.addEventListener("click", async () => {
+  const message = userInput.value.trim();
+  if (!message) return;
+
+  appendMessage("user", message);
+  userInput.value = "";
+
+  // Fetch AI response
+  const aiResponse = await fetchGeminiResponse(message);
+  appendMessage("bot", aiResponse);
+});
+
 // fetching the json file only once.
 let dynamicData = null;
 
