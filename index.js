@@ -538,3 +538,51 @@ function toggleAccordion(index) {
     }
   }
 }
+// --- Tenth section complete ---------------
+
+// Eleventh section
+const getNewsData = async () => {
+  await fetchData();
+  const newsData = dynamicData.newsData;
+  return newsData;
+};
+
+const setNewsData = async () => {
+  const newsData = await getNewsData();
+  let newsElement = document.getElementById("newsElement");
+  let markup = "";
+
+  for (let i = 0; i < newsData.length; i++) {
+    markup += `
+    <div class="flex flex-col hover:scale-105 items-center text-left">
+          <img class="object-cover w-full h-full rounded-t-3xl" src="${newsData[i].imgLink}" alt="" />
+          <div
+            class="flex w-full flex-col rounded-3xl border border-gray-300 relative bottom-4 bg-white p-4 text-start">
+            <div class="flex text-xs justify-evenly">
+              <p>${newsData[i].dated}</p>
+              <p> ${newsData[i].duration} mins</p>
+              <p>${newsData[i].comments} comments</p>
+            </div>
+            <p class="text-sm font-semibold mt-2">
+            ${newsData[i].subheading1}
+            </p>
+            <p class="text-sm font-semibold">
+              ${newsData[i].subheading2}
+            </p>
+            <div class="flex justify-between mt-4">
+              <figure class="flex text-xs items-center font-semibold">
+                <img class="w-8 pr-2" src="${newsData[i].userImg}" alt="userImg" />
+                <figcaption> ${newsData[i].username}</figcaption>
+              </figure>
+              <button aria-label="Click to book" class="bg-gray-200 hover:scale-105 p-2 px-4 text-xs rounded-3xl font-semibold">
+                Book Now
+              </button>
+            </div>
+          </div>
+        </div>
+    `;
+  }
+  newsElement.insertAdjacentHTML("beforeend", markup);
+};
+
+setNewsData();

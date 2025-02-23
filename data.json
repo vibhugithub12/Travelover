@@ -311,5 +311,40 @@
         "question": "Do you provide 24/7 customer support?",
         "answer": "Yes, our customer support team is available 24/7 via chat, email, and phone to assist with any travel-related queries."
       }
-    ]
+    ],
+
+  "newsData":[
+    {
+      "imgLink":"/assets/section11/tourists.png",
+      "dated":"15 Feb 2025",
+      "duration":8,
+      "comments":23,
+      "subheading1":"Ultimate Travel Planning Guide:",
+      "subheading2":"10 Tips for a Seamless Journey",
+      "username":"Jimmy Dave",
+      "userImg":"assets/section11/user.png"
+    },
+    {
+      "imgLink": "/assets/section11/i2.png",
+      "dated": "12 Feb 2025",
+      "duration": 5,
+      "comments": 17,
+      "subheading1": "Top Destinations to Explore:",
+      "subheading2": "Hidden Gems You Shouldn't Miss",
+      "username": "Emily Carter",
+      "userImg":"assets/section11/user2.jpg"
+
+    },
+    {
+      "imgLink": "/assets/section11/i3.png",
+      "dated": "28 Jan 2025",
+      "duration": 10,
+      "comments": 35,
+      "subheading1": "The Ultimate Packing Checklist:",
+      "subheading2": "Everything You Need for Your Trip",
+      "username": "Daniel Smith",
+      "userImg":"assets/section11/user1.jpg"
+
+    }
+  ]
 }
