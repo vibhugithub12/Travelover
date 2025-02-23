@@ -1,3 +1,10 @@
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/service-worker.js")
+    .then(() => console.log("Service Worker Registered"))
+    .catch((error) => console.log("Service Worker Registration Failed", error));
+}
+
+
 // fetching the json file only once.
 let dynamicData = null;
 
@@ -59,6 +66,31 @@ let setNavItems = async () => {
   }
 };
 setNavItems();
+
+// SignIn click
+{
+const modal = document.getElementById("modal");
+  const signInBtn = document.getElementById("SignIn");
+  const closeModal = document.getElementById("closeModal");
+  const googleSignIn = document.getElementById("googleSignIn");
+
+  // Show Modal
+  signInBtn.addEventListener("click", () => {
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+  });
+
+  // Close Modal
+  const closeModalHandler = () => {
+    modal.classList.add("hidden");
+  };
+
+  closeModal.addEventListener("click", closeModalHandler);
+  googleSignIn.addEventListener("click", closeModalHandler);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModalHandler();
+  });
+}
 // Main navigation complete.
 
 // Lang drop down
@@ -129,21 +161,21 @@ const setBookingData = async () => {
       bookingDetails.innerHTML = `
           <div class="flex flex-col py-2 p-1 border-r-2 border-gray-400">
               <p>Location</p>
-              <select id="location-dropdown" class="font-bold p-1 border rounded-md">
+              <select id="location-dropdown" class="font-bold p-1 border rounded-md dark:bg-gray-700">
                   ${locationOptions[activeCategory].map(loc => `<option value="${loc}">${loc}</option>`).join("")}
               </select>
           </div>
           <div class="flex flex-col py-2 p-1">
               <p>Check In</p>
-              <input type="date" id="checkin-date" class="font-bold p-1 border rounded-md">
+              <input type="date" id="checkin-date" class="font-bold p-1 border rounded-md dark:bg-gray-700">
           </div>
           <div class="flex flex-col py-2 p-1 border-r-2 border-gray-400">
               <p>Check Out</p>
-              <input type="date" id="checkout-date" class="font-bold p-1 border rounded-md">
+              <input type="date" id="checkout-date" class="font-bold p-1 border rounded-md dark:bg-gray-700">
           </div>
           <div class="flex flex-col py-2 p-1">
               <p>Guests</p>
-              <select id="guests-dropdown" class="font-bold p-1 border rounded-md">
+              <select id="guests-dropdown" class="font-bold p-1 border rounded-md dark:bg-gray-700">
                   <option value="1">1</option>
                   <option value="2-4">2-4</option>
                   <option value="5+">5+</option>
@@ -198,7 +230,7 @@ searchResultsContainer.innerHTML = `
 <div class="flex flex-wrap justify-center gap-6">
   ${filteredData.length > 0 
     ? filteredData.map(item => `
-      <div class="flex flex-col hover:scale-105 items-center text-left w-[250px]">
+      <div class="flex flex-col hover:scale-105 items-center text-left w-[250px] dark:text-black">
         <img class="object-cover w-[250px] h-[180px] rounded-t-2xl" src="${item.img}" alt="" />
         <div class="flex flex-col rounded-2xl border border-gray-300 bg-white p-4 w-full">
           <h3 class="text-lg font-bold text-center">${item.name}</h3>
@@ -681,7 +713,7 @@ const setFaQData = async () => {
             </div>
 
             <div id="subSection${i}"
-              class=" text-xs text-gray-400 bg-gray-100 pb-8 border hidden border-solid border-gray-200 justify-center">
+              class=" text-sm text-gray-600 bg-gray-100 pb-8 border hidden border-solid border-gray-200 justify-center">
               <p class="w-8/12">
                 ${fAqData[i].answer}
               </p>

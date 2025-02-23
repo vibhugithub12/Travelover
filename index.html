@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Travellover</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="manifest" href="/manifest.json">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -62,10 +63,29 @@
         <li><i id="bulb" title="Switch to dark/light mode"
             class="bulb fa-solid fa-lightbulb fa-xl cursor-pointer p-2 self-center hover:scale-110"
             onclick="toggleDarkMode()" style="color: grey"></i></li>
-        <li> <button aria-label="Signin"
+        <li> <button id="SignIn" aria-label="Signin"
             class="rounded-2xl dark:hover:text-black outline outline-gray-200 px-4 py-2 text-xs hover:bg-gray-400 hover:text-white hover:underline">
             Signin
           </button>
+          <!-- Sign In Modal -->
+          <div id="modal" class="fixed dark:text-black inset-0 items-center justify-center bg-black bg-opacity-50 hidden">
+            <div class="bg-white p-6 rounded-lg w-[350px] shadow-lg relative">
+              <!-- Close Button -->
+              <button id="closeModal" class="absolute top-2 right-3 text-gray-500 hover:text-gray-700">
+                ✖
+              </button>
+          
+              <!-- Modal Content -->
+              <h2 class="text-xl font-semibold text-center">Sign In</h2>
+              <p class="text-sm text-gray-500 text-center mt-2">Continue with Google</p>
+          
+              <button id="googleSignIn" class="w-full flex items-center justify-center border py-2 mt-4 rounded-md hover:bg-gray-100">
+                <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-5 h-5 mr-2" alt="Google" />
+                Sign in with Google
+              </button>
+            </div>
+          </div>
+          <!-- Sign In Modal Complete -->
         </li>
         <li><i onclick="handleClick()"
             class="fa-regular flex md:hidden fa-square-plus fa-2xl self-center p-2 hover:cursor-pointer hover:scale-110"
