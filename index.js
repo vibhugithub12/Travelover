@@ -105,7 +105,7 @@ const setBookingData = async () => {
 
   const locationOptions = {
       Hotels: ["California", "Dubai", "Bali", "Madrid", "Munich", "Milan"],
-      Destinations: ["Venice", "Paris","Tokyo","New York", "London Rome", "Berlin", "Sydney"]
+      Destinations: ["Venice", "Paris","Tokyo","New York", "London","Rome", "Berlin", "Sydney"]
   };
 
   const renderCategories = () => {
