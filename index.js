@@ -103,48 +103,53 @@ const setBookingData = async () => {
 
   let activeCategory = bookingOptions[0].category;
 
+  const locationOptions = {
+      Hotels: ["California", "Dubai", "Bali", "Madrid", "Munich", "Milan"],
+      Destinations: ["Venice", "Paris","Tokyo","New York", "London Rome", "Berlin", "Sydney"]
+  };
+
   const renderCategories = () => {
-    categoryList.innerHTML = "";
-    bookingOptions.forEach((option) => {
-      const li = document.createElement("li");
-      li.textContent = option.category;
-      li.className = `py-2 px-4 rounded-2xl cursor-pointer ${
-        option.category === activeCategory ? "bg-black text-white" : ""
-      }`;
-      li.addEventListener("click", () => {
-        activeCategory = option.category;
-        renderCategories();
-        renderDetails();
+      categoryList.innerHTML = "";
+      bookingOptions.forEach((option) => {
+          const li = document.createElement("li");
+          li.textContent = option.category;
+          li.className = `py-2 px-4 rounded-2xl cursor-pointer ${
+              option.category === activeCategory ? "bg-black text-white" : ""
+          }`;
+          li.addEventListener("click", () => {
+              activeCategory = option.category;
+              renderCategories();
+              renderDetails();
+          });
+          categoryList.appendChild(li);
       });
-      categoryList.appendChild(li);
-    });
   };
 
   const renderDetails = () => {
-    bookingDetails.innerHTML = "";
-    const selectedData = bookingOptions.find(
-      (opt) => opt.category === activeCategory
-    );
-    if (selectedData) {
       bookingDetails.innerHTML = `
-              <div class="flex flex-col py-2 p-1 border-r-2 border-gray-400">
-                  <p>Location</p>
-                  <h2 class="font-bold">${selectedData.location}</h2>
-              </div>
-              <div class="flex flex-col py-2 p-1">
-                  <p>Check In</p>
-                  <p class="font-bold">${selectedData.checkIn}</p>
-              </div>
-              <div class="flex flex-col py-2 p-1 border-r-2 border-gray-400">
-                  <p>Check Out</p>
-                  <p class="font-bold">${selectedData.checkOut}</p>
-              </div>
-              <div class="flex flex-col py-2 p-1">
-                  <p>Guests</p>
-                  <h2 class="font-bold">${selectedData.guests}</h2>
-              </div>
-          `;
-    }
+          <div class="flex flex-col py-2 p-1 border-r-2 border-gray-400">
+              <p>Location</p>
+              <select id="location-dropdown" class="font-bold p-1 border rounded-md">
+                  ${locationOptions[activeCategory].map(loc => `<option value="${loc}">${loc}</option>`).join("")}
+              </select>
+          </div>
+          <div class="flex flex-col py-2 p-1">
+              <p>Check In</p>
+              <input type="date" id="checkin-date" class="font-bold p-1 border rounded-md">
+          </div>
+          <div class="flex flex-col py-2 p-1 border-r-2 border-gray-400">
+              <p>Check Out</p>
+              <input type="date" id="checkout-date" class="font-bold p-1 border rounded-md">
+          </div>
+          <div class="flex flex-col py-2 p-1">
+              <p>Guests</p>
+              <select id="guests-dropdown" class="font-bold p-1 border rounded-md">
+                  <option value="1">1</option>
+                  <option value="2-4">2-4</option>
+                  <option value="5+">5+</option>
+              </select>
+          </div>
+      `;
   };
 
   renderCategories();
@@ -154,6 +159,9 @@ const setBookingData = async () => {
 setBookingData();
 
 // --- First section complete ---------------
+
+// Search Result section 
+
 
 // Second section
 

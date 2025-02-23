@@ -25,18 +25,10 @@
 
   "bookingOptions": [
         {
-            "category": "Hotels",
-            "location": "New York, USA",
-            "checkIn": "2025-02-05",
-            "checkOut": "2025-02-09",
-            "guests": "2 adults, 2 children"
+            "category": "Hotels"
         },
         {
-            "category": "Destinations",
-            "location": "Paris, France",
-            "checkIn": "2025-03-10",
-            "checkOut": "2025-03-15",
-            "guests": "1 adult"
+            "category": "Destinations"
         }
     ],
 
