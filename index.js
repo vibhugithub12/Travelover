@@ -1,3 +1,4 @@
+// PWA setup
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("/service-worker.js")
     .then(() => console.log("Service Worker Registered"))
@@ -13,7 +14,7 @@ window.addEventListener("beforeinstallprompt", (event) => {
   // Show the install button
   document.getElementById("install-btn").style.display = "block";
 });
-//  Above for PWA to make website downloadable.
+
 document.getElementById("install-btn").addEventListener("click", () => {
   if (deferredPrompt) {
     deferredPrompt.prompt();
@@ -27,7 +28,7 @@ document.getElementById("install-btn").addEventListener("click", () => {
     });
   }
 });
-
+//  Above for PWA to make website downloadable.
 
 // fetching the json file only once.
 let dynamicData = null;
@@ -68,7 +69,7 @@ let setNavItems = async () => {
 
   for (let j = 0; j < navDropDownData.length; j++) {
     dropDownMarkup += `<li class="md:p-2 p-4 text-center hover:bg-gray-200 cursor-pointer">
-        <a href="#">${navDropDownData[j]}</a>
+        <a href="#supportSection">${navDropDownData[j]}</a>
         </li>`;
   }
 

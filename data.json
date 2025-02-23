@@ -13,12 +13,10 @@
   ],
 
   "navDropDownData": [
+    "Visa",
     "Packages",
-    "Suggestions",
-    "Customers",
-    "Partners",
-    "Packages",
-    "Visa"
+    "Support",
+    "Partners"
   ],
 
   "langDropDownData": ["FR", "HI", "ES"],

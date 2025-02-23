@@ -16,6 +16,10 @@
     href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
     rel="stylesheet" />
   <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
     .manrope-font {
       font-family: "Manrope", serif;
       font-optical-sizing: auto;
@@ -34,17 +38,18 @@
 </head>
 
 <body class="manrope-font dark:bg-gray-800 dark:text-white">
-  <button id="install-btn" style="display: none; padding: 10px; background: #007bff; color: white; border: none; border-radius: 5px;">
+  <button id="install-btn"
+    style="display: none; padding: 10px; background: #007bff; color: white; border: none; border-radius: 5px;">
     Install App
   </button>
-  
+
   <header
     class="h-[10vh] sticky top-0 bg-white z-10 flex justify-between items-center px-8 dark:bg-gray-800 dark:text-white">
     <figure class="flex items-center md:w-2/12">
-      <a class="flex items-center " href="#">
-      <img src="./assets/header_nav/svg/logo.svg" alt="logo" title="company logo" />
-      <h2 class="font-bold px-1">Travila</h2>
-    </a>
+      <a class="flex items-center" href="#">
+        <img src="./assets/header_nav/svg/logo.svg" alt="logo" title="company logo" />
+        <h2 class="font-bold px-1">Travila</h2>
+      </a>
     </figure>
     <nav class="md:w-8/12">
       <ul id="nav_ul_Element"
@@ -57,7 +62,7 @@
         <li
           class="group dark:hover:text-black hidden sm:block relative text-xs rounded p-2 cursor-pointer hover:bg-gray-100">
           <a href="#" class="flex"><img class="w-4 " src="/assets/header_nav/svg/lang.svg.svg" alt="" />EN
-            <i class="fa-solid fa-caret-down px-1 self-center" ></i></a>
+            <i class="fa-solid fa-caret-down px-1 self-center"></i></a>
           <ul id="langDropDownElement"
             class="absolute left-0 top-full hidden group-hover:grid group-hover:grid-cols-1 bg-white border rounded text-center shadow-lg mb-0 w-[100%] py-2">
             <!-- Dynamic data here -->
@@ -72,18 +77,20 @@
             Signin
           </button>
           <!-- Sign In Modal -->
-          <div id="modal" class="fixed dark:text-black inset-0 items-center justify-center bg-black bg-opacity-50 hidden">
+          <div id="modal"
+            class="fixed dark:text-black inset-0 items-center justify-center bg-black bg-opacity-50 hidden">
             <div class="bg-white p-6 rounded-lg w-[350px] shadow-lg relative">
               <!-- Close Button -->
               <button id="closeModal" class="absolute top-2 right-3 text-gray-500 hover:text-gray-700">
                 ✖
               </button>
-          
+
               <!-- Modal Content -->
               <h2 class="text-xl font-semibold text-center">Sign In</h2>
               <p class="text-sm text-gray-500 text-center mt-2">Continue with Google</p>
-          
-              <button id="googleSignIn" class="w-full flex items-center justify-center border py-2 mt-4 rounded-md hover:bg-gray-100">
+
+              <button id="googleSignIn"
+                class="w-full flex items-center justify-center border py-2 mt-4 rounded-md hover:bg-gray-100">
                 <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-5 h-5 mr-2" alt="Google" />
                 Sign in with Google
               </button>
@@ -106,7 +113,8 @@
           background-position: center;
         ">
       <section class="w-full md:w-[50%] flex flex-col md:mt-4 pt-6 text-center md:text-left">
-        <button class="bg-yellow-300 py-2 px-4 font-semibold w-fit rounded-2xl dark:bg-yellow-500 dark:text-white">
+        <button
+          class="bg-yellow-300 self-center md:self-start py-2 px-4 font-semibold w-fit rounded-2xl dark:bg-yellow-500 dark:text-white">
           Luxury Travel Redefined
         </button>
         <h2 class="text-3xl font-bold py-4">
@@ -146,7 +154,7 @@
           </button>
         </p>
       </section>
-      
+
       <section id="booking-section"
         class="w-full md:w-1/2 p-4 bg-white flex dark:text-black dark:bg-gray-300 flex-col justify-evenly rounded-lg h-fit">
         <ul id="category-list" class="flex justify-evenly text-xs flex-wrap">
@@ -157,27 +165,26 @@
           <!-- Dynamic data here -->
         </section>
         <section class="flex justify-between items-center py-2">
-        <button aria-label="Search bar"
-          onclick="searches()"
-          class="bg-black text-white p-2 rounded-2xl text-sm text-center flex items-center">
-          <i class="fa-solid fa-magnifying-glass px-1"></i>
-          <p class="px-1">Search</p>
-        </button>
+          <button aria-label="Search bar" onclick="searches()"
+            class="bg-black text-white p-2 rounded-2xl text-sm text-center flex items-center">
+            <i class="fa-solid fa-magnifying-glass px-1"></i>
+            <p class="px-1">Search</p>
+          </button>
 
-        <button class="text-gray-400 text-xs dark:text-black">
-          <a href="#foots"><i class="fa-solid fa-user px-1"></i>Need
-          some help
-        </a>
-        </button>
+          <button class="text-gray-400 text-xs dark:text-black">
+            <a href="#foots"><i class="fa-solid fa-user px-1"></i>Need
+              some help
+            </a>
+          </button>
+        </section>
+
       </section>
-
-    </section>
 
     </section>
     </section>
 
     <!-- Search Results -->
-    <section id="search-results"class="w-[65%] text-center">
+    <section id="search-results" class="w-[65%] text-center">
     </section>
 
     <!-- Second section -->
@@ -253,7 +260,7 @@
     </section>
 
     <!-- Sixth section -->
-    <section class="w-[65%] my-16 text-center items-center flex flex-col md:flex-row">
+    <section id="supportSection" class="w-[65%] my-16 text-center items-center flex flex-col md:flex-row">
       <section class="w-3/5 h-full dark:text-black">
         <div class="grid md:grid-cols-2 gap-2 ">
           <div class="row-span-2 text-left p-4 hover:scale-105 rounded-3xl flex flex-col bg-[#a8baf9]" style="
@@ -326,19 +333,19 @@
     </section>
 
     <!-- Eighth section -->
-   
+
 
     <section class="w-[65%] my-16 text-center flex flex-col">
       <h2 class="text-4xl font-bold">Popular Destinations</h2>
       <p class="text-gray-500 my-2">
         Favorite destinations based on customer reviews
       </p>
-    
+
       <div class="flex flex-wrap dark:text-black justify-center my-2">
         <select id="ratingDropdown" class="bg-gray-200 p-2 m-2 text-xs rounded-2xl">
           <option value="">Select Rating</option>
         </select>
-    
+
         <select id="priceDropdown" class="bg-gray-200 p-2 m-2 text-xs rounded-2xl">
           <option value="">Select Price</option>
         </select>
@@ -346,12 +353,13 @@
           Clear Filters
         </button>
       </div>
-      
-      <div id="placesElement" class="grid dark:text-black rounded-2xl grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 my-4">
+
+      <div id="placesElement"
+        class="grid dark:text-black rounded-2xl grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 my-4">
         <!-- Dynamic Data Here -->
       </div>
     </section>
-    
+
 
     <!-- Nineth section -->
     <section class="w-full bg-black flex justify-center">
@@ -409,7 +417,7 @@
     </section>
   </main>
   <!-- Footer -->
-  <section 
+  <section
     class="w-full dark:text-white flex flex-col justify-center text-sm items-center border border-b text-gray-500 mt-8"
     style="
         background-image: url('/assets/footer/footer.png');
@@ -567,7 +575,7 @@
     });
 
     function handleClick() {
-      let navUl = document.getElementById("nav_ul");
+      let navUl = document.getElementById("nav_ul_Element");
       if (navUl.classList.contains("hidden")) {
         navUl.classList.remove("hidden");
       } else {
