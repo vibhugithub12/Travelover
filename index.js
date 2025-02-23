@@ -4,6 +4,30 @@ if ("serviceWorker" in navigator) {
     .catch((error) => console.log("Service Worker Registration Failed", error));
 }
 
+let deferredPrompt;
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault(); // Stop default behavior
+  deferredPrompt = event;
+
+  // Show the install button
+  document.getElementById("install-btn").style.display = "block";
+});
+//  Above for PWA to make website downloadable.
+document.getElementById("install-btn").addEventListener("click", () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then((choiceResult) => {
+      if (choiceResult.outcome === "accepted") {
+        console.log("User installed the PWA");
+      } else {
+        console.log("User dismissed the PWA install prompt");
+      }
+      deferredPrompt = null;
+    });
+  }
+});
+
 
 // fetching the json file only once.
 let dynamicData = null;
