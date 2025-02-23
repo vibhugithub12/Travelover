@@ -23,6 +23,23 @@
 
   "langDropDownData": ["FR", "HI", "ES"],
 
+  "bookingOptions": [
+        {
+            "category": "Hotels",
+            "location": "New York, USA",
+            "checkIn": "2025-02-05",
+            "checkOut": "2025-02-09",
+            "guests": "2 adults, 2 children"
+        },
+        {
+            "category": "Destinations",
+            "location": "Paris, France",
+            "checkIn": "2025-03-10",
+            "checkOut": "2025-03-15",
+            "guests": "1 adult"
+        }
+    ],
+
   "popularDestinationsData": [
     {
       "name": "Eiffel Tower",
@@ -69,7 +86,7 @@
   "recommendationSectionData": [
     {
       "hotelImage": "/assets/section3/i3.png",
-      "stayInfo": "California Sunset/Twilight Boat Cruise",
+      "stayInfo": "California Suite",
       "days": 2,
       "nights": 3,
       "guestsFrom": 4,
@@ -78,7 +95,7 @@
     },
     {
       "hotelImage": "/assets/section3/first.png",
-      "stayInfo": "California Sunset/Twilight Boat Cruise",
+      "stayInfo": "Dubai Residency",
       "days": 2,
       "nights": 3,
       "guestsFrom": 4,
@@ -87,7 +104,7 @@
     },
     {
       "hotelImage": "/assets/section3/i2.png",
-      "stayInfo": "California Sunset/Twilight Boat Cruise",
+      "stayInfo": "Bali Homestay",
       "days": 2,
       "nights": 3,
       "guestsFrom": 4,
@@ -96,7 +113,7 @@
     },
     {
       "hotelImage": "/assets/section3/first.png",
-      "stayInfo": "California Sunset/Twilight Boat Cruise",
+      "stayInfo": "San-Frans Stays",
       "days": 2,
       "nights": 3,
       "guestsFrom": 4,
@@ -105,7 +122,7 @@
     },
     {
       "hotelImage": "/assets/section3/i2.png",
-      "stayInfo": "California Sunset/Twilight Boat Cruise",
+      "stayInfo": "Hala Madrid",
       "days": 2,
       "nights": 3,
       "guestsFrom": 4,
@@ -114,7 +131,7 @@
     },
     {
       "hotelImage": "/assets/section3/i3.png",
-      "stayInfo": "California Sunset/Twilight Boat Cruise",
+      "stayInfo": "Munich",
       "days": 2,
       "nights": 3,
       "guestsFrom": 4,
@@ -123,7 +140,7 @@
     },
     {
       "hotelImage": "/assets/section3/i2.png",
-      "stayInfo": "California Sunset/Twilight Boat Cruise",
+      "stayInfo": "Berlin City",
       "days": 2,
       "nights": 3,
       "guestsFrom": 4,
@@ -132,7 +149,7 @@
     },
     {
       "hotelImage": "/assets/section3/first.png",
-      "stayInfo": "California Sunset/Twilight Boat Cruise",
+      "stayInfo": "Milan",
       "days": 2,
       "nights": 3,
       "guestsFrom": 4,
@@ -211,55 +228,75 @@
     }
   ],
 
-  "placesData":[
+  "dropdownOptions": {
+    "ratings": ["3 Stars", "4 Stars", "5 Stars"],
+    "priceRange": ["$500-$1000", "$1000-$2000", "$2000+"]
+  },
+  "placesData": [
     {
-      "placeImg":"assets/section8/i5.png",
-      "placeName":"Venice",
-      "tours":356,
-      "activites":48
-    },
-    {
+      "placeImg": "assets/section8/i5.png",
+      "placeName": "Venice",
+      "tours": 356,
+      "activities": 48,
+      "rating": "3 Stars",
+      "priceRange": "$1000-$2000"
+  },
+  {
       "placeImg": "assets/section8/venice.png",
       "placeName": "Paris",
       "tours": 412,
-      "activites": 62
-    },
-    {
+      "activities": 62,
+      "rating": "4 Stars",
+      "priceRange": "$2000+"
+  },
+  {
       "placeImg": "assets/section8/i1.png",
       "placeName": "Tokyo",
       "tours": 324,
-      "activites": 56
-    },
-    {
+      "activities": 56,
+      "rating": "5 Stars",
+      "priceRange": "$500-$1000"
+  },
+  {
       "placeImg": "assets/section8/i2.png",
       "placeName": "New York",
       "tours": 500,
-      "activites": 80
-    },
-    {
+      "activities": 80,
+      "rating": "3 Stars",
+      "priceRange": "$2000+"
+  },
+  {
       "placeImg": "assets/section8/i3.png",
       "placeName": "London",
       "tours": 265,
-      "activites": 45
-    },
-    {
+      "activities": 45,
+      "rating": "5 Stars",
+      "priceRange": "$2000+"
+  },
+  {
       "placeImg": "assets/section8/i4.png",
       "placeName": "Rome",
       "tours": 390,
-      "activites": 70
-    },
-    {
+      "activities": 70,
+      "rating": "3 Stars",
+      "priceRange": "$500-$1000"
+  },
+  {
       "placeImg": "assets/section8/i5.png",
       "placeName": "Berlin",
       "tours": 430,
-      "activites": 85
-    },
-    {
+      "activities": 85,
+      "rating": "4 Stars",
+      "priceRange": "$500-$1000"
+  },
+  {
       "placeImg": "assets/section8/i6.png",
       "placeName": "Sydney",
       "tours": 310,
-      "activites": 55
-    }
+      "activities": 55,
+      "rating": "5 Stars",
+      "priceRange": "$1000-$2000"
+  }
   ],
 
   "videosData":[

@@ -1,0 +1,51 @@
+{"placesData":[
+    {
+      "placeImg":"assets/section8/i5.png",
+      "placeName":"Venice",
+      "tours":356,
+      "activities":48
+    },
+    {
+      "placeImg": "assets/section8/venice.png",
+      "placeName": "Paris",
+      "tours": 412,
+      "activities": 62
+    },
+    {
+      "placeImg": "assets/section8/i1.png",
+      "placeName": "Tokyo",
+      "tours": 324,
+      "activities": 56
+    },
+    {
+      "placeImg": "assets/section8/i2.png",
+      "placeName": "New York",
+      "tours": 500,
+      "activities": 80
+    },
+    {
+      "placeImg": "assets/section8/i3.png",
+      "placeName": "London",
+      "tours": 265,
+      "activities": 45
+    },
+    {
+      "placeImg": "assets/section8/i4.png",
+      "placeName": "Rome",
+      "tours": 390,
+      "activities": 70
+    },
+    {
+      "placeImg": "assets/section8/i5.png",
+      "placeName": "Berlin",
+      "tours": 430,
+      "activities": 85
+    },
+    {
+      "placeImg": "assets/section8/i6.png",
+      "placeName": "Sydney",
+      "tours": 310,
+      "activities": 55
+    }
+  ]
+}

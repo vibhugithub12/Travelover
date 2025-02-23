@@ -90,7 +90,68 @@ setLangItems();
 
 // First Hero section
 
-// to be done
+const getBookingData = async () => {
+  await fetchData();
+  const bookingOptions = dynamicData.bookingOptions;
+  return bookingOptions;
+};
+
+const setBookingData = async () => {
+  let categoryList = document.getElementById("category-list");
+  let bookingDetails = document.getElementById("booking-details");
+  let bookingOptions = await getBookingData();
+
+  let activeCategory = bookingOptions[0].category;
+
+  const renderCategories = () => {
+    categoryList.innerHTML = "";
+    bookingOptions.forEach((option) => {
+      const li = document.createElement("li");
+      li.textContent = option.category;
+      li.className = `py-2 px-4 rounded-2xl cursor-pointer ${
+        option.category === activeCategory ? "bg-black text-white" : ""
+      }`;
+      li.addEventListener("click", () => {
+        activeCategory = option.category;
+        renderCategories();
+        renderDetails();
+      });
+      categoryList.appendChild(li);
+    });
+  };
+
+  const renderDetails = () => {
+    bookingDetails.innerHTML = "";
+    const selectedData = bookingOptions.find(
+      (opt) => opt.category === activeCategory
+    );
+    if (selectedData) {
+      bookingDetails.innerHTML = `
+              <div class="flex flex-col py-2 p-1 border-r-2 border-gray-400">
+                  <p>Location</p>
+                  <h2 class="font-bold">${selectedData.location}</h2>
+              </div>
+              <div class="flex flex-col py-2 p-1">
+                  <p>Check In</p>
+                  <p class="font-bold">${selectedData.checkIn}</p>
+              </div>
+              <div class="flex flex-col py-2 p-1 border-r-2 border-gray-400">
+                  <p>Check Out</p>
+                  <p class="font-bold">${selectedData.checkOut}</p>
+              </div>
+              <div class="flex flex-col py-2 p-1">
+                  <p>Guests</p>
+                  <h2 class="font-bold">${selectedData.guests}</h2>
+              </div>
+          `;
+    }
+  };
+
+  renderCategories();
+  renderDetails();
+};
+
+setBookingData();
 
 // --- First section complete ---------------
 
@@ -148,7 +209,7 @@ const setRecommendationData = async () => {
               alt=""
             />
             <div
-              class="flex flex-col rounded-3xl border border-gray-300 relative bottom-4 bg-white p-8"
+              class="flex flex-col rounded-3xl border border-gray-300 relative w-full h-fit bottom-4 bg-white p-8"
             >
               <h3 class="text-lg font-bold">
               ${recommendationSectionData[i].stayInfo}
@@ -367,48 +428,84 @@ const setFeatureData = async () => {
 
 setFeatureData();
 
-// --- Seventh section complete ---------------
-
-// Eighth section
+const getDropdownData = async () => {
+  await fetchData();
+  return dynamicData.dropdownOptions;
+};
 
 const getPlacesData = async () => {
   await fetchData();
+  return dynamicData.placesData;
+};
 
-  const placesData = dynamicData.placesData;
-  return placesData;
+const setDropdowns = async () => {
+  const dropdownData = await getDropdownData();
+  const ratingDropdown = document.getElementById("ratingDropdown");
+  const priceDropdown = document.getElementById("priceDropdown");
+
+  const clearFiltersButton = document.getElementById("clearFilters");
+  clearFiltersButton.addEventListener("click", () => {
+    document.getElementById("ratingDropdown").value = "";
+    document.getElementById("priceDropdown").value = "";
+    setPlacesData();
+  });
+
+  dropdownData.ratings.forEach((rating) => {
+    let option = document.createElement("option");
+    option.value = rating;
+    option.textContent = rating;
+    ratingDropdown.appendChild(option);
+  });
+
+  dropdownData.priceRange.forEach((price) => {
+    let option = document.createElement("option");
+    option.value = price;
+    option.textContent = price;
+    priceDropdown.appendChild(option);
+  });
+
+  ratingDropdown.addEventListener("change", setPlacesData);
+  priceDropdown.addEventListener("change", setPlacesData);
 };
 
 const setPlacesData = async () => {
   const placesData = await getPlacesData();
+  const ratingFilter = document.getElementById("ratingDropdown").value;
+  const priceFilter = document.getElementById("priceDropdown").value;
+
+  let filteredPlaces = placesData.filter((place) => {
+    return (
+      (ratingFilter === "" || place.rating === ratingFilter) &&
+      (priceFilter === "" || place.priceRange === priceFilter)
+    );
+  });
 
   let placesElement = document.getElementById("placesElement");
+  placesElement.innerHTML = "";
+
   let markup = "";
-  for (let i = 0; i < placesData.length; i++) {
+  filteredPlaces.forEach((place) => {
     markup += `
-  <div
-            class="border border-solid hover:scale-105 text-left border-gray-200 rounded-2xl p-2"
-          >
-            <figure>
-              <img class="rounded-2xl" src="${placesData[i].placeImg}" alt="" />
-            </figure>
-            <h3 class="font-bold">${placesData[i].placeName}</h3>
-            <div class="flex items-center justify-between">
-              <p class="text-gray-500 text-xs">${placesData[i].tours} tours,${placesData[i].activities} activities</p>
-              <button
-                aria-label="View More"
-                class="bg-gray-100 text-black self-center rounded-3xl p-1 px-2 text-xs"
-              >
-                &gt;
-              </button>
-            </div>
-          </div>
-   `;
-  }
+      <div class="border border-solid hover:scale-105 dark:bg-gray-500 text-left border-gray-200 rounded-2xl p-2">
+        <figure>
+          <img class="rounded-2xl" src="${place.placeImg}" alt="" />
+        </figure>
+        <h3 class="font-bold">${place.placeName}</h3>
+        <div class="flex items-center justify-between ">
+          <p class="text-gray-500 text-xs dark:text-white">${place.tours} tours, ${place.activities} activities</p>
+          <button aria-label="View More" class="bg-gray-100 text-black self-center rounded-3xl p-1 px-2 text-xs">
+            &gt;
+          </button>
+        </div>
+      </div>
+    `;
+  });
+
   placesElement.insertAdjacentHTML("beforeend", markup);
 };
 
+setDropdowns();
 setPlacesData();
-
 // --- Eighth section complete ---------------
 
 // Nineth section
@@ -524,22 +621,21 @@ function toggleAccordion(index) {
     if (i == index) {
       document.getElementById(`subSection${index}`).classList.toggle("hidden");
       document.getElementById(`subSection${index}`).classList.add("flex");
-      let btnText=document.getElementById(`faqBtn${index}`);
-   
+      let btnText = document.getElementById(`faqBtn${index}`);
+
       if (btnText.textContent.trim() === "+") {
         btnText.textContent = "x";
       } else {
         btnText.textContent = "+";
       }
     } else {
-      let btnText=document.getElementById(`faqBtn${i}`);
+      let btnText = document.getElementById(`faqBtn${i}`);
       document.getElementById(`subSection${i}`).classList.add("hidden");
       btnText.textContent = "+";
     }
   }
 }
 // --- Tenth section complete ---------------
-
 
 // Eleventh section
 const getNewsData = async () => {
@@ -589,72 +685,75 @@ const setNewsData = async () => {
 setNewsData();
 // --- Eleventh section complete ---------------
 
-
 // Footer
-const getFooterData=async()=>{
+const getFooterData = async () => {
   await fetchData();
-  const footerData=dynamicData.footerData;
+  const footerData = dynamicData.footerData;
   return footerData;
-}
+};
 
-const setFooterData=async()=>{
-  const footerData=await getFooterData();
+const setFooterData = async () => {
+  const footerData = await getFooterData();
   // Company Data
-  document.getElementById("companyLogo").setAttribute("src",footerData.companyLogo);
-  document.getElementById("companyName").textContent=footerData.companyName;
-  document.getElementById("companyAddress").textContent=footerData.address;
-  document.getElementById("workingHours").textContent=footerData.hours;
-  document.getElementById("mailID").textContent=footerData.mail;
-  document.getElementById("phoneNum").textContent=footerData.phone;
-  document.getElementById("copyRight").textContent=footerData.copyRight;
+  document
+    .getElementById("companyLogo")
+    .setAttribute("src", footerData.companyLogo);
+  document.getElementById("companyName").textContent = footerData.companyName;
+  document.getElementById("companyAddress").textContent = footerData.address;
+  document.getElementById("workingHours").textContent = footerData.hours;
+  document.getElementById("mailID").textContent = footerData.mail;
+  document.getElementById("phoneNum").textContent = footerData.phone;
+  document.getElementById("copyRight").textContent = footerData.copyRight;
 
   // Services
-  const serviceList=footerData.serviceList;
-  const serviceElement=document.getElementById("serviceElement");
-  let markup='';
-  for(let i=0;i<serviceList.length;i++){
-    markup+=`
+  const serviceList = footerData.serviceList;
+  const serviceElement = document.getElementById("serviceElement");
+  let markup = "";
+  for (let i = 0; i < serviceList.length; i++) {
+    markup += `
           <li class="hover:scale-105"><a href="#">${serviceList[i]}</a></li>
-    `
+    `;
   }
-  serviceElement.insertAdjacentHTML("beforeend",markup);
+  serviceElement.insertAdjacentHTML("beforeend", markup);
 
   // Additional Services
-  const additionalServiceList=footerData.additionalServiceList;
-  const additionalServiceElement=document.getElementById("additionalServiceElement");
-  let additionalMarkup='';
-  for(let i=0;i<additionalServiceList.length;i++){
-    additionalMarkup+=`
+  const additionalServiceList = footerData.additionalServiceList;
+  const additionalServiceElement = document.getElementById(
+    "additionalServiceElement"
+  );
+  let additionalMarkup = "";
+  for (let i = 0; i < additionalServiceList.length; i++) {
+    additionalMarkup += `
           <li class="hover:scale-105"><a href="#">${additionalServiceList[i]}</a></li>
-    `
+    `;
   }
-  additionalServiceElement.insertAdjacentHTML("beforeend",additionalMarkup);
+  additionalServiceElement.insertAdjacentHTML("beforeend", additionalMarkup);
 
   // Socials
-  const socials=footerData.socials;
-  const socialsElement=document.getElementById("socialsElement");
-  let socialMarkup='';
-  for(let i=0;i<socials.length;i++){
-    socialMarkup+=`
+  const socials = footerData.socials;
+  const socialsElement = document.getElementById("socialsElement");
+  let socialMarkup = "";
+  for (let i = 0; i < socials.length; i++) {
+    socialMarkup += `
           <li class="hover:scale-105 px-2"><a href="#">
               <img class="w-4" src="${socials[i]}" alt="Logo">
 
             </a> </li>
-    `
+    `;
   }
-  socialsElement.insertAdjacentHTML("beforeend",socialMarkup);
+  socialsElement.insertAdjacentHTML("beforeend", socialMarkup);
 
   // Copyright Links
-  const copyRightLinks=footerData.copyRightLinks;
-  const copyRightElement=document.getElementById("copyRightLinksElement");
-  let copyRightMarkup='';
-  for(let i=0;i<copyRightLinks.length;i++){
-    copyRightMarkup+=`
+  const copyRightLinks = footerData.copyRightLinks;
+  const copyRightElement = document.getElementById("copyRightLinksElement");
+  let copyRightMarkup = "";
+  for (let i = 0; i < copyRightLinks.length; i++) {
+    copyRightMarkup += `
          <li class="hover:scale-105"><a href="#">${copyRightLinks[i]}</a></li>
-    `
+    `;
   }
-  copyRightElement.insertAdjacentHTML("beforeend",copyRightMarkup);
-}
+  copyRightElement.insertAdjacentHTML("beforeend", copyRightMarkup);
+};
 setFooterData();
 
 // Footer Complete
