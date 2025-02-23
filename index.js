@@ -161,6 +161,75 @@ setBookingData();
 // --- First section complete ---------------
 
 // Search Result section 
+const searches=async () => {
+  let activeCategory = document.querySelector("#category-list .bg-black").textContent.trim();
+
+  let selectedLocation = document.getElementById("location-dropdown").value;
+  let searchResultsContainer = document.getElementById("search-results");
+  
+  let hotelData = [
+    { name: "Dubai", img: "/assets/section3/first.png" },
+    { name: "Dubai", img: "/assets/section3/i2.png" },
+    { name: "Dubai", img: "/assets/section3/i3.png" },
+    { name: "California", img: "/assets/section3/i2.png" },
+    { name: "Milan", img: "/assets/section3/i3.png" },
+    { name: "Munich", img: "/assets/section3/first.png" },
+    { name: "Madrid", img: "/assets/section3/i2.png" },
+    { name: "Bali", img: "/assets/section3/i3.png" }
+  ];
+
+  let destinationData = [
+    { name: "Paris", img: "assets/section8/i5.png" },
+    { name: "Venice", img: "assets/section8/venice.png" },
+    { name: "Tokyo", img: "assets/section8/i1.png" },
+    { name: "New York", img: "assets/section8/i2.png" },
+    { name: "Venice", img: "assets/section8/i4.png" },
+    { name: "London", img: "assets/section8/i4.png" },
+    { name: "Rome", img: "assets/section8/i5.png" },
+    { name: "Paris", img: "assets/section8/i6.png" }
+  ];
+
+let filteredData = activeCategory === "Hotels"
+? hotelData.filter(item => item.name === selectedLocation)
+: destinationData.filter(item => item.name === selectedLocation);
+
+searchResultsContainer.innerHTML = `
+<h2 class="text-2xl font-bold text-center mb-4">Search Results</h2>
+<div class="flex flex-wrap justify-center gap-6">
+  ${filteredData.length > 0 
+    ? filteredData.map(item => `
+      <div class="flex flex-col hover:scale-105 items-center text-left w-[250px]">
+        <img class="object-cover w-[250px] h-[180px] rounded-t-2xl" src="${item.img}" alt="" />
+        <div class="flex flex-col rounded-2xl border border-gray-300 bg-white p-4 w-full">
+          <h3 class="text-lg font-bold text-center">${item.name}</h3>
+          <h3 class="text-gray-500 text-sm text-center">
+            2 days 3 nights • 4-6 guests
+          </h3>
+          <h3 class="flex justify-between items-center mt-4">
+            <p class="font-bold text-lg">$48.25 <span class="text-sm text-gray-500">/person</span></p>
+            <button aria-label="Book Hotel" class="bg-gray-200 px-3 py-2 text-xs rounded-2xl font-semibold">
+              Book Now
+            </button>
+          </h3>
+        </div>
+      </div>
+    `).join("")
+    : "<p class='text-gray-500 text-center w-full'>No results found.</p>"
+  }
+</div>
+
+<button id="clear-results" class="mt-4 bg-red-500 text-white px-4 py-2 rounded-lg block mx-auto">
+  Clear Results
+</button>
+`;
+
+document.getElementById("clear-results").addEventListener("click", () => {
+searchResultsContainer.innerHTML = "";
+});
+
+
+  searchResultsContainer.scrollIntoView({ behavior: "smooth" });
+};
 
 
 // Second section
