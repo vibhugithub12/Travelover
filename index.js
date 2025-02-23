@@ -540,6 +540,7 @@ function toggleAccordion(index) {
 }
 // --- Tenth section complete ---------------
 
+
 // Eleventh section
 const getNewsData = async () => {
   await fetchData();
@@ -586,3 +587,74 @@ const setNewsData = async () => {
 };
 
 setNewsData();
+// --- Eleventh section complete ---------------
+
+
+// Footer
+const getFooterData=async()=>{
+  await fetchData();
+  const footerData=dynamicData.footerData;
+  return footerData;
+}
+
+const setFooterData=async()=>{
+  const footerData=await getFooterData();
+  // Company Data
+  document.getElementById("companyLogo").setAttribute("src",footerData.companyLogo);
+  document.getElementById("companyName").textContent=footerData.companyName;
+  document.getElementById("companyAddress").textContent=footerData.address;
+  document.getElementById("workingHours").textContent=footerData.hours;
+  document.getElementById("mailID").textContent=footerData.mail;
+  document.getElementById("phoneNum").textContent=footerData.phone;
+  document.getElementById("copyRight").textContent=footerData.copyRight;
+
+  // Services
+  const serviceList=footerData.serviceList;
+  const serviceElement=document.getElementById("serviceElement");
+  let markup='';
+  for(let i=0;i<serviceList.length;i++){
+    markup+=`
+          <li class="hover:scale-105"><a href="#">${serviceList[i]}</a></li>
+    `
+  }
+  serviceElement.insertAdjacentHTML("beforeend",markup);
+
+  // Additional Services
+  const additionalServiceList=footerData.additionalServiceList;
+  const additionalServiceElement=document.getElementById("additionalServiceElement");
+  let additionalMarkup='';
+  for(let i=0;i<additionalServiceList.length;i++){
+    additionalMarkup+=`
+          <li class="hover:scale-105"><a href="#">${additionalServiceList[i]}</a></li>
+    `
+  }
+  additionalServiceElement.insertAdjacentHTML("beforeend",additionalMarkup);
+
+  // Socials
+  const socials=footerData.socials;
+  const socialsElement=document.getElementById("socialsElement");
+  let socialMarkup='';
+  for(let i=0;i<socials.length;i++){
+    socialMarkup+=`
+          <li class="hover:scale-105 px-2"><a href="#">
+              <img class="w-4" src="${socials[i]}" alt="Logo">
+
+            </a> </li>
+    `
+  }
+  socialsElement.insertAdjacentHTML("beforeend",socialMarkup);
+
+  // Copyright Links
+  const copyRightLinks=footerData.copyRightLinks;
+  const copyRightElement=document.getElementById("copyRightLinksElement");
+  let copyRightMarkup='';
+  for(let i=0;i<copyRightLinks.length;i++){
+    copyRightMarkup+=`
+         <li class="hover:scale-105"><a href="#">${copyRightLinks[i]}</a></li>
+    `
+  }
+  copyRightElement.insertAdjacentHTML("beforeend",copyRightMarkup);
+}
+setFooterData();
+
+// Footer Complete

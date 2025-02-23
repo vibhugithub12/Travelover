@@ -346,5 +346,19 @@
       "userImg":"assets/section11/user1.jpg"
 
     }
-  ]
+  ],
+
+  "footerData":{
+    "companyLogo":"./assets/header_nav/svg/logo.svg",
+    "companyName":"Travila",
+    "address":"4517 Washington Ave. Manchester, Kentucky 39495",
+    "hours":"Hours: 8:00 - 17:00, Mon - Sat",
+    "mail":"support@travila.com",
+    "phone":"1-800-222-8888",
+    "serviceList":["Tours Guide","Hotel Booking","Tour Booking"],
+    "additionalServiceList":["Ticket Booking","Rental Services","Travel Plane"],
+    "socials":["/assets/footer/insta.png","/assets/footer/fb.png","/assets/footer/twitter.png","/assets/footer/yt.png"],
+    "copyRight":"© 2024 Travila Inc. All rights reserved.",
+    "copyRightLinks":["Terms","Privacy Policy","Legal Notice","Accessability"]
+  }
 }

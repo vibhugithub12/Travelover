@@ -413,38 +413,34 @@
         <ul class="flex flex-col gap-2 my-2">
           <li>
             <figure class="flex items-center">
-              <img class="w-8" src="./assets/header_nav/svg/logo.svg" alt="logo" title="company logo" />
-              <h2 class="font-bold text-black px-1 dark:text-white">Travila</h2>
+              <img id="companyLogo" class="w-8" alt="logo" title="company logo" />
+              <h2 id="companyName" class="font-bold text-black px-1 dark:text-white"><!-- Dynamic Data here --></h2>
             </figure>
           </li>
-          <li>4517 Washington Ave. Manchester, Kentucky 39495</li>
-          <li>Hours: 8:00 - 17:00, Mon - Sat</li>
-          <li><a href="mailto:support@travila.com">support@travila.com</a></li>
+          <li id="companyAddress"><!-- Dynamic Data here --></li>
+          <li id="workingHours"><!-- Dynamic Data here --></li>
+          <li><a href="mailto:support@travila.com" id="mailID"><!-- Dynamic Data here --></a></li>
         </ul>
       </div>
       <nav class="flex flex-col w-full md:items-center my-2">
-        <ul class="flex flex-col gap-2">
+        <ul id="serviceElement" class="flex flex-col gap-2">
           <li class="font-bold text-black px-1 dark:text-white">Services</li>
-          <li class="hover:scale-105"><a href="#">Tour Guide</a></li>
-          <li class="hover:scale-105"><a href="#">Tour Booking</a></li>
-          <li class="hover:scale-105"><a href="#">Hotel Booking</a></li>
+          <!-- Dynamic Data here -->
         </ul>
       </nav>
       <nav class="flex flex-col w-full my-2">
-        <ul class="flex flex-col gap-2">
+        <ul id="additionalServiceElement" class="flex flex-col gap-2">
           &nbsp;
-          <li class="hover:scale-105"><a href="#">Ticket Booking</a></li>
-          <li class="hover:scale-105"><a href="#">Rental Services</a></li>
-          <li class="hover:scale-105"><a href="#">Travel plane</a></li>
+          <!-- Dynamic Data here -->
         </ul>
       </nav>
       <div class="flex flex-col w-full my-2">
         <ul class="flex flex-col gap-2">
           <li class="font-bold text-black px-1 dark:text-white"> Subscribe for Newsletter</li>
           <li class="flex items-center pl-4 border border-gray-400 rounded-3xl justify-between">
-            <input type="text" name="email" class="p-2 rounded-l-2xl outline-none"
+            <input type="text" name="email" class="p-2 bg-transparent rounded-l-2xl outline-none"
               placeholder="Enter your email"></input>
-            <button aria-label="Subscribe now" class="p-2 rounded-3xl text-white bg-black">
+            <button aria-label="Subscribe now" class="p-2 rounded-3xl text-white bg-black dark:bg-white dark:text-black">
               Subscribe
             </button>
           </li>
@@ -457,28 +453,13 @@
     <div class="w-[65%] my-4 text-xs grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
       <div class="flex flex-col">
         <h2 class="font-bold text-black px-1 dark:text-white">Follow us</h2>
-        <ul class="flex">
-          <li class="hover:scale-105 px-2"><a href="#">
-              <img class="w-4" src="/assets/footer/insta.png" alt="Logo">
-
-            </a> </li>
-          <li class="hover:scale-105 px-2"><a href="#"><img class="w-4" src="/assets/footer/fb.png" alt="Logo">
-
-            </a></li>
-          <li class="hover:scale-105 px-2"><a href="#">
-
-              <img class="w-4" src="/assets/footer/twitter.png" alt="Logo">
-            </a></li>
-          <li class="hover:scale-105 px-2"><a href="#">
-
-              <img class="w-4" src="/assets/footer/yt.png" alt="Logo">
-            </a>
-          </li>
+        <ul id="socialsElement" class="flex">
+          <!-- Dynamic data here -->
         </ul>
       </div>
       <div class="flex flex-col">
         <h2 class="font-bold text-black px-1 dark:text-white">Need help? Call us</h2>
-        <p class="text-orange-400 text-lg">1-800-222-8888</p>
+        <p id="phoneNum" class="text-orange-400 text-lg"> <!-- Dynamic data here --> </p>
       </div>
       <div class="flex flex-col">
         <h2 class="font-bold text-black px-1 dark:text-white">Payments</h2>
@@ -549,12 +530,10 @@
 
     <!-- Copyright -->
     <div class="flex text-xs justify-between w-[65%] p-4 border-t-[1px] border-black mb-24">
-      <p>© 2024 Travila Inc. All rights reserved.</p>
-      <ul class="flex gap-4 flex-wrap">
-        <li class="hover:scale-105"><a href="#">Terms</a></li>
-        <li class="hover:scale-105"><a href="#">Privacy Policy</a></li>
-        <li class="hover:scale-105"><a href="#">Legal Notice</a></li>
-        <li class="hover:scale-105"><a href="#">Accessability</a></li>
+      <p id="copyRight"><!-- Dynamic data here --></p>
+      <ul id="copyRightLinksElement" class="flex gap-4 flex-wrap">
+        
+      
       </ul>
     </div>
   </section>
