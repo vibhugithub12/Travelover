@@ -88,13 +88,11 @@ setLangItems();
 
 // ---------------------- Header Complete --------------------------------
 
-
 // First Hero section
 
 // to be done
 
 // --- First section complete ---------------
-
 
 // Second section
 
@@ -125,7 +123,6 @@ const setDestinationData = async () => {
 };
 setDestinationData();
 // --- Second section complete ---------------
-
 
 // Third section
 
@@ -230,7 +227,6 @@ function loadTours() {
 }
 // --- Third section complete ---------------
 
-
 // Fourth section
 
 const getClientData = async () => {
@@ -260,7 +256,6 @@ const setClientData = async () => {
 setClientData();
 // --- Fourth section complete ---------------
 
-
 // Fifth section
 const getFlightData = async () => {
   await fetchData();
@@ -272,10 +267,10 @@ const getFlightData = async () => {
 const setFlightData = async () => {
   const flightData = await getFlightData();
 
-let flightElement = document.getElementById("flightElement");
-let markup = "";
-for (let i = 0; i < flightData.length; i++) {
-  markup+= `
+  let flightElement = document.getElementById("flightElement");
+  let markup = "";
+  for (let i = 0; i < flightData.length; i++) {
+    markup += `
   <div class="flex items-center hover:scale-105 text-left w-full h-64">
             <img
               class="object-cover w-2/5 rounded-l-3xl h-full"
@@ -319,20 +314,18 @@ for (let i = 0; i < flightData.length; i++) {
                 </button>
               </div>
             </div>
-          </div>`
-}
-flightElement.insertAdjacentHTML("beforeend",markup);
+          </div>`;
+  }
+  flightElement.insertAdjacentHTML("beforeend", markup);
 };
 
 setFlightData();
 
 // --- Fifth section complete ---------------
 
-
 // Sixth section
 
 // --- Sixth section complete ---------------
-
 
 // Seventh section
 
@@ -346,10 +339,10 @@ const getFeatureData = async () => {
 const setFeatureData = async () => {
   const featureData = await getFeatureData();
 
-let featureElement = document.getElementById("featureElement");
-let markup = "";
-for (let i = 0; i < featureData.length; i++) {
-  markup+= `
+  let featureElement = document.getElementById("featureElement");
+  let markup = "";
+  for (let i = 0; i < featureData.length; i++) {
+    markup += `
    <div class="flex hover:scale-105 p-2">
                 <div class="">
                   <figure>
@@ -367,15 +360,14 @@ for (let i = 0; i < featureData.length; i++) {
                   </p>
                   <p class="text-xs px-2">Learn more</p>
                 </div>
-              </div>`
-}
-featureElement.insertAdjacentHTML("beforeend",markup);
+              </div>`;
+  }
+  featureElement.insertAdjacentHTML("beforeend", markup);
 };
 
 setFeatureData();
 
 // --- Seventh section complete ---------------
-
 
 // Eighth section
 
@@ -389,10 +381,10 @@ const getPlacesData = async () => {
 const setPlacesData = async () => {
   const placesData = await getPlacesData();
 
-let placesElement = document.getElementById("placesElement");
-let markup = "";
-for (let i = 0; i < placesData.length; i++) {
-  markup+= `
+  let placesElement = document.getElementById("placesElement");
+  let markup = "";
+  for (let i = 0; i < placesData.length; i++) {
+    markup += `
   <div
             class="border border-solid hover:scale-105 text-left border-gray-200 rounded-2xl p-2"
           >
@@ -410,84 +402,139 @@ for (let i = 0; i < placesData.length; i++) {
               </button>
             </div>
           </div>
-   `
-}
-placesElement.insertAdjacentHTML("beforeend",markup);
+   `;
+  }
+  placesElement.insertAdjacentHTML("beforeend", markup);
 };
 
 setPlacesData();
 
 // --- Eighth section complete ---------------
 
-
 // Nineth section
 function togglePlay(video) {
   if (video.paused) {
-      video.play();
+    video.play();
   } else {
-      video.pause();
+    video.pause();
   }
 }
 
-const getVideosData=async()=>{
+const getVideosData = async () => {
   await fetchData();
   const videosData = dynamicData.videosData;
   return videosData;
-}
+};
 
-const setVideosData=async()=>{
+const setVideosData = async () => {
   const videosData = await getVideosData();
 
-let videosElement = document.getElementById("videosElement");
-let markup = "";
-for(let i=0;i<videosData.length;i++){
-  markup+=`
-   <video class=" ${i > 3 ? 'col-span-12' : 'col-span-6'} hover:scale-105 row-span-2 cursor-pointer" onmouseenter="togglePlay(this)" onmouseleave="togglePlay(this)" src="${videosData[i]}" muted></video>
-  `
-}
-videosElement.insertAdjacentHTML("beforeend",markup);
-}
+  let videosElement = document.getElementById("videosElement");
+  let markup = "";
+  for (let i = 0; i < videosData.length; i++) {
+    markup += `
+   <video class=" ${
+     i > 3 ? "col-span-12" : "col-span-6"
+   } hover:scale-105 row-span-2 cursor-pointer" onmouseenter="togglePlay(this)" onmouseleave="togglePlay(this)" src="${
+      videosData[i]
+    }" muted></video>
+  `;
+  }
+  videosElement.insertAdjacentHTML("beforeend", markup);
+};
 
 setVideosData();
 // --- Nineth section complete ---------------
 
-
 // Tenth section
 
 // Tenth subsection
-const getButtonData=async()=>{
+const getButtonData = async () => {
   await fetchData();
-  const buttonData=dynamicData.buttonData;
+  const buttonData = dynamicData.buttonData;
   return buttonData;
-}
+};
 
-const setButtonData=async()=>{
-  const buttonData=await getButtonData();
+const setButtonData = async () => {
+  const buttonData = await getButtonData();
   let buttonElement = document.getElementById("buttonElement");
-  let markup='';
+  let markup = "";
 
-  for(let i=0;i<buttonData.length;i++){
-    markup+=`
+  for (let i = 0; i < buttonData.length; i++) {
+    markup += `
      <button
               aria-label="More details"
-              class="p-2 text-xs flex items-center font-semibold border border-solid border-gray-200"
+              class="p-2 text-xs flex items-center font-semibold border border-solid border-gray-200 hover:scale-105"
             >
               <img class="px-2" src="/assets/section10/SVG.png" alt="" />${buttonData[i]}
-            </button>`
+            </button>`;
   }
-  buttonElement.insertAdjacentHTML("beforeend",markup);
-}
+  buttonElement.insertAdjacentHTML("beforeend", markup);
+};
 
 setButtonData();
 
 // Tenth FAQ subsection
+let fAqData;
+
+const getFaQData = async () => {
+  await fetchData();
+  fAqData = dynamicData.fAqData;
+  return fAqData;
+};
+
+const setFaQData = async () => {
+  const fAqData = await getFaQData();
+  let faQElement = document.getElementById("faQElement");
+  let markup = "";
+  for (let i = 0; i < fAqData.length; i++) {
+    markup += `
+    <div>
+
+            <div class="flex w-full rounded-t-2xl bg-gray-100 pt-8 pb-4 items-center font-extrabold">
+              <p class="w-2/12 text-xl md:text-3xl dark:text-black">0${
+                i + 1
+              }</p>
+              <p class="w-8/12 text-left dark:text-black">
+                ${fAqData[i].question}
+              </p>
+              <p class="w-2/12">
+                <button id="faqBtn${i}" onclick="toggleAccordion(${i})" aria-label="Close"
+                  class="bg-black rounded-sm text-white px-2 font-normal">
+                  +
+                </button>
+              </p>
+            </div>
+
+            <div id="subSection${i}"
+              class=" text-xs text-gray-400 bg-gray-100 pb-8 border hidden border-solid border-gray-200 justify-center">
+              <p class="w-8/12">
+                ${fAqData[i].answer}
+              </p>
+            </div>
+          </div>
+    `;
+  }
+  faQElement.insertAdjacentHTML("beforeend", markup);
+};
+setFaQData();
+
 function toggleAccordion(index) {
-  for(let i=1;i<=3;i++){
-      if(i==index){
-          document.getElementById(`subSection${index}`).classList.toggle("hidden");
-          document.getElementById(`subSection${index}`).classList.toggle("flex");
-      }else{
-          document.getElementById(`subSection${i}`).classList.add("hidden");
+  for (let i = 0; i < fAqData.length; i++) {
+    if (i == index) {
+      document.getElementById(`subSection${index}`).classList.toggle("hidden");
+      document.getElementById(`subSection${index}`).classList.add("flex");
+      let btnText=document.getElementById(`faqBtn${index}`);
+   
+      if (btnText.textContent.trim() === "+") {
+        btnText.textContent = "x";
+      } else {
+        btnText.textContent = "+";
       }
+    } else {
+      let btnText=document.getElementById(`faqBtn${i}`);
+      document.getElementById(`subSection${i}`).classList.add("hidden");
+      btnText.textContent = "+";
+    }
   }
 }

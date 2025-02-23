@@ -272,5 +272,44 @@
 
   "buttonData":[
     "Tours Booking","Activities","Destinations","Hotel Booking","Rental Car","Property"
-  ]
+  ],
+
+  "fAqData":[
+      {
+        "question": "What documents do I need for international travel?",
+        "answer": "You typically need a valid passport, visa (if required), and any necessary travel permits. Check the entry requirements of your destination country."
+      },
+      {
+        "question": "How can I book a flight and hotel through your website?",
+        "answer": "You can search for flights and hotels using our search bar, compare options, and complete the booking process online securely."
+      },
+      {
+        "question": "Do you offer travel insurance?",
+        "answer": "Yes, we provide travel insurance options that cover medical emergencies, trip cancellations, lost luggage, and more."
+      },
+      {
+        "question": "What is your cancellation and refund policy?",
+        "answer": "Our cancellation and refund policies vary by airline, hotel, and service provider. Please check the specific terms before booking."
+      },
+      {
+        "question": "How do I check my booking status?",
+        "answer": "Log in to your account, go to 'My Bookings,' and view your reservation details, including confirmation status and itinerary."
+      },
+      {
+        "question": "Can I modify my booking after confirmation?",
+        "answer": "Yes, you can modify your booking, but changes may be subject to additional fees or availability. Contact our support team for assistance."
+      },
+      {
+        "question": "What payment methods do you accept?",
+        "answer": "We accept credit/debit cards, PayPal, and select digital wallets. Some bookings may also allow bank transfers."
+      },
+      {
+        "question": "How can I find budget-friendly travel deals?",
+        "answer": "Sign up for our newsletter, use flexible date searches, and check our 'Deals' section for the latest travel discounts and offers."
+      },
+      {
+        "question": "Do you provide 24/7 customer support?",
+        "answer": "Yes, our customer support team is available 24/7 via chat, email, and phone to assist with any travel-related queries."
+      }
+    ]
 }
