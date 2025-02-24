@@ -95,6 +95,21 @@ function appendMessage(sender, message) {
 }
 
 // Function to fetch AI response from Gemini API
+// async function fetchGeminiResponse(userMessage) {
+//   try {
+//       const response = await fetch("/api/gemini", {
+//           method: "POST",
+//           headers: { "Content-Type": "application/json" },
+//           body: JSON.stringify({ message: userMessage })
+//       });
+
+//       const data = await response.json();
+//       return data.reply || "I couldn't understand that.";
+//   } catch (error) {
+//       console.error("Error fetching response:", error);
+//       return "Error connecting to AI.";
+//   }
+// }
 async function fetchGeminiResponse(userMessage) {
   try {
       const response = await fetch("/api/gemini", {
@@ -104,12 +119,19 @@ async function fetchGeminiResponse(userMessage) {
       });
 
       const data = await response.json();
-      return data.reply || "I couldn't understand that.";
+      let formattedResponse = (data.reply || "I couldn't understand that.")
+          .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>") 
+          .replace(/\* (.*?)\n/g, "<li>$1</li>") 
+          .replace(/(?:\r\n|\r|\n)/g, "<br>"); 
+
+      return `<ul>${formattedResponse}</ul>`;
   } catch (error) {
       console.error("Error fetching response:", error);
-      return "Error connecting to AI.";
+      return "<p>Error connecting to AI.</p>";
   }
 }
+
+
 
 
 // Handle message send
