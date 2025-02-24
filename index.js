@@ -78,21 +78,20 @@ closeChat.addEventListener("click", () => {
     chatModal.classList.add("hidden");
 });
 
+// List of travel-related keywords to filter questions
+const travelKeywords = [
+  "travel", "trip", "vacation", "holiday", "flight", "hotel", "destination",
+  "tourism", "sightseeing", "places", "stay", "visa", "transport", "itinerary",
+  "airline", "city", "country", "things to do", "best time to visit"
+];
+
+// Function to check if the message is travel-related
+function isTravelRelated(message) {
+  return travelKeywords.some(keyword => message.toLowerCase().includes(keyword));
+}
+
+
 // Function to append messages to chat
-// function appendMessage(sender, message) {
-//     const messageDiv = document.createElement("div");
-//     messageDiv.classList.add("p-2", "rounded-lg","w-fit","max-w-[66.67%]", "text-white", "text-sm");
-
-//     if (sender === "user") {
-//         messageDiv.classList.add("bg-blue-500", "self-end", "ml-auto");
-//     } else {
-//         messageDiv.classList.add("bg-gray-700");
-//     }
-
-//     messageDiv.textContent = message;
-//     chatBox.appendChild(messageDiv);
-//     chatBox.scrollTop = chatBox.scrollHeight;
-// }
 function appendMessage(sender, message) {
   const messageDiv = document.createElement("div");
   messageDiv.classList.add("p-2", "rounded-lg","w-fit","max-w-[66.67%]", "text-white", "text-sm");
@@ -104,13 +103,12 @@ function appendMessage(sender, message) {
   }
 
   let formattedMessage = message
-      .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>") // Convert **bold** to <strong>
-      .replace(/\n\n/g, "</p><p>") // Convert double newlines to separate paragraphs
-      .replace(/\* (.*?)\n/g, "<li>$1</li>") // Convert bullet points to list items
-      .replace(/(<li>.*?<\/li>)+/gs, "<ul>$&</ul>"); // Wrap consecutive <li> in <ul>
+      .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>") 
+      .replace(/\n\n/g, "</p><p>") 
+      .replace(/\* (.*?)\n/g, "<li>$1</li>") 
+      .replace(/(<li>.*?<\/li>)+/gs, "<ul>$&</ul>"); 
 
-  messageDiv.innerHTML = `<p>${formattedMessage}</p>`; // Use innerHTML to apply formatting
-
+  messageDiv.innerHTML = `<p>${formattedMessage}</p>`; 
   chatBox.appendChild(messageDiv);
   chatBox.scrollTop = chatBox.scrollHeight;
 }
@@ -118,6 +116,9 @@ function appendMessage(sender, message) {
 
 // Function to fetch AI response from Gemini API
 async function fetchGeminiResponse(userMessage) {
+  if (!isTravelRelated(userMessage)) {
+    return "Sorry, I can only help with travel-related information.";
+}
   try {
       const response = await fetch("/api/gemini", {
           method: "POST",
