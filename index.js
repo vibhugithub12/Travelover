@@ -110,6 +110,7 @@ function appendMessage(sender, message) {
 //       return "Error connecting to AI.";
 //   }
 // }
+
 async function fetchGeminiResponse(userMessage) {
   try {
       const response = await fetch("/api/gemini", {
@@ -120,17 +121,19 @@ async function fetchGeminiResponse(userMessage) {
 
       const data = await response.json();
       let formattedResponse = (data.reply || "I couldn't understand that.")
-          .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>") 
-          .replace(/\* (.*?)\n/g, "<li>$1</li>") 
-          .replace(/(?:\r\n|\r|\n)/g, "<br>"); 
+          .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>") // Convert **bold** to <strong>
+          .replace(/\n\n/g, "</p><p>") // Convert double newlines to paragraphs
+          .replace(/\* (.*?)\n/g, "<li>$1</li>"); // Convert bullet points to list items
 
-      return `<ul>${formattedResponse}</ul>`;
+      // Ensure lists are properly wrapped in <ul>
+      formattedResponse = formattedResponse.replace(/(<li>.*?<\/li>)/gs, "<ul>$1</ul>");
+
+      return `<p>${formattedResponse}</p>`;
   } catch (error) {
       console.error("Error fetching response:", error);
       return "<p>Error connecting to AI.</p>";
   }
 }
-
 
 
 
