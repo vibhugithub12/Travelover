@@ -78,20 +78,17 @@ closeChat.addEventListener("click", () => {
     chatModal.classList.add("hidden");
 });
 
-// List of travel-related keywords to filter questions
 const travelKeywords = [
   "travel", "trip", "vacation", "holiday", "flight", "hotel", "destination",
   "tourism", "sightseeing", "places", "stay", "visa", "transport", "itinerary",
-  "airline", "city", "country", "things to do", "best time to visit"
+  "airline", "city", "country", "things to do", "best time to visit", "London",
+  "Dubai", "Hi", "hello", "Madrid", "Plan"
 ];
 
-// Function to check if the message is travel-related
 function isTravelRelated(message) {
   return travelKeywords.some(keyword => message.toLowerCase().includes(keyword));
 }
 
-
-// Function to append messages to chat
 function appendMessage(sender, message) {
   const messageDiv = document.createElement("div");
   messageDiv.classList.add("p-2", "rounded-lg","w-fit","max-w-[66.67%]", "text-white", "text-sm");
