@@ -79,11 +79,63 @@ closeChat.addEventListener("click", () => {
 });
 
 const travelKeywords = [
-  "travel", "trip", "vacation", "holiday", "flight", "hotel", "destination",
-  "tourism", "sightseeing", "places", "stay", "visa", "transport", "itinerary",
-  "airline", "city", "country", "things to do", "best time to visit", "London",
-  "Dubai", "Hi", "hello", "Madrid", "Plan"
+  // Basic Greetings & Conversation Starters
+  "hi", "hello", "hey", "greetings", "good morning", "good afternoon", "good evening", 
+  "how are you", "nice to meet you", "welcome", "how can I help you?", "what can I do for you?",
+
+  // General Travel Terms
+  "travel", "trip", "vacation", "holiday", "journey", "adventure", "tour", "tourism", "explore", 
+  "sightseeing", "excursion", "backpacking", "getaway", "solo travel", "family vacation", 
+  "romantic getaway", "honeymoon", "staycation", "weekend trip", "road trip", "travel guide", 
+  "travel tips",
+
+  // Destinations & Locations
+  "destination", "city", "country", "continent", "island", "mountain", "beach", "national park", 
+  "landmark", "famous places", "bucket list destinations", "travel spots", "Europe", "Asia", 
+  "America", "Africa", "Australia", "London", "Paris", "New York", "Dubai", "Tokyo", "Madrid", 
+  "Barcelona", "Bali", "Maldives", "Thailand", "Sydney", "Los Angeles", "Rome", "Venice", 
+  "Hawaii", "Santorini", "Greece", "Iceland", "Amsterdam", "Berlin", "Singapore", "Hong Kong", 
+  "India", "Mexico", "Canada",
+
+  // Accommodation & Lodging
+  "hotel", "hostel", "resort", "guesthouse", "homestay", "apartment rental", "Airbnb", "villa", 
+  "bungalow", "beachfront stay", "mountain lodge", "budget hotel", "luxury hotel", "boutique hotel", 
+  "all-inclusive resort", "cabin", "camping", "glamping", "best places to stay",
+
+  // Flights & Transportation
+  "flight", "airline", "airport", "boarding pass", "ticket", "visa", "passport", "customs", "baggage", 
+  "luggage", "travel insurance", "security check", "layover", "connecting flight", "direct flight", 
+  "round-trip", "one-way ticket", "economy class", "business class", "first class", "budget airlines", 
+  "train", "bus", "car rental", "taxi", "uber", "lyft", "metro", "tram", "public transport", "ferry", 
+  "cruise", "bike rental", "road trip", "best way to travel",
+
+  // Trip Planning & Travel Essentials
+  "itinerary", "travel checklist", "packing list", "travel budget", "travel deals", "cheap flights", 
+  "last-minute travel", "travel packages", "travel agency", "best time to visit", "things to do", 
+  "travel restrictions", "entry requirements", "currency exchange", "travel money", "safety tips", 
+  "weather", "local customs", "language barrier", "culture", "best travel apps",
+
+  // Activities & Attractions
+  "beach activities", "hiking", "trekking", "skiing", "snowboarding", "camping", "scuba diving", 
+  "snorkeling", "safari", "wildlife tours", "museums", "historical sites", "theme parks", "shopping", 
+  "nightlife", "bars", "restaurants", "street food", "food tour", "festivals", "cultural events", 
+  "sightseeing", "city tour", "hot air balloon", "helicopter tour", "cruise trip", "spa retreat", 
+  "wellness travel", "yoga retreat", "photography spots", "adventure travel", "extreme sports", 
+  "surfing", "kayaking", "fishing", "boating",
+
+  // Food & Dining
+  "local cuisine", "restaurants", "street food", "fine dining", "buffet", "Michelin star restaurants", 
+  "vegan food", "vegetarian options", "halal food", "gluten-free dining", "food delivery", "cafés", 
+  "coffee shops", "bars", "nightclubs", "traditional dishes", "cooking classes", "wine tasting", 
+  "food markets",
+
+  // Travel Issues & Customer Support
+  "travel delays", "canceled flights", "lost baggage", "travel insurance claims", "visa problems", 
+  "hotel booking issues", "flight refund", "emergency contact", "embassy", "medical emergency", 
+  "local hospitals", "travel scam", "tourist safety", "lost passport", "customer service", "help desk", 
+  "support", "refund policy", "cancellation policy"
 ];
+
 
 function isTravelRelated(message) {
   return travelKeywords.some(keyword => message.toLowerCase().includes(keyword));
