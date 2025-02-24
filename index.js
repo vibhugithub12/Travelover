@@ -30,6 +30,31 @@ document.getElementById("install-btn").addEventListener("click", () => {
 });
 //  Above for PWA to make website downloadable.
 
+// For implementing dark mode
+tailwind.config = {
+  darkMode: "class",
+};
+function toggleDarkMode() {
+  document.documentElement.classList.toggle("dark");
+  document.getElementById("bulb").style.color == "yellow"
+    ? (document.getElementById("bulb").style.color = "grey")
+    : (document.getElementById("bulb").style.color = "yellow");
+}
+
+// resisizing buttons
+document.querySelectorAll("button").forEach((button) => {
+  button.classList.add("hover:scale-110");
+});
+
+function handleClick() {
+  let navUl = document.getElementById("nav_ul_Element");
+  if (navUl.classList.contains("hidden")) {
+    navUl.classList.remove("hidden");
+  } else {
+    navUl.classList.add("hidden");
+  }
+}
+
 // Chatbot implementation
 
 const chatBtn = document.getElementById("chat-btn");
@@ -430,7 +455,7 @@ const setRecommendationData = async () => {
                 </p>
                 <button
                   aria-label="Book Hotel"
-                  class="bg-gray-200 px-2 py-3 text-xs rounded-3xl font-semibold"
+                  class="bg-gray-200 px-2 hover:scale-110 py-3 text-xs rounded-3xl font-semibold"
                   
                 >
                   Book Now
@@ -575,7 +600,7 @@ const setFlightData = async () => {
                 <p>${flightData[i].seatsLeft} seats left</p>
                 <button
                   aria-label="Book Flight"
-                  class="font-semibold p-2 bg-gray-200 rounded-2xl text-black"
+                  class="font-semibold p-2 hover:scale-110 bg-gray-200 rounded-2xl text-black"
                 >
                   Book now
                 </button>
@@ -930,7 +955,7 @@ const setFooterData = async () => {
   let additionalMarkup = "";
   for (let i = 0; i < additionalServiceList.length; i++) {
     additionalMarkup += `
-          <li class="hover:scale-105"><a href="#">${additionalServiceList[i]}</a></li>
+          <li class="hover:scale-105 self-center"><a href="#">${additionalServiceList[i]}</a></li>
     `;
   }
   additionalServiceElement.insertAdjacentHTML("beforeend", additionalMarkup);
@@ -962,4 +987,21 @@ const setFooterData = async () => {
 };
 setFooterData();
 
+document.getElementById('subscribe-btn').addEventListener('click', function () {
+  const emailInput = document.getElementById('email-foot');
+  const message = document.getElementById('message');
+  const email = emailInput.value.trim();
+  
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!emailPattern.test(email)) {
+    message.textContent = "Email is not valid";
+    message.className = "text-red-500 mt-2 text-sm";
+  } else {
+    message.textContent = "Subscribed!!";
+    emailInput.value="";
+
+    message.className = "text-green-500 mt-2 text-sm";
+  }
+});
 // Footer Complete

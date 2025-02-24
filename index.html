@@ -29,10 +29,8 @@
 
     /* for hiding horizontal scrollbars on overflow */
     .hide-vertical-scrollbar {
-      overflow-y: hidden;
-      /* Hides vertical scrolling */
-      overflow-x: auto;
-      /* Keeps horizontal scrolling */
+      scrollbar-width: none; 
+      -ms-overflow-style: none; 
     }
   </style>
 </head>
@@ -52,7 +50,7 @@
 
   <!-- Chat Modal -->
   <div id="chat-modal" class="fixed inset-0 bg-black bg-opacity-50 justify-center items-center hidden z-50">
-    <div class="bg-white w-96 h-5/6 rounded-lg shadow-lg flex flex-col">
+    <div class="bg-white w-2/3 h-5/6 rounded-lg shadow-lg flex flex-col">
 
       <!-- Header -->
       <div class="bg-blue-600 text-white p-4 flex justify-between items-center">
@@ -484,16 +482,27 @@
       </nav>
       <div class="flex flex-col w-full my-2">
         <ul class="flex flex-col gap-2">
-          <li class="font-bold text-black px-1 dark:text-white"> Subscribe for Newsletter</li>
+          <!-- <li class="font-bold text-black px-1 dark:text-white"> Subscribe for Newsletter</li>
           <li class="flex items-center pl-4 border border-gray-400 rounded-3xl justify-between">
             <label class="text-white dark:text-gray-700" for="email-foot">.</label>
-            <input id="email-foot" type="text" name="email" class="p-2 bg-transparent rounded-l-2xl outline-none"
+            <input id="email-foot" type="email" name="email" class="p-2 bg-transparent rounded-l-2xl outline-none"
               placeholder="Enter your email"></input>
             <button aria-label="Subscribe now"
               class="p-2 rounded-3xl text-white bg-black dark:bg-white dark:text-black">
               Subscribe
             </button>
-          </li>
+          </li> -->
+          <li class="font-bold text-black px-1 dark:text-white">Subscribe for Newsletter</li>
+  <li class="flex items-center pl-4 border border-gray-400 rounded-3xl justify-between">
+    <label class="text-white dark:text-gray-700" for="email-foot">.</label>
+    <input id="email-foot" type="email" name="email"
+      class="p-2 bg-transparent rounded-l-2xl outline-none" placeholder="Enter your email">
+    <button id="subscribe-btn" aria-label="Subscribe now"
+      class="p-2 rounded-3xl text-white bg-black dark:bg-white dark:text-black">
+      Subscribe
+    </button>
+  </li>
+  <p id="message" class="mt-2 text-sm"></p> <!-- Message display -->
           <li>No ads. No trails. No commitments</li>
         </ul>
       </div>
@@ -582,39 +591,12 @@
     <div class="flex text-xs justify-between w-[65%] p-4 border-t-[1px] border-black mb-24">
       <p id="copyRight"><!-- Dynamic data here --></p>
       <ul id="copyRightLinksElement" class="flex gap-4 flex-wrap">
-
-
+        <!-- Dynamic data here -->
       </ul>
     </div>
   </section>
 
   <!-- JS below -->
-
-  <script>
-    // below for including dark mode
-    tailwind.config = {
-      darkMode: "class",
-    };
-    function toggleDarkMode() {
-      document.documentElement.classList.toggle("dark");
-      document.getElementById("bulb").style.color == "yellow"
-        ? (document.getElementById("bulb").style.color = "grey")
-        : (document.getElementById("bulb").style.color = "yellow");
-    }
-    // resisizing buttons
-    document.querySelectorAll("button").forEach((button) => {
-      button.classList.add("hover:scale-110");
-    });
-
-    function handleClick() {
-      let navUl = document.getElementById("nav_ul_Element");
-      if (navUl.classList.contains("hidden")) {
-        navUl.classList.remove("hidden");
-      } else {
-        navUl.classList.add("hidden");
-      }
-    }
-  </script>
   <script src="index.js"></script>
 </body>
 
