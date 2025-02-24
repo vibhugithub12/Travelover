@@ -79,38 +79,44 @@ closeChat.addEventListener("click", () => {
 });
 
 // Function to append messages to chat
+// function appendMessage(sender, message) {
+//     const messageDiv = document.createElement("div");
+//     messageDiv.classList.add("p-2", "rounded-lg","w-fit","max-w-[66.67%]", "text-white", "text-sm");
+
+//     if (sender === "user") {
+//         messageDiv.classList.add("bg-blue-500", "self-end", "ml-auto");
+//     } else {
+//         messageDiv.classList.add("bg-gray-700");
+//     }
+
+//     messageDiv.textContent = message;
+//     chatBox.appendChild(messageDiv);
+//     chatBox.scrollTop = chatBox.scrollHeight;
+// }
 function appendMessage(sender, message) {
-    const messageDiv = document.createElement("div");
-    messageDiv.classList.add("p-2", "rounded-lg","w-fit","max-w-[66.67%]", "text-white", "text-sm");
+  const messageDiv = document.createElement("div");
+  messageDiv.classList.add("p-2", "rounded-lg","w-fit","max-w-[66.67%]", "text-white", "text-sm");
 
-    if (sender === "user") {
-        messageDiv.classList.add("bg-blue-500", "self-end", "ml-auto");
-    } else {
-        messageDiv.classList.add("bg-gray-700");
-    }
+  if (sender === "user") {
+      messageDiv.classList.add("bg-blue-500", "self-end", "ml-auto");
+  } else {
+      messageDiv.classList.add("bg-gray-700");
+  }
 
-    messageDiv.textContent = message;
-    chatBox.appendChild(messageDiv);
-    chatBox.scrollTop = chatBox.scrollHeight;
+  let formattedMessage = message
+      .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>") // Convert **bold** to <strong>
+      .replace(/\n\n/g, "</p><p>") // Convert double newlines to separate paragraphs
+      .replace(/\* (.*?)\n/g, "<li>$1</li>") // Convert bullet points to list items
+      .replace(/(<li>.*?<\/li>)+/gs, "<ul>$&</ul>"); // Wrap consecutive <li> in <ul>
+
+  messageDiv.innerHTML = `<p>${formattedMessage}</p>`; // Use innerHTML to apply formatting
+
+  chatBox.appendChild(messageDiv);
+  chatBox.scrollTop = chatBox.scrollHeight;
 }
 
+
 // Function to fetch AI response from Gemini API
-// async function fetchGeminiResponse(userMessage) {
-//   try {
-//       const response = await fetch("/api/gemini", {
-//           method: "POST",
-//           headers: { "Content-Type": "application/json" },
-//           body: JSON.stringify({ message: userMessage })
-//       });
-
-//       const data = await response.json();
-//       return data.reply || "I couldn't understand that.";
-//   } catch (error) {
-//       console.error("Error fetching response:", error);
-//       return "Error connecting to AI.";
-//   }
-// }
-
 async function fetchGeminiResponse(userMessage) {
   try {
       const response = await fetch("/api/gemini", {
@@ -120,20 +126,13 @@ async function fetchGeminiResponse(userMessage) {
       });
 
       const data = await response.json();
-      let formattedResponse = (data.reply || "I couldn't understand that.")
-          .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>") // Convert **bold** to <strong>
-          .replace(/\n\n/g, "</p><p>") // Convert double newlines to paragraphs
-          .replace(/\* (.*?)\n/g, "<li>$1</li>"); // Convert bullet points to list items
-
-      // Ensure lists are properly wrapped in <ul>
-      formattedResponse = formattedResponse.replace(/(<li>.*?<\/li>)/gs, "<ul>$1</ul>");
-
-      return `<p>${formattedResponse}</p>`;
+      return data.reply || "I couldn't understand that.";
   } catch (error) {
       console.error("Error fetching response:", error);
-      return "<p>Error connecting to AI.</p>";
+      return "Error connecting to AI.";
   }
 }
+
 
 
 
