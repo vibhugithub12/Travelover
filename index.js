@@ -81,7 +81,7 @@ closeChat.addEventListener("click", () => {
 // Function to append messages to chat
 function appendMessage(sender, message) {
     const messageDiv = document.createElement("div");
-    messageDiv.classList.add("p-2", "rounded-lg", "max-w-xs", "text-white", "text-sm");
+    messageDiv.classList.add("p-2", "rounded-lg","w-fit","max-w-[66.67%]", "text-white", "text-sm");
 
     if (sender === "user") {
         messageDiv.classList.add("bg-blue-500", "self-end", "ml-auto");
