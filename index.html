@@ -46,7 +46,7 @@
 
   <!-- Floating Chat Button -->
   <button id="chat-btn"
-    class="fixed bottom-5 right-5 w-16 h-16 bg-blue-600 text-white rounded-full shadow-lg flex items-center justify-center text-2xl">
+    class="fixed bottom-5 right-5 w-16 h-16 bg-blue-600 z-40 text-white rounded-full shadow-lg flex items-center justify-center text-2xl">
     🤖
   </button>
 
@@ -65,6 +65,7 @@
 
       <!-- Input Area -->
       <div class="p-3 border-t flex">
+        <label class="text-white dark:text-gray-700" for="user-input">.</label>
         <input id="user-input" type="text" class="flex-1 border rounded-lg p-2" placeholder="Type a message...">
         <button id="send-btn" class="ml-2 bg-blue-600 text-white px-4 py-2 rounded-lg">Send</button>
       </div>
@@ -371,11 +372,12 @@
       </p>
 
       <div class="flex flex-wrap dark:text-black justify-center my-2">
-        <select id="ratingDropdown" class="bg-gray-200 p-2 m-2 text-xs rounded-2xl">
+        <label class="text-white dark:text-gray-700" for="ratingDropdown">.</label>
+        <select  id="ratingDropdown" class="bg-gray-200 p-2 m-2 text-xs rounded-2xl">
           <option value="">Select Rating</option>
         </select>
-
-        <select id="priceDropdown" class="bg-gray-200 p-2 m-2 text-xs rounded-2xl">
+        <label class="text-white dark:text-gray-700" for="priceDropdown">.</label>
+        <select label="Price" id="priceDropdown" class="bg-gray-200 p-2 m-2 text-xs rounded-2xl">
           <option value="">Select Price</option>
         </select>
         <button id="clearFilters" class="bg-red-500 text-white p-2 m-2 text-xs rounded-2xl">
@@ -484,7 +486,8 @@
         <ul class="flex flex-col gap-2">
           <li class="font-bold text-black px-1 dark:text-white"> Subscribe for Newsletter</li>
           <li class="flex items-center pl-4 border border-gray-400 rounded-3xl justify-between">
-            <input type="text" name="email" class="p-2 bg-transparent rounded-l-2xl outline-none"
+            <label class="text-white dark:text-gray-700" for="email-foot">.</label>
+            <input id="email-foot" type="text" name="email" class="p-2 bg-transparent rounded-l-2xl outline-none"
               placeholder="Enter your email"></input>
             <button aria-label="Subscribe now"
               class="p-2 rounded-3xl text-white bg-black dark:bg-white dark:text-black">

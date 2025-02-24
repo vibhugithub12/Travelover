@@ -254,20 +254,24 @@ const setBookingData = async () => {
       bookingDetails.innerHTML = `
           <div class="flex flex-col py-2 p-1 border-r-2 border-gray-400">
               <p>Location</p>
+              <label class="text-white dark:text-gray-700" for="location-dropdown">.</label>
               <select id="location-dropdown" class="font-bold p-1 border rounded-md dark:bg-gray-700">
                   ${locationOptions[activeCategory].map(loc => `<option value="${loc}">${loc}</option>`).join("")}
               </select>
           </div>
           <div class="flex flex-col py-2 p-1">
               <p>Check In</p>
+              <label class="text-white dark:text-gray-700" for="checkin-date">.</label>
               <input type="date" id="checkin-date" class="font-bold p-1 border rounded-md dark:bg-gray-700">
           </div>
           <div class="flex flex-col py-2 p-1 border-r-2 border-gray-400">
               <p>Check Out</p>
+              <label class="text-white dark:text-gray-700" for="checkout-date">.</label>
               <input type="date" id="checkout-date" class="font-bold p-1 border rounded-md dark:bg-gray-700">
           </div>
           <div class="flex flex-col py-2 p-1">
               <p>Guests</p>
+              <label class="text-white dark:text-gray-700" for="guests-dropdown">.</label>
               <select id="guests-dropdown" class="font-bold p-1 border rounded-md dark:bg-gray-700">
                   <option value="1">1</option>
                   <option value="2-4">2-4</option>
