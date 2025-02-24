@@ -1,4 +1,5 @@
 // PWA setup
+{
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("/service-worker.js")
     .then(() => console.log("Service Worker Registered"))
@@ -15,19 +16,20 @@ window.addEventListener("beforeinstallprompt", (event) => {
   document.getElementById("install-btn").style.display = "block";
 });
 
-document.getElementById("install-btn").addEventListener("click", () => {
-  if (deferredPrompt) {
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then((choiceResult) => {
-      if (choiceResult.outcome === "accepted") {
-        console.log("User installed the PWA");
-      } else {
-        console.log("User dismissed the PWA install prompt");
-      }
-      deferredPrompt = null;
-    });
-  }
-});
+// document.getElementById("install-btn").addEventListener("click", () => {
+//   if (deferredPrompt) {
+//     deferredPrompt.prompt();
+//     deferredPrompt.userChoice.then((choiceResult) => {
+//       if (choiceResult.outcome === "accepted") {
+//         console.log("User installed the PWA");
+//       } else {
+//         console.log("User dismissed the PWA install prompt");
+//       }
+//       deferredPrompt = null;
+//     });
+//   }
+// });
+}
 //  Above for PWA to make website downloadable.
 
 // For implementing dark mode
@@ -56,7 +58,7 @@ function handleClick() {
 }
 
 // Chatbot implementation
-
+{
 const chatBtn = document.getElementById("chat-btn");
 const chatModal = document.getElementById("chat-modal");
 const closeChat = document.getElementById("close-chat");
@@ -122,6 +124,7 @@ sendBtn.addEventListener("click", async () => {
   const aiResponse = await fetchGeminiResponse(message);
   appendMessage("bot", aiResponse);
 });
+}
 
 // fetching the json file only once.
 let dynamicData = null;
@@ -174,7 +177,7 @@ let setNavItems = async () => {
             <a  href="#">${navHeadingData[i]}</a
             ><i class="fa-solid fa-caret-down px-1" style="color: gray"></i>
             <ul
-              class="absolute top-[4px] right-[100px] md:left-0 md:top-full hidden group-hover:grid group-hover:grid-cols-1 bg-white border rounded text-center shadow-lg mb-0 w-[25vw] py-2"
+              class="absolute top-[4px] right-[100px]  md:left-0 md:top-full hidden group-hover:grid group-hover:grid-cols-1 bg-white border rounded text-center shadow-lg mb-0 w-[100px] py-2"
             >
             ${dropDownMarkup}
             </ul>
