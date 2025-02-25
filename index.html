@@ -28,8 +28,8 @@
     }
 
     .hide-vertical-scrollbar {
-      scrollbar-width: none; 
-      -ms-overflow-style: none; 
+      scrollbar-width: none;
+      -ms-overflow-style: none;
     }
   </style>
 </head>
@@ -364,7 +364,7 @@
 
       <div class="flex flex-wrap dark:text-black justify-center my-2">
         <label class="text-white dark:text-gray-700" for="ratingDropdown">.</label>
-        <select  id="ratingDropdown" class="bg-gray-200 p-2 m-2 text-xs rounded-2xl">
+        <select id="ratingDropdown" class="bg-gray-200 p-2 m-2 text-xs rounded-2xl">
           <option value="">Select Rating</option>
         </select>
         <label class="text-white dark:text-gray-700" for="priceDropdown">.</label>
@@ -475,27 +475,18 @@
       </nav>
       <div class="flex flex-col w-full my-2">
         <ul class="flex flex-col gap-2">
-          <!-- <li class="font-bold text-black px-1 dark:text-white"> Subscribe for Newsletter</li>
+
+          <li class="font-bold text-black px-1 dark:text-white">Subscribe for Newsletter</li>
           <li class="flex items-center pl-4 border border-gray-400 rounded-3xl justify-between">
             <label class="text-white dark:text-gray-700" for="email-foot">.</label>
             <input id="email-foot" type="email" name="email" class="p-2 bg-transparent rounded-l-2xl outline-none"
-              placeholder="Enter your email"></input>
-            <button aria-label="Subscribe now"
+              placeholder="Enter your email">
+            <button id="subscribe-btn" aria-label="Subscribe now"
               class="p-2 rounded-3xl text-white bg-black dark:bg-white dark:text-black">
               Subscribe
             </button>
-          </li> -->
-          <li class="font-bold text-black px-1 dark:text-white">Subscribe for Newsletter</li>
-  <li class="flex items-center pl-4 border border-gray-400 rounded-3xl justify-between">
-    <label class="text-white dark:text-gray-700" for="email-foot">.</label>
-    <input id="email-foot" type="email" name="email"
-      class="p-2 bg-transparent rounded-l-2xl outline-none" placeholder="Enter your email">
-    <button id="subscribe-btn" aria-label="Subscribe now"
-      class="p-2 rounded-3xl text-white bg-black dark:bg-white dark:text-black">
-      Subscribe
-    </button>
-  </li>
-  <p id="message" class="mt-2 text-sm"></p> <!-- Message display -->
+          </li>
+          <li id="message" class="mt-2 text-sm"></li> <!-- Message display -->
           <li>No ads. No trails. No commitments</li>
         </ul>
       </div>

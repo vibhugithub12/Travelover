@@ -1020,7 +1020,7 @@ const setFooterData = async () => {
   let additionalMarkup = "";
   for (let i = 0; i < additionalServiceList.length; i++) {
     additionalMarkup += `
-          <li class="hover:scale-105 self-center"><a href="#">${additionalServiceList[i]}</a></li>
+          <li class="hover:scale-105 md:self-center"><a href="#">${additionalServiceList[i]}</a></li>
     `;
   }
   additionalServiceElement.insertAdjacentHTML("beforeend", additionalMarkup);
