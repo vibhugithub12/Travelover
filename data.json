@@ -90,7 +90,7 @@
       "nights": 3,
       "guestsFrom": 4,
       "guestsUpto": 6,
-      "pricePerPerson": 48.25
+      "pricePerPerson": 30.70
     },
     {
       "hotelImage": "/assets/section3/i2.png",
@@ -99,7 +99,7 @@
       "nights": 3,
       "guestsFrom": 4,
       "guestsUpto": 6,
-      "pricePerPerson": 48.25
+      "pricePerPerson": 55.00
     },
     {
       "hotelImage": "/assets/section3/first.png",
@@ -108,7 +108,7 @@
       "nights": 3,
       "guestsFrom": 4,
       "guestsUpto": 6,
-      "pricePerPerson": 48.25
+      "pricePerPerson": 61.25
     },
     {
       "hotelImage": "/assets/section3/i2.png",
@@ -117,7 +117,7 @@
       "nights": 3,
       "guestsFrom": 4,
       "guestsUpto": 6,
-      "pricePerPerson": 48.25
+      "pricePerPerson": 90.80
     },
     {
       "hotelImage": "/assets/section3/i3.png",
@@ -126,7 +126,7 @@
       "nights": 3,
       "guestsFrom": 4,
       "guestsUpto": 6,
-      "pricePerPerson": 48.25
+      "pricePerPerson": 45.50
     },
     {
       "hotelImage": "/assets/section3/i2.png",
@@ -135,7 +135,7 @@
       "nights": 3,
       "guestsFrom": 4,
       "guestsUpto": 6,
-      "pricePerPerson": 48.25
+      "pricePerPerson": 60.00
     },
     {
       "hotelImage": "/assets/section3/first.png",
@@ -144,7 +144,7 @@
       "nights": 3,
       "guestsFrom": 4,
       "guestsUpto": 6,
-      "pricePerPerson": 48.25
+      "pricePerPerson": 38.50
     }
   ],
 

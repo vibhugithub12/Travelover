@@ -9,26 +9,11 @@ if ("serviceWorker" in navigator) {
 let deferredPrompt;
 
 window.addEventListener("beforeinstallprompt", (event) => {
-  event.preventDefault(); // Stop default behavior
+  event.preventDefault(); 
   deferredPrompt = event;
 
-  // Show the install button
-  document.getElementById("install-btn").style.display = "block";
 });
 
-// document.getElementById("install-btn").addEventListener("click", () => {
-//   if (deferredPrompt) {
-//     deferredPrompt.prompt();
-//     deferredPrompt.userChoice.then((choiceResult) => {
-//       if (choiceResult.outcome === "accepted") {
-//         console.log("User installed the PWA");
-//       } else {
-//         console.log("User dismissed the PWA install prompt");
-//       }
-//       deferredPrompt = null;
-//     });
-//   }
-// });
 }
 //  Above for PWA to make website downloadable.
 
@@ -79,17 +64,14 @@ closeChat.addEventListener("click", () => {
 });
 
 const travelKeywords = [
-  // Basic Greetings & Conversation Starters
   "hi", "hello", "hey", "greetings", "good morning", "good afternoon", "good evening", 
   "how are you", "nice to meet you", "welcome", "how can I help you?", "what can I do for you?",
 
-  // General Travel Terms
   "travel", "trip", "vacation", "holiday", "journey", "adventure", "tour", "tourism", "explore", 
   "sightseeing", "excursion", "backpacking", "getaway", "solo travel", "family vacation", 
   "romantic getaway", "honeymoon", "staycation", "weekend trip", "road trip", "travel guide", 
   "travel tips",
 
-  // Destinations & Locations
   "destination", "city", "country", "continent", "island", "mountain", "beach", "national park", 
   "landmark", "famous places", "bucket list destinations", "travel spots", "Europe", "Asia", 
   "America", "Africa", "Australia", "London", "Paris", "New York", "Dubai", "Tokyo", "Madrid", 
@@ -97,25 +79,21 @@ const travelKeywords = [
   "Hawaii", "Santorini", "Greece", "Iceland", "Amsterdam", "Berlin", "Singapore", "Hong Kong", 
   "India", "Mexico", "Canada",
 
-  // Accommodation & Lodging
   "hotel", "hostel", "resort", "guesthouse", "homestay", "apartment rental", "Airbnb", "villa", 
   "bungalow", "beachfront stay", "mountain lodge", "budget hotel", "luxury hotel", "boutique hotel", 
   "all-inclusive resort", "cabin", "camping", "glamping", "best places to stay",
 
-  // Flights & Transportation
   "flight", "airline", "airport", "boarding pass", "ticket", "visa", "passport", "customs", "baggage", 
   "luggage", "travel insurance", "security check", "layover", "connecting flight", "direct flight", 
   "round-trip", "one-way ticket", "economy class", "business class", "first class", "budget airlines", 
   "train", "bus", "car rental", "taxi", "uber", "lyft", "metro", "tram", "public transport", "ferry", 
   "cruise", "bike rental", "road trip", "best way to travel",
 
-  // Trip Planning & Travel Essentials
   "itinerary", "travel checklist", "packing list", "travel budget", "travel deals", "cheap flights", 
   "last-minute travel", "travel packages", "travel agency", "best time to visit", "things to do", 
   "travel restrictions", "entry requirements", "currency exchange", "travel money", "safety tips", 
   "weather", "local customs", "language barrier", "culture", "best travel apps",
 
-  // Activities & Attractions
   "beach activities", "hiking", "trekking", "skiing", "snowboarding", "camping", "scuba diving", 
   "snorkeling", "safari", "wildlife tours", "museums", "historical sites", "theme parks", "shopping", 
   "nightlife", "bars", "restaurants", "street food", "food tour", "festivals", "cultural events", 
@@ -123,13 +101,11 @@ const travelKeywords = [
   "wellness travel", "yoga retreat", "photography spots", "adventure travel", "extreme sports", 
   "surfing", "kayaking", "fishing", "boating",
 
-  // Food & Dining
   "local cuisine", "restaurants", "street food", "fine dining", "buffet", "Michelin star restaurants", 
   "vegan food", "vegetarian options", "halal food", "gluten-free dining", "food delivery", "cafés", 
   "coffee shops", "bars", "nightclubs", "traditional dishes", "cooking classes", "wine tasting", 
   "food markets",
 
-  // Travel Issues & Customer Support
   "travel delays", "canceled flights", "lost baggage", "travel insurance claims", "visa problems", 
   "hotel booking issues", "flight refund", "emergency contact", "embassy", "medical emergency", 
   "local hospitals", "travel scam", "tourist safety", "lost passport", "customer service", "help desk", 
@@ -141,26 +117,7 @@ function isTravelRelated(message) {
   return travelKeywords.some(keyword => message.toLowerCase().includes(keyword));
 }
 
-// function appendMessage(sender, message) {
-//   const messageDiv = document.createElement("div");
-//   messageDiv.classList.add("p-2", "rounded-lg","w-fit","max-w-[66.67%]", "text-white", "text-sm");
 
-//   if (sender === "user") {
-//       messageDiv.classList.add("bg-blue-500", "self-end", "ml-auto");
-//   } else {
-//       messageDiv.classList.add("bg-gray-700");
-//   }
-
-//   let formattedMessage = message
-//       .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>") 
-//       .replace(/\n\n/g, "</p><p>") 
-//       .replace(/\* (.*?)\n/g, "<li>$1</li>") 
-//       .replace(/(<li>.*?<\/li>)+/gs, "<ul>$&</ul>"); 
-
-//   messageDiv.innerHTML = `<p>${formattedMessage}</p>`; 
-//   chatBox.appendChild(messageDiv);
-//   chatBox.scrollTop = chatBox.scrollHeight;
-// }
 // Function to append message with a typing indicator
 function appendMessage(sender, message, isTyping = false) {
   const messageDiv = document.createElement("div");
@@ -188,7 +145,7 @@ function appendMessage(sender, message, isTyping = false) {
   chatBox.appendChild(messageDiv);
   chatBox.scrollTop = chatBox.scrollHeight;
 
-  return messageDiv; // Return message element for updates
+  return messageDiv;
 }
 
 // Handle message send
@@ -199,16 +156,12 @@ sendBtn.addEventListener("click", async () => {
   appendMessage("user", message);
   userInput.value = "";
 
-  // Show typing indicator
   const typingIndicator = appendMessage("bot", "", true);
 
-  // Fetch AI response
   const aiResponse = await fetchGeminiResponse(message);
 
-  // Remove typing indicator
   chatBox.removeChild(typingIndicator);
 
-  // Append actual response
   appendMessage("bot", aiResponse);
 });
 
@@ -233,23 +186,7 @@ async function fetchGeminiResponse(userMessage) {
       return "Error connecting to AI.";
   }
 }
-
 }
-
-
-// Handle message send
-// sendBtn.addEventListener("click", async () => {
-//   const message = userInput.value.trim();
-//   if (!message) return;
-
-//   appendMessage("user", message);
-//   userInput.value = "";
-
-//   // Fetch AI response
-//   const aiResponse = await fetchGeminiResponse(message);
-//   appendMessage("bot", aiResponse);
-// });
-// }
 
 // fetching the json file only once.
 let dynamicData = null;
