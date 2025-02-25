@@ -584,7 +584,7 @@ function loadTours() {
 }
 // --- Third section complete ---------------
 
-// Fourth section
+// Client Data section
 
 const getClientData = async () => {
   await fetchData();
@@ -611,9 +611,9 @@ const setClientData = async () => {
 };
 
 setClientData();
-// --- Fourth section complete ---------------
+// --- Client Data section complete ---------------
 
-// Fifth section
+// Flight section
 const getFlightData = async () => {
   await fetchData();
 
@@ -678,13 +678,9 @@ const setFlightData = async () => {
 
 setFlightData();
 
-// --- Fifth section complete ---------------
+// --- Flight section complete ---------------
 
-// Sixth section
-
-// --- Sixth section complete ---------------
-
-// Seventh section
+// Feature section
 
 const getFeatureData = async () => {
   await fetchData();
@@ -724,6 +720,7 @@ const setFeatureData = async () => {
 
 setFeatureData();
 
+// Popular Destination Section
 const getDropdownData = async () => {
   await fetchData();
   return dynamicData.dropdownOptions;
@@ -802,7 +799,7 @@ const setPlacesData = async () => {
 
 setDropdowns();
 setPlacesData();
-// --- Eighth section complete ---------------
+// Popular Destination Section complete
 
 // Nineth section
 function togglePlay(video) {
@@ -830,7 +827,9 @@ const setVideosData = async () => {
      i > 3 ? "col-span-12" : "col-span-6"
    } hover:scale-105 row-span-2 cursor-pointer" onmouseenter="togglePlay(this)" onmouseleave="togglePlay(this)" src="${
       videosData[i]
-    }" muted></video>
+    }" muted> 
+    <track src="captions.vtt" kind="captions" srclang="en" label="English">
+    </video>
   `;
   }
   videosElement.insertAdjacentHTML("beforeend", markup);
