@@ -169,9 +169,9 @@ sendBtn.addEventListener("click", async () => {
 
 // Function to fetch AI response from Gemini API
 async function fetchGeminiResponse(userMessage) {
-  if (!isTravelRelated(userMessage)) {
-    return "Sorry, I can only help with travel-related information.";
-}
+//   if (!isTravelRelated(userMessage)) {
+//     return "Sorry, I can only help with travel-related information.";
+// }
   try {
       const response = await fetch("/api/gemini", {
           method: "POST",
