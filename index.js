@@ -141,26 +141,77 @@ function isTravelRelated(message) {
   return travelKeywords.some(keyword => message.toLowerCase().includes(keyword));
 }
 
-function appendMessage(sender, message) {
+// function appendMessage(sender, message) {
+//   const messageDiv = document.createElement("div");
+//   messageDiv.classList.add("p-2", "rounded-lg","w-fit","max-w-[66.67%]", "text-white", "text-sm");
+
+//   if (sender === "user") {
+//       messageDiv.classList.add("bg-blue-500", "self-end", "ml-auto");
+//   } else {
+//       messageDiv.classList.add("bg-gray-700");
+//   }
+
+//   let formattedMessage = message
+//       .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>") 
+//       .replace(/\n\n/g, "</p><p>") 
+//       .replace(/\* (.*?)\n/g, "<li>$1</li>") 
+//       .replace(/(<li>.*?<\/li>)+/gs, "<ul>$&</ul>"); 
+
+//   messageDiv.innerHTML = `<p>${formattedMessage}</p>`; 
+//   chatBox.appendChild(messageDiv);
+//   chatBox.scrollTop = chatBox.scrollHeight;
+// }
+// Function to append message with a typing indicator
+function appendMessage(sender, message, isTyping = false) {
   const messageDiv = document.createElement("div");
-  messageDiv.classList.add("p-2", "rounded-lg","w-fit","max-w-[66.67%]", "text-white", "text-sm");
+  messageDiv.classList.add("p-2", "rounded-lg", "w-fit", "max-w-[66.67%]", "text-white", "text-sm");
 
   if (sender === "user") {
-      messageDiv.classList.add("bg-blue-500", "self-end", "ml-auto");
+    messageDiv.classList.add("bg-blue-500", "self-end", "ml-auto");
   } else {
-      messageDiv.classList.add("bg-gray-700");
+    messageDiv.classList.add("bg-gray-700");
   }
 
-  let formattedMessage = message
-      .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>") 
-      .replace(/\n\n/g, "</p><p>") 
-      .replace(/\* (.*?)\n/g, "<li>$1</li>") 
-      .replace(/(<li>.*?<\/li>)+/gs, "<ul>$&</ul>"); 
+  if (isTyping) {
+    messageDiv.innerHTML = `<p><em>Typing...</em></p>`;
+    messageDiv.classList.add("italic", "opacity-75");
+  } else {
+    let formattedMessage = message
+      .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\n\n/g, "</p><p>")
+      .replace(/\* (.*?)\n/g, "<li>$1</li>")
+      .replace(/(<li>.*?<\/li>)+/gs, "<ul>$&</ul>");
 
-  messageDiv.innerHTML = `<p>${formattedMessage}</p>`; 
+    messageDiv.innerHTML = `<p>${formattedMessage}</p>`;
+  }
+
   chatBox.appendChild(messageDiv);
   chatBox.scrollTop = chatBox.scrollHeight;
+
+  return messageDiv; // Return message element for updates
 }
+
+// Handle message send
+sendBtn.addEventListener("click", async () => {
+  const message = userInput.value.trim();
+  if (!message) return;
+
+  appendMessage("user", message);
+  userInput.value = "";
+
+  // Show typing indicator
+  const typingIndicator = appendMessage("bot", "", true);
+
+  // Fetch AI response
+  const aiResponse = await fetchGeminiResponse(message);
+
+  // Remove typing indicator
+  chatBox.removeChild(typingIndicator);
+
+  // Append actual response
+  appendMessage("bot", aiResponse);
+});
+
 
 
 // Function to fetch AI response from Gemini API
@@ -183,22 +234,22 @@ async function fetchGeminiResponse(userMessage) {
   }
 }
 
-
+}
 
 
 // Handle message send
-sendBtn.addEventListener("click", async () => {
-  const message = userInput.value.trim();
-  if (!message) return;
+// sendBtn.addEventListener("click", async () => {
+//   const message = userInput.value.trim();
+//   if (!message) return;
 
-  appendMessage("user", message);
-  userInput.value = "";
+//   appendMessage("user", message);
+//   userInput.value = "";
 
-  // Fetch AI response
-  const aiResponse = await fetchGeminiResponse(message);
-  appendMessage("bot", aiResponse);
-});
-}
+//   // Fetch AI response
+//   const aiResponse = await fetchGeminiResponse(message);
+//   appendMessage("bot", aiResponse);
+// });
+// }
 
 // fetching the json file only once.
 let dynamicData = null;
