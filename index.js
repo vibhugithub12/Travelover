@@ -113,9 +113,9 @@ const travelKeywords = [
 ];
 
 
-function isTravelRelated(message) {
-  return travelKeywords.some(keyword => message.toLowerCase().includes(keyword));
-}
+// function isTravelRelated(message) {
+//   return travelKeywords.some(keyword => message.toLowerCase().includes(keyword));
+// }
 
 
 // Function to append message with a typing indicator
@@ -166,26 +166,45 @@ sendBtn.addEventListener("click", async () => {
 });
 
 
-
 // Function to fetch AI response from Gemini API
 async function fetchGeminiResponse(userMessage) {
-//   if (!isTravelRelated(userMessage)) {
-//     return "Sorry, I can only help with travel-related information.";
-// }
+  const API_KEY = "YOUR_GEMINI_API_KEY"; // Replace with your actual API key
+
   try {
-      const response = await fetch("/api/gemini", {
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: userMessage })
+          body: JSON.stringify({
+              contents: [{ parts: [{ text: userMessage }] }]
+          })
       });
 
       const data = await response.json();
-      return data.reply || "I couldn't understand that.";
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text || "I couldn't understand that.";
   } catch (error) {
       console.error("Error fetching response:", error);
       return "Error connecting to AI.";
   }
 }
+
+// async function fetchGeminiResponse(userMessage) {
+// //   if (!isTravelRelated(userMessage)) {
+// //     return "Sorry, I can only help with travel-related information.";
+// // }
+//   try {
+//       const response = await fetch("/api/gemini", {
+//           method: "POST",
+//           headers: { "Content-Type": "application/json" },
+//           body: JSON.stringify({ message: userMessage })
+//       });
+
+//       const data = await response.json();
+//       return data.reply || "I couldn't understand that.";
+//   } catch (error) {
+//       console.error("Error fetching response:", error);
+//       return "Error connecting to AI.";
+//   }
+// }
 }
 
 // fetching the json file only once.
